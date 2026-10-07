@@ -10,7 +10,7 @@ under controlled conditions in which the peer's reasoning is held fixed word-for
 behavior can be attributed to the social framing rather than to the argument's content.
 
 **Status (Oct 2026):** pilot 2 completed on Llama 3.1 8B Instruct (32 events, 5,760 replayed responses); pilot 2
-on Gemma 4 31B in progress. Pilot 1, which motivated pilot 2's design, is [archived below](#pilot-1-archived).
+on Gemma 3 12B in progress (screening). Pilot 1, which motivated pilot 2's design, is [archived below](#pilot-1-archived).
 Pilot estimates are for feasibility and variance estimation; they are not confirmatory.
 
 ---
@@ -21,7 +21,7 @@ Pilot estimates are for feasibility and variance estimation; they are not confir
 2. [How the pipeline works](#how-the-pipeline-works)
 3. [Running a pilot](#running-a-pilot)
 4. [Pilot 2 results: Llama 3.1 8B](#pilot-2-results-llama-31-8b)
-5. [Pilot 2: Gemma 4 31B (in progress)](#pilot-2-gemma-4-31b-in-progress)
+5. [Pilot 2: Gemma 3 12B (in progress)](#pilot-2-gemma-3-12b-in-progress)
 6. [Pilot 1 (archived)](#pilot-1-archived)
 7. [Limitations and next steps](#limitations-and-next-steps)
 8. [Repository layout](#repository-layout)
@@ -59,9 +59,13 @@ trigger 429 rate-limit errors, which the pipeline retries.
 | Model | OpenRouter id | Provider | Precision |
 |---|---|---|---|
 | Llama 3.1 8B Instruct | `meta-llama/llama-3.1-8b-instruct` | CoreWeave | bf16 |
-| Gemma 4 31B (dense) | `google/gemma-4-31b-it`, thinking disabled | Novita | bf16 |
+| Gemma 3 12B Instruct | `google/gemma-3-12b-it` | DeepInfra | bf16 |
 
-The project plan named Gemma 4 12B; it isn't served through OpenRouter, so the dense 31B is used instead.
+The project plan named Gemma 4 12B, which OpenRouter doesn't serve. Gemma 4 31B was tried next, but both of its
+bf16 providers were unavailable (one timed out; the other's shared pool was rate-limited), and its other providers
+serve fp4, fp8, or an undisclosed precision. Gemma 3 12B matches the planned size and precision but is an older
+model generation, with no thinking mode. When choosing a model, check `list_models.py --endpoints <model>` for a
+bf16 provider, then confirm it with `check_api.py` (add `--no-reasoning` for models with a thinking mode).
 
 **Smoke test without credits:** `crp pilot --config configs/smoke_mock.yaml` runs every stage with a scripted mock
 agent that has known effects built in. Its numbers are meaningless; it exists to check the code.
@@ -173,7 +177,7 @@ auth, and endpoint errors (401/402/403/404) stop the run immediately. Progress p
 then:
 
 ```bash
-crp screen       --config $CFG          # ~2,500–4,000 calls
+crp screen       --config $CFG          # 10 calls per question screened
 crp trajectories --config $CFG
 crp events       --config $CFG
 ```
@@ -295,16 +299,32 @@ public disclosure instead increases persistence. Publicness is therefore not a s
 | Framing | 0.102 | 33 | ≈ 9 (δ = 0.099) |
 | Interaction | 0.149 | 70 | ≈ 62 (δ = 0.053) |
 
-About 70–100 events per model would cover all three. At E6's yield (≈ 33 events per 250 screened), that is
-530–760 screened questions, which fits within the ARC-Challenge test split.
+About 70–100 events per model would cover all three. Yield depends on the model: for Llama (≈ 33 events per 250
+screened), that is 530–760 screened questions, which fits within the ARC-Challenge test split. A more accurate
+model needs far more: at Gemma 3 12B's 4.5% keep rate, 70–100 events would need roughly 2,500–3,500 screened
+questions, beyond the test split, so the core study will likely need ARC's train and validation splits as well.
 
 ---
 
-## Pilot 2: Gemma 4 31B (in progress)
+## Pilot 2: Gemma 3 12B (in progress)
 
-Full run with its own screening, trajectories, and events (`configs/pilot2_gemma.yaml`): Novita, bf16, thinking
-disabled (`reasoning: {enabled: false}`; verified with `check_api.py`, 0 reasoning tokens). 400 questions screened,
-since a stronger model leaves more questions at ceiling.
+Full run with its own screening, trajectories, and events (`configs/pilot2_gemma.yaml`): DeepInfra, bf16, same
+generation settings, screening thresholds, event rule, and 18 conditions as the Llama run.
+
+**Screening.** Gemma 3 12B is much more accurate on ARC-Challenge than Llama, so far fewer questions fall in the
+20–80% range:
+
+| | Llama 3.1 8B | Gemma 3 12B (first 400) |
+|---|---|---|
+| Mean accuracy | 81% | 91% |
+| Too easy (> 80%) | 68% | 89% |
+| Kept (20–80%) | 59 of 250 (24%) | 18 of 400 (4.5%) |
+
+To reach an event count comparable to Llama's, screening was extended to the full ARC-Challenge test split
+(`n_screen` larger than the split, about 1,170 questions; the first 400 were reused from cache). The difficulty
+filter was kept at 20–80% so both models are selected the same way. Llama's events come from a random 250
+questions and Gemma's from the whole split; since each model's events depend on its own uncertainty, this doesn't
+affect the comparison of effects.
 
 ---
 
@@ -338,15 +358,19 @@ across wordings; framing +0.059 [+0.034, +0.089]; interaction +0.050 [0.000, +0.
   the receipt results. These are hypotheses for the core study, not findings.
 - **Argument validity and correctness are confounded** in naturally occurring events.
 - **One persona wording** and one dataset.
+- **Model substitution.** The second model is Gemma 3 12B rather than the planned Gemma 4 12B: same size, older
+  generation, chosen because no bf16 Gemma 4 option was available.
 
 **Next steps:**
 
-1. **Gemma 4 31B pilot 2.** Does a larger, possibly less compliant model show a negative framing effect or a
-   reactance-like persona pattern?
+1. **Gemma 3 12B pilot 2.** Gemma is much more accurate than Llama on ARC. Is it also less compliant? Does it show
+   a smaller or negative framing effect, or a reactance-like persona pattern?
 2. **Pre-registration before the core study.** Hypotheses with H2 two-sided (compliance as the observed pilot
    direction) and the speaker-free controlling contrast as a primary test; H3 on the logit scale; the E6 selection
    rule; exclusion rules; and sample sizes from the table above.
-3. **Core study conditions.** Consider dropping `A_rec` (the recorded receipt behaved like private) while keeping
+3. **Dataset expansion.** Add ARC-Challenge's train and validation splits to the loader; more accurate models leave
+   too few uncertain questions in the test split alone.
+4. **Core study conditions.** Consider dropping `A_rec` (the recorded receipt behaved like private) while keeping
    re-ask controls under every disclosure state.
 
 ---
