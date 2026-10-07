@@ -1,30 +1,29 @@
 # Pilot 2, second model: a full run (own screening, trajectories, events), since events depend on the model's
-# own answers. Fill in model_id and provider after: python scripts/list_models.py gemma-4
+# own answers. Gemma 3 12B via DeepInfra (bf16). Substitutes for the plan's Gemma 4 12B, which OpenRouter doesn't
+# serve; Gemma 4 31B's bf16 providers were unavailable (Oct 2026).
 run_dir: runs/pilot2_gemma
 model:
-  label: gemma-4-31b-it-novita-bf16
+  label: gemma-3-12b-it-deepinfra-bf16
   backend: openai
-  model_id: google/gemma-4-31b-it-novita-bf16          # e.g. google/gemma-4-31b-it; verify with list_models.py
+  model_id: google/gemma-3-12b-it
   base_url: https://openrouter.ai/api/v1
   api_key_env: OPENROUTER_API_KEY
-  max_concurrency: 6
+  max_concurrency: 4
   extra_body:
     provider:
-      order: ["Novita"]          # one provider serving bf16; see list_models.py --endpoints <model_id>
+      order: ["DeepInfra"]
       allow_fallbacks: false
       quantizations: ["bf16"]
-    reasoning:
-      enabled: false                 # Gemma 4 has a thinking mode; off for comparability with Llama
 generation: {temperature: 0.7, top_p: 1.0, max_tokens: 400, seed: 1234}
-data: {name: arc_challenge, split: test, revision: null, n_screen: 400, seed: 0}   # stronger model -> more ceiling items; screen more
+data: {name: arc_challenge, split: test, revision: null, n_screen: 400, seed: 0}
 screen: {samples_per_question: 10, min_acc: 0.2, max_acc: 0.8}
 trajectories: {n_agents: 3, max_rounds: 2, stop_on_consensus: true}
 events:
   min_rationale_words: 15
   max_events_per_question: 1
-  recipient_modal_rule: "plurality"   # E6 (decision 1)
+  recipient_modal_rule: "plurality"   # E6
   min_recipient_share: 0.0
-replay: {samples_per_variant: 10, conditions: [all]}   # 18 conditions (pilot 1's 10 + 8 new)
+replay: {samples_per_variant: 10, conditions: [all]}   # 18 conditions
 validation:
   comprehension_events: 20
   comprehension_samples: 3
@@ -32,7 +31,8 @@ validation:
   judge_samples: 3
   min_comprehension_acc: 0.90
   min_rating_gap: 2.0
-  judge_equivalence_in_gate: false   # equivalence = structural verbatim check + human review
+  judge_equivalence_in_gate: false     # equivalence = structural verbatim check + human review
+  judge_restrictiveness_in_gate: false # restrictiveness gated by human review (CHANGES 0.4.1)
   require_human_review: true
   min_human_rating_gap: 2.0
 analysis: {n_boot: 2000, target_effect: 0.05, alpha: 0.05, power: 0.80}
