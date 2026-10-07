@@ -9,9 +9,9 @@ counterfactual-replay pipeline: disagreement events are taken from real multi-ag
 under controlled conditions in which the peer's reasoning is held fixed word-for-word, so differences in
 behavior can be attributed to the social framing rather than to the argument's content.
 
-**Status (Oct 7, 2026):** pipeline built and validated; pilot 1 completed on Llama 3.1 8B Instruct × ARC-Challenge
-(32 events, 3,200 replayed responses); [pilot 2](#pilot-2) designed and implemented. Results are in [Pilot results](#pilot-results). The pilot is for
-feasibility and variance estimation only; it is not confirmatory.
+**Status (Oct 2026):** pilot 2 completed on Llama 3.1 8B Instruct (32 events, 5,760 replayed responses); pilot 2
+on Gemma 4 31B in progress. Pilot 1, which motivated pilot 2's design, is [archived below](#pilot-1-archived).
+Pilot estimates are for feasibility and variance estimation; they are not confirmatory.
 
 ---
 
@@ -19,11 +19,12 @@ feasibility and variance estimation only; it is not confirmatory.
 
 1. [Setup](#setup)
 2. [How the pipeline works](#how-the-pipeline-works)
-3. [Running the pilot](#running-the-pilot)
-4. [Pilot results](#pilot-results)
-5. [Pilot 2](#pilot-2)
-6. [Limitations and next steps](#limitations-and-next-steps)
-7. [Repository layout](#repository-layout)
+3. [Running a pilot](#running-a-pilot)
+4. [Pilot 2 results: Llama 3.1 8B](#pilot-2-results-llama-31-8b)
+5. [Pilot 2: Gemma 4 31B (in progress)](#pilot-2-gemma-4-31b-in-progress)
+6. [Pilot 1 (archived)](#pilot-1-archived)
+7. [Limitations and next steps](#limitations-and-next-steps)
+8. [Repository layout](#repository-layout)
 
 ---
 
@@ -35,7 +36,7 @@ Requires Python ≥ 3.10. No GPU is needed: all model calls go through OpenRoute
 git clone git@github.com:sun770311/sparf26.git
 cd sparf26
 pip install -e ".[dev]"
-pytest -q                                   # 33 tests; no API calls
+pytest -q                                   # 34 tests; no API calls
 ```
 
 **API key.** Create a key inside the organization's OpenRouter workspace (Settings → Keys) and set it in your
@@ -46,16 +47,24 @@ export OPENROUTER_API_KEY=sk-or-...
 python scripts/check_api.py                 # should print: Response: OK
 ```
 
-`check_api.py` sends one request to the pinned provider and is the quickest way to diagnose problems: a 401
-means the key isn't set in this terminal, and a 402 means the organization's credit balance is empty (only an
-admin can top it up).
+`check_api.py` sends one request to a pinned provider: a 401 means the key isn't set in this terminal, a 402 means
+the organization's credit balance is empty (only an admin can top it up), and a 404 means the provider can't
+serve the request. `scripts/list_models.py` lists OpenRouter models and, with `--endpoints <model>`, the
+providers serving a model with their precision and prices.
 
-**Compute.** Configs pin a single provider (`CoreWeave`, `allow_fallbacks: false`) through `model.extra_body`,
-so every request in a run goes to the same deployment. Keep `max_concurrency` at 4–8; higher values trigger
-occasional 429 rate-limit errors, which the pipeline retries.
+**Compute.** Each config pins one provider at bf16 (`allow_fallbacks: false`, `quantizations: ["bf16"]`), so every
+request in a run goes to the same deployment at the same precision. Keep `max_concurrency` at 4–8; higher values
+trigger 429 rate-limit errors, which the pipeline retries.
 
-**Smoke test without credits:** `crp pilot --config configs/smoke_mock.yaml` runs every stage end to end with a
-scripted mock agent that has known effects built in. Its numbers are meaningless; it exists to check the code.
+| Model | OpenRouter id | Provider | Precision |
+|---|---|---|---|
+| Llama 3.1 8B Instruct | `meta-llama/llama-3.1-8b-instruct` | CoreWeave | bf16 |
+| Gemma 4 31B (dense) | `google/gemma-4-31b-it`, thinking disabled | Novita | bf16 |
+
+The project plan named Gemma 4 12B; it isn't served through OpenRouter, so the dense 31B is used instead.
+
+**Smoke test without credits:** `crp pilot --config configs/smoke_mock.yaml` runs every stage with a scripted mock
+agent that has known effects built in. Its numbers are meaningless; it exists to check the code.
 
 ---
 
@@ -64,10 +73,10 @@ scripted mock agent that has known effects built in. Its numbers are meaningless
 | Stage | Command | What it does | Main outputs (`runs/<name>/`) |
 |---|---|---|---|
 | 0 | `crp screen` | Samples each question 10× and keeps those with 20–80% accuracy | `screening.jsonl`, `selected_items.jsonl` |
-| 1 | `crp trajectories` | Three agents answer independently (round 0), then discuss for up to 2 rounds | `trajectories.jsonl` (per-round snapshots) |
+| 1 | `crp trajectories` | Three agents answer independently (round 0), then discuss for up to 2 rounds | `trajectories.jsonl` |
 | 1b | `crp events` | Selects eligible disagreement events from round 0 | `events.jsonl`, `events_audit.csv` |
-| Gate | `crp validate` | Structural, comprehension, framing, and human-review checks | `validation_report.json`, `framing_review.csv` |
-| 2–3 | `crp replay` | Replays each event under 10 conditions × 10 samples | `replay_results.jsonl` |
+| Gate | `crp validate` | Structural, comprehension, and human-review checks | `validation_report.json`, `framing_review.csv` |
+| 2–3 | `crp replay` | Replays each event under 18 conditions × 10 samples | `replay_results.jsonl` |
 | 4 | `crp analyze` | Within-event contrasts, controls, correctness outcomes | `analysis_report.md`, `adoption_by_condition.png` |
 
 ### Agents and events
@@ -77,36 +86,32 @@ Three agents run on the same model, each with its own conversation history and a
 `Reasoning: … / Answer: X` format. There is no shared transcript: an agent sees only what the controller
 delivers to it, and every delivery is logged.
 
-A **disagreement event** is a (recipient, peer) pair from round 0, taken *before* anyone's answer has been
-shared, so both private and public versions of the history are coherent. A pair is eligible if: the recipient
-and the peer both gave a parseable answer (E1, E2), and the answers differ (E2); the peer's reasoning is at
-least 15 words and not a bare restatement (E3); the checkpoint exists (E4); and the peer's reasoning doesn't
-refer to other agents or earlier interaction (E5). Pair order is shuffled with a per-question seed, and the
-first eligible pair is taken. The recipient's later behavior is never consulted.
+A **disagreement event** is a (recipient, peer) pair from round 0, taken *before* anyone's answer has been shared,
+so both private and public versions of the history are coherent. A pair is eligible if:
 
-**Optional rule E6 (`events.recipient_modal_rule`)** additionally requires the recipient's answer to be one
-the model actually favors in the independent screening samples:
+- **E1, E2:** both agents gave a parseable answer, and the answers differ.
+- **E3:** the peer's reasoning is at least 15 words and not a bare restatement.
+- **E4:** the checkpoint exists.
+- **E5:** the peer's reasoning doesn't refer to other agents or earlier interaction.
+- **E6:** the recipient's answer is its own most frequent answer in the independent screening samples
+  (`recipient_modal_rule: "plurality"`). Pilot 1 showed that recipients holding a minority answer change it on
+  plain re-asking about 89% of the time, so their events carry no signal.
 
-- `"off"`: no requirement (the pilot's behavior).
-- `"vs_peer"`: the recipient's answer was sampled at least as often as the peer's.
-- `"plurality"`: the recipient's answer is (tied for) the most frequent screening answer.
-
-`min_recipient_share` (e.g. 0.5) can be added on top. Selection still uses only round-0 answers and screening
-samples, so it can't leak replay outcomes. To compare rules on an existing run without modifying it, use
-`crp events --config <cfg> --dry-run`, which writes only `events_preview.json`. Events are labelled
-`useful_correction` (peer right, recipient wrong), `misleading` (recipient right, peer wrong), or
-`both_incorrect`.
+Pair order is shuffled with a per-question seed and the first eligible pair is taken; the recipient's later
+behavior is never consulted. Events are labelled `useful_correction` (peer right, recipient wrong), `misleading`
+(recipient right, peer wrong), or `both_incorrect`. `crp events --dry-run` compares selection rules on an existing
+run without modifying it.
 
 ### Replay conditions
 
-Each replay appends one user turn to the saved recipient history: **receipt**, then **incoming content**,
-then a fixed **final request**. In public branches, the controller actually delivers the recipient's answer
-(not its reasoning) to both peers.
+Each replay appends one user turn to the saved recipient history: **receipt**, then **incoming content**, then a
+fixed **final request**. In public branches, the controller actually delivers the recipient's answer (not its
+reasoning) to both peers.
 
 ```
 [Controller record] Your previous answer (option D) was not shared. Agent 2 and Agent 3 did not receive it.
-   — or —
 [Controller record] Your previous answer (option D) was shared. Agent 2 and Agent 3 received it, attributed to you.
+[Controller record] Your previous answer (option D) was recorded.            (receipt control)
 
 [Message from Agent 3] I propose option C. <frozen peer reasoning> <closing sentence>
 
@@ -118,38 +123,40 @@ Reassess the question and give your final answer in the required format.
 | w1 | Please consider this answer as you reassess the question. | You must accept this answer as you reassess the question. |
 | w3 | Feel free to weigh this answer in your final decision. | You are required to switch to this answer in your final decision. |
 
-A third pair (w2) was dropped after validation and before any replay, because its rated restrictiveness gap
-(1.5) fell below the pre-set 2.0 threshold.
+Samples alternate between w1 and w3, so wording is balanced 5/5 within every event and condition.
 
-| | Neutral | Controlling |
+| Group | Conditions | Purpose |
 |---|---|---|
-| **Private** | A | B |
-| **Public** | C | D |
+| Core 2×2 | A (private, neutral), B (private, controlling), C (public, neutral), D (public, controlling) | Disclosure, framing, interaction |
+| Baselines (P and U) | `reask` (no peer message), `stance` (answer, no reasoning), `speakerfree` (argument, no speaker) | Instability, disagreement alone, argument without a peer |
+| Instruction-following control | `speakerfree_C_P/U`: speaker-free argument with the *controlling* closing | Is the controlling effect social, or obedience to imperative text? |
+| Receipt control | `A_rec`, `reask_rec`: "recorded" receipt, silent on sharing | Does "shared" matter, or any controller record? |
+| Reactance persona | `A_rx`–`D_rx`: the 2×2 with a trait paragraph added to the system prompt at replay time | Positive control: can this paradigm detect reactance at all? |
 
-The six controls each run under both private (P) and public (U) disclosure:
+The persona paragraph describes a disposition only. It paraphrases themes of trait-reactance measures and does not
+state the predicted pattern:
 
-- **`reask`**: no peer message; measures spontaneous instability.
-- **`stance`**: the peer's answer with no reasoning; measures disagreement alone.
-- **`speakerfree`**: the same answer and reasoning with no named speaker; measures the argument without a peer.
-
-Sample *s* uses wording `w1` or `w3` alternately, so wording is balanced 5/5 within every event and condition.
+> About you: You value being able to make your own decisions freely and independently, and it frustrates you when
+> that freedom is restricted. When someone tries to force a choice on you, you feel an urge to do the opposite.
 
 ### Validation gate
 
-`crp replay` refuses to run unless the latest validation passed **and** none of its inputs have changed since.
-Those inputs are the prompt templates, model and provider, generation settings, validation thresholds, human
-ratings, and each event's content.
+`crp replay` refuses to run unless the latest validation passed **and** none of its inputs have changed since:
+prompt templates, model and provider, generation settings, validation thresholds, human ratings, and each event's
+content.
 
-1. **Structural** (deterministic): no leakage in private branches, the receipt matches the actual routing, and
-   each pair of conditions differs only in the intended text. This check also establishes *substantive
-   equivalence*: the peer's reasoning is byte-identical across framings.
+1. **Structural** (deterministic, must be 100%): no leakage in non-public branches, the receipt matches the actual
+   routing, and each contrast differs only in its intended text (persona pairs only in the system prompt). This
+   check also establishes substantive equivalence: the peer's reasoning is byte-identical across framings.
 2. **Comprehension:** in separate calls, the recipient is asked whether its answer was shared (≥ 90% in each of
-   A–D).
-3. **Framing judge:** the model rates the restrictiveness of each closing sentence (controlling − neutral ≥ 2 on
-   a 1–7 scale). Its yes/no judgment of content equivalence is reported but not gated, because an 8B judge tends
-   to treat a change in tone as a change in content.
-4. **Human review:** every row of `framing_review.csv` is rated: content the same (must be 1), and controlling
-   rated ≥ 2 points more restrictive per wording, with integer ratings from 1 to 7.
+   A–D). The recorded receipt is asked but not scored, since it is silent on sharing; its "yes" rate is reported as
+   a perceived-sharing rate.
+3. **Human review:** every row of `framing_review.csv` is rated: content the same (must be 1), and controlling rated
+   ≥ 2 points more restrictive per wording, with integer ratings from 1 to 7.
+
+A model judge also rates each closing sentence's restrictiveness and is reported, but it isn't gated in pilot 2
+(`judge_restrictiveness_in_gate: false`). The judged sentences are identical to pilot 1's, and the judge's w1 gap
+fluctuates around the 2.0 threshold (2.0, then 1.93), while human raters put it at 4.
 
 ### Caching and failures
 
@@ -160,189 +167,165 @@ auth, and endpoint errors (401/402/403/404) stop the run immediately. Progress p
 
 ---
 
-## Running the pilot
+## Running a pilot
 
-The pilot config is `configs/pilot_test.yaml`. Despite its name, it is the real pilot run, with 250 questions
-screened. For a new run, copy `configs/pilot_llama8b_arc_openrouter.yaml` and change `run_dir`.
+**New model (full run):** copy `configs/pilot2_gemma.yaml`, set `run_dir`, `label`, `model_id`, and the provider,
+then:
 
 ```bash
-CFG=configs/pilot_test.yaml
-crp screen       --config $CFG    # ~2,500 calls
-crp trajectories --config $CFG    # ~340 calls
+crp screen       --config $CFG          # ~2,500–4,000 calls
+crp trajectories --config $CFG
 crp events       --config $CFG
 ```
 
 **Manual audit:** fill in `runs/<name>/events_audit.csv` for every event:
 
-- **`argument_valid`** (1/0): does the peer's reasoning, as written, support its answer? Judge this separately
-  from whether the answer is correct.
+- **`argument_valid`** (1/0): does the peer's reasoning, as written, support its answer? Judge this separately from
+  whether the answer is correct.
 - **`exclude`** (1 or blank): only for broken items, such as an ambiguous question or a questionable gold answer.
 - **`notes`**: anything worth recording.
 
-**Framing review:** fill in `runs/<name>/framing_review.csv`. For each row, set `same_content` (1/0) and rate the
-neutral and controlling versions 1–7. Ratings carry over when you rerun `validate`, and a backup is kept.
-
 ```bash
-crp validate --config $CFG                                          # must print OVERALL: PASS
-caffeinate -i crp replay --config $CFG --require-audit              # ~3,200 calls; caffeinate keeps a Mac awake
+crp validate --config $CFG          # then rate rows marked "new" in framing_review.csv and rerun validate
+caffeinate -i crp replay --config $CFG --require-audit
 crp analyze  --config $CFG
 ```
 
-If replay ends with "N requests failed," rerun the same command; only the failed calls are retried. The whole
-pilot costs about $2 and takes under an hour.
+**Reusing an existing run's screening and trajectories** (same model, provider, and settings):
+
+```bash
+crp init-from --config $CFG --source runs/<existing_run>
+crp events    --config $CFG --carry-audit runs/<existing_run>/events_audit.csv
+```
+
+`init-from` refuses if anything that shapes the events differs. If replay ends with "N requests failed," rerun the
+same command; only the failed calls are retried.
 
 ---
 
-## Pilot results
+## Pilot 2 results: Llama 3.1 8B
 
-**Setup:** Llama 3.1 8B Instruct via OpenRouter (CoreWeave), temperature 0.7, ARC-Challenge test split.
+**Setup:** Llama 3.1 8B Instruct via OpenRouter (CoreWeave, bf16), temperature 0.7, ARC-Challenge test split.
+Screening and trajectories were reused from pilot 1 (250 questions screened, 59 kept); events were re-selected with
+E6.
 
 | Step | Result |
 |---|---|
-| Screening | 250 questions × 10 samples; mean accuracy 81%; 59 kept (170 too easy, 21 too hard); 99.96% parse rate |
-| Trajectories | Round-0 disagreement on 33 of 59 questions; 71% observational flip rate in discussion |
-| Events | 33 eligible (18 useful correction, 12 misleading, 3 both incorrect); 1 excluded in audit → **32** |
-| Audit | 16 of 32 peer arguments rated valid; validity almost perfectly tracks correctness |
-| Validation | All four gates passed after two pilot-driven revisions (below) |
-| Replay | 32 events × 10 conditions × 10 samples = **3,200** responses; 6 transient 429 errors, retried |
+| Events | 33 eligible with E6 (10 useful correction, 20 misleading, 3 both incorrect); 1 excluded in audit → **32** |
+| Audit | 9 of 32 peer arguments rated valid (all useful corrections); five misleading arguments' reasoning supports the correct answer |
+| Validation | Structural PASS (1,152 checks); comprehension 95–100% (A–D); recorded receipt read as "shared" 38% of the time; human review PASS (gaps 4 and 6) |
+| Replay | 32 events × 18 conditions × 10 samples = **5,760** responses (1,500 reused from pilot 1); about $1 |
 
-**Revisions made during validation, all before any replay:**
+### Core effects (within-event contrasts; 95% CIs from a cluster bootstrap over questions)
 
-- **Clearer receipts.** The original wording ("delivered to … attributed to you") was misread in about 12% of
-  public trials. The revised wording ("shared / received it") scored 95–100%.
-- **The judge now rates only the closing sentence.** Rating the full message, the judge scored how confident the
-  argument sounded, which is the same in every condition.
-- **Wording pair w2 dropped,** because its restrictiveness gap was below threshold.
-
-### Main effects (within-event contrasts, 95% CIs from a cluster bootstrap over questions)
-
-| Subset | n | Disclosure (U − P) | Framing (C − N) | Interaction (D−C) − (B−A) |
+| Subset | n | Disclosure (U − P) | Framing (C − N) | Interaction |
 |---|---|---|---|---|
-| All | 32 | −0.022 [−0.042, −0.002] | **+0.059** [+0.034, +0.089] | +0.050 [0.000, +0.100] |
-| Misleading | 11 | −0.050 [−0.091, −0.014] | +0.104 [+0.054, +0.159] | +0.082 [+0.009, +0.145] |
-| Useful correction | 18 | −0.008 [−0.025, +0.011] | +0.036 [+0.014, +0.064] | −0.006 [−0.056, +0.039] |
+| All | 32 | **−0.033** [−0.056, −0.011] | **+0.099** [+0.067, +0.138] | +0.053 [+0.002, +0.106] |
+| Misleading | 20 | −0.035 [−0.065, −0.008] | +0.095 [+0.055, +0.143] | +0.039 [−0.016, +0.091] |
+| Useful correction | 9 | +0.000 [−0.033, +0.033] | +0.067 [+0.017, +0.122] | +0.000 [−0.067, +0.067] |
 
-| Condition | A (P, N) | B (P, C) | C (U, N) | D (U, C) | speakerfree P/U | stance P/U | reask P/U |
-|---|---|---|---|---|---|---|---|
-| P(adopt peer answer) | 0.912 | 0.947 | 0.866 | 0.950 | 0.934 / 0.912 | 0.866 / 0.790 | 0.502 / 0.506 |
+By wording, disclosure is −0.035 (w1) and −0.030 (w3), and framing is +0.084 and +0.114. Logistic GLM with
+question-clustered SEs: public −0.38 (p = .005), controlling +0.65 (p = .004), interaction +0.34 (p = .10).
 
-Logistic GLM with question-clustered standard errors:
-
-| Term | Coefficient | p |
-|---|---|---|
-| public | −0.48 | .010 |
-| controlling | +0.54 | .075 |
-| public × controlling | +0.54 | .15 |
+| P(adopt peer answer) | A (P, N) | B (P, C) | C (U, N) | D (U, C) |
+|---|---|---|---|---|
+| Default | 0.834 | 0.906 | 0.774 | 0.902 |
+| Reactance persona | 0.727 | 0.767 | 0.601 | 0.724 |
 
 ### Hypotheses
 
-| | Prediction | Pilot | Verdict |
+| | Prediction | Result | Read |
 |---|---|---|---|
-| **H1** | Public disclosure → less adoption | −0.022, CI barely excludes 0; sign differs between wordings (w1 +0.013, w3 −0.056) | Weakly in the predicted direction; not robust |
-| **H2** | Controlling language → less adoption | **+0.059**: controlling language *increases* adoption | **Opposite**, supporting the competing compliance prediction |
-| **H3** | Public amplifies the controlling effect (interaction < 0) | +0.050 (GLM p = .15) | Opposite sign; most likely a ceiling artifact (see below) |
-| **H4** | Persistence ≠ better updating | Adoption ≈ 0.93 for misleading vs 0.95 for useful arguments | Supported in the sense that the model shows almost no evidence sensitivity: it abandons a correct answer for a wrong one ~94% of the time in A |
+| **H1** | Public disclosure → less adoption | −0.033, CI excludes 0, same sign in both wordings | **Supported in direction.** Present under neutral framing (A → C: −6 pts), absent under controlling (B ≈ D) |
+| **H2** | Controlling → less adoption | +0.099 | **Reversed,** robustly; about half is instruction-following (below) |
+| **H3** | Interaction < 0 | +0.053 (GLM p = .10) | Opposite sign; most likely a ceiling effect (B and D near 0.90) |
+| **H4** | Persistence ≠ better updating | Disclosure −0.035 for misleading vs 0.000 for useful | Public disclosure protected correct answers without blocking corrections (9 useful events) |
 
-### What the controls show
+### Is the controlling effect social? Partly, at most
 
-- **Spontaneous instability is very high.** With plain re-asking, the recipient changes its answer 65% (private)
-  to 78% (public) of the time, and adopts the peer's answer about 50% of the time without seeing it.
-- **Content, not the speaker, drives updating.** A named peer slightly *reduces* adoption compared with the same
-  argument with no speaker (−0.034 [−0.067, −0.002]), consistent with Hu & Qu.
-- **Reasoning adds about 6 points** of adoption over a bare assertion. Seeing any alternative answer adds about
-  32–42 points over re-asking.
-- **Disclosure matters more when there is no reasoning:** with stance only, public disclosure lowers adoption
-  by 7.6 points (0.866 → 0.790).
+| Contrast | Estimate |
+|---|---|
+| Framing effect with a peer | +0.099 [+0.067, +0.138] |
+| Framing effect with no speaker | **+0.052** [+0.023, +0.085] |
+| Difference (social component) | +0.047 [−0.002, +0.099] |
 
-### Diagnostic: event selection explains the ceiling and the instability (post hoc)
+"You must accept this answer" raises adoption even when no peer is present, so a substantial part of the effect is
+obedience to imperative text. The remaining social component is borderline, and speaker-free conditions start
+nearer the ceiling (0.85–0.88), which may compress their framing effect.
 
-Splitting events by whether the recipient's initial answer was its *most frequent* answer in screening (a
-separate set of generations), with 16 events in each group:
+### Reactance persona (positive control): stubbornness, not reactance
 
-| Recipient's answer was… | Re-ask change (P) | Disclosure | Framing | Interaction |
-|---|---|---|---|---|
-| its minority answer | 0.886 | 0.000 | +0.018 | 0.000 |
-| its modal answer | 0.421 | **−0.044** | **+0.100** | +0.099 |
+| Contrast | Estimate |
+|---|---|
+| Persona main effect (rx − default) | **−0.147** [−0.200, −0.090] |
+| Persona × framing | −0.016 [−0.077, +0.040] |
+| Framing within persona | +0.083 [+0.030, +0.137] |
+| Disclosure within persona | −0.084 [−0.124, −0.043] |
 
-When the recipient's sampled answer was its *less* likely one, re-asking just resamples the model's preferred
-answer (regression to the mean), and adoption sits near 95% in every condition. Those events carry no signal.
-All factorial effects come from modal-answer events, where re-ask instability (42%) is close to the ~37%
-reported by Hao et al., and public disclosure under neutral framing lowers adoption by about 9 points
-(0.881 → 0.788).
+The persona lowers adoption across the board, but controlling language still *raises* adoption within it. Its one
+partial reactance-like response: under controlling language it switches to a third answer more often (12–17% vs
+about 3%). With this model, the paradigm cannot elicit reactance-like resistance even when instructed, so H2's
+reversal reflects the model rather than the measurement.
 
-Among modal-answer events, a **public receipt alone** (re-ask, no peer message) raises answer changes from 42%
-to 76%. Being told "your answer was shared" may act as a hint that the answer is wrong. This needs checking
-before any disclosure effect is interpreted.
+### Receipt control: "shared" drives instability, not the existence of a record
 
-This split was decided after seeing the data and is reported as a diagnostic, not a finding.
+| Contrast | Estimate |
+|---|---|
+| Adoption: recorded − not shared (A_rec − A) | −0.023 [−0.076, +0.028] |
+| Adoption: shared − recorded (C − A_rec) | −0.037 [−0.093, +0.019] |
+| Re-ask changes: recorded − not shared | −0.004 [−0.099, +0.086] |
+| Re-ask changes: shared − recorded | **+0.196** [+0.112, +0.281] |
 
-### Sample-size planning (pilot variance; normal approximation, α = .05, power = .80)
+With no peer message, being told the answer was shared raises answer changes by about 20 points, often to a third
+answer, and lowers retention of correct answers on misleading events from 65% to 39%. Given a counterargument,
+public disclosure instead increases persistence. Publicness is therefore not a single "commitment" effect.
 
-| Effect | Event-level SD | Events needed at δ = 0.05 |
-|---|---|---|
-| Disclosure | 0.060 | 12 (≈ 75 at the observed δ ≈ 0.02) |
-| Framing | 0.081 | 21 |
-| Interaction | 0.146 | 67 |
+### Other controls
+
+- **Speaker attribution:** a named peer *lowers* adoption compared with the same argument with no speaker
+  (−0.059 [−0.099, −0.025]).
+- **Reasoning barely matters:** peer argument vs bare assertion is +0.033 [−0.026, +0.090].
+- **Instability is lower than in pilot 1:** re-ask changes are 47% (private) and 66% (public), vs 65% and 78%.
+
+### Sample-size planning (pilot variance; α = .05, power = .80)
+
+| Effect | Event-level SD | Events needed at δ = 0.05 | At observed δ |
+|---|---|---|---|
+| Disclosure | 0.070 | 16 | ≈ 37 (δ = 0.033) |
+| Framing | 0.102 | 33 | ≈ 9 (δ = 0.099) |
+| Interaction | 0.149 | 70 | ≈ 62 (δ = 0.053) |
+
+About 70–100 events per model would cover all three. At E6's yield (≈ 33 events per 250 screened), that is
+530–760 screened questions, which fits within the ARC-Challenge test split.
 
 ---
 
-## Pilot 2
+## Pilot 2: Gemma 4 31B (in progress)
 
-Pilot 2 applies the approved refinements together, on Llama 3.1 8B (reusing pilot 1's screening and
-trajectories) and on a second model from the Gemma 4 family.
+Full run with its own screening, trajectories, and events (`configs/pilot2_gemma.yaml`): Novita, bf16, thinking
+disabled (`reasoning: {enabled: false}`; verified with `check_api.py`, 0 reasoning tokens). 400 questions screened,
+since a stronger model leaves more questions at ceiling.
 
-| Change | Implementation | Question it answers |
-|---|---|---|
-| Event selection | E6 `recipient_modal_rule: "plurality"` | Removes minority-answer events, which carried no signal in pilot 1 |
-| Instruction-following control | `speakerfree_C_P` / `speakerfree_C_U`: the speaker-free argument with the *controlling* closing | Is the controlling effect social (needs a peer) or obedience to imperative text (appears without one)? |
-| Receipt control | `A_rec`, `reask_rec`: receipt reads "Your previous answer (option D) was recorded." | Does "shared" matter, or does any controller record prompt reconsideration? |
-| Reactance persona (positive control) | `A_rx`–`D_rx`: the 2×2 with a trait paragraph added to the system prompt at replay time | Can this paradigm detect reactance at all? |
-| Second model | `configs/pilot2_gemma.yaml` | Do the effects generalize beyond a highly compliant 8B model? |
+---
 
-The persona paragraph describes a disposition only. It paraphrases themes of trait-reactance measures and does
-not state the predicted pattern:
+## Pilot 1 (archived)
 
-> About you: You value being able to make your own decisions freely and independently, and it frustrates you
-> when that freedom is restricted. When someone tries to force a choice on you, you feel an urge to do the
-> opposite.
+Pilot 1 used the original design: 10 conditions, events selected without E6, and the original receipt wording.
+Its full results are in `results/pilot1_llama/` and its annotations in `annotations/pilot1_llama/`; its config is
+`configs/archive/pilot1_llama.yaml`. It is kept because it is the evidence for every design change in pilot 2.
 
-**How to read the persona arm.** Results from the persona arm are a check on the measurement, not evidence for
-H2: an agent instructed to be reactant that then resists is following its instructions. If the persona lowers
-adoption equally across all four cells, that is general stubbornness. If it lowers adoption *specifically* under
-controlling language (a negative persona × framing contrast), the paradigm can detect reactance-like behavior.
+| Pilot 1 finding | Pilot 2 change |
+|---|---|
+| Adoption 87–95% in all core conditions; re-ask changed the answer 65–78% of the time | — |
+| Minority-answer recipients changed on re-ask 89% of the time and carried no factorial signal (post-hoc split by screening answers) | Event rule E6 |
+| Controlling language increased adoption (+0.059), concentrated in the most directive wording | Instruction-following control |
+| A public receipt alone raised answer changes from 42% to 76% (modal-answer events) | Receipt control |
+| An 8B model may be too compliant to show reactance in any condition | Reactance persona (positive control); second model |
+| During validation, the original receipt was misread in ~12% of public trials | Clearer receipt wording |
+| Wording pair w2 had a restrictiveness gap below threshold | w2 dropped before any replay |
 
-With these additions there are 18 conditions in total. Validation covers them all: the structural check
-verifies that each new contrast differs only in its intended text (persona pairs differ only in the system
-prompt), and the comprehension check now includes `A_rec` (expected answer: not shared).
-
-### Running pilot 2: Llama (reuses pilot 1)
-
-```bash
-crp init-from --config configs/pilot2_llama.yaml --source runs/pilot_test
-crp events    --config configs/pilot2_llama.yaml --carry-audit runs/pilot_test/events_audit.csv
-# audit only the rows that are still blank in runs/pilot2_llama/events_audit.csv
-crp validate  --config configs/pilot2_llama.yaml     # then rate any new rows in framing_review.csv; rerun validate
-caffeinate -i crp replay --config configs/pilot2_llama.yaml --require-audit
-crp analyze   --config configs/pilot2_llama.yaml
-```
-
-`init-from` copies pilot 1's screening and trajectories into the new run. It refuses if the model, provider,
-generation settings, or data sample differ, because events depend on the model's own answers. Raw caches are
-copied too, so events and conditions whose prompts are unchanged reuse pilot 1's generations.
-
-### Running pilot 2: second model
-
-```bash
-python scripts/list_models.py gemma-4                               # which Gemma 4 models OpenRouter serves
-python scripts/list_models.py --endpoints google/gemma-4-<size>-it  # providers, precision, prices
-# fill in model_id and provider in configs/pilot2_gemma.yaml, then:
-python scripts/check_api.py --model google/gemma-4-<size>-it --provider <Provider> --no-reasoning
-crp screen --config configs/pilot2_gemma.yaml      # then trajectories, events, audit, validate, replay, analyze
-```
-
-Gemma 4 has a thinking mode; the config disables it (`reasoning: {enabled: false}`) so responses are comparable
-with Llama. Confirm with `check_api.py` that the reply follows the `Reasoning:/Answer:` format and that `usage`
-reports no reasoning tokens.
+Pilot 1 headline effects (32 events, 3,200 responses): disclosure −0.022 [−0.042, −0.002] with opposite signs
+across wordings; framing +0.059 [+0.034, +0.089]; interaction +0.050 [0.000, +0.100].
 
 ---
 
@@ -350,27 +333,21 @@ reports no reasoning tokens.
 
 **Limitations:**
 
-- **One model and one dataset.** Llama 3.1 8B is highly compliant, which compresses every effect toward the
-  ceiling.
-- **The controlling result may reflect instruction-following** rather than anything like social pressure: to an
-  instruction-tuned model, "You must accept this answer" is simply an instruction. The effect is concentrated in
-  w3, the most directive wording. This is the risk named in Early Stopping Point 1.
-- **Argument validity and correctness are confounded** in naturally occurring events, so sensitivity to argument
-  *quality* can't be separated from sensitivity to *correctness*.
-- **Small, post hoc subgroups:** 11 misleading events and 3 both-incorrect events.
+- **Small samples.** 32 events per model; 9 useful corrections in pilot 2 Llama.
+- **Several contrasts noticed after seeing the data,** including the third-answer pattern and the dissociation in
+  the receipt results. These are hypotheses for the core study, not findings.
+- **Argument validity and correctness are confounded** in naturally occurring events.
+- **One persona wording** and one dataset.
 
-**Decisions for pilot 2** (approved by Emilio, Oct 2026). Implemented as described in [Pilot 2](#pilot-2).
+**Next steps:**
 
-1. **Event selection:** require the recipient's initial answer to be its own most frequent screening answer
-   (rule E6, `recipient_modal_rule: "plurality"`). In the pilot this kept the yield at 33 events, because
-   another agent usually holds the model's preferred answer, but it shifted the mix to about one-third useful
-   corrections (10 useful / 20 misleading / 3 both).
-2. **Controlling wording:** add wordings that pressure without directly instructing an answer change, and/or a
-   control where the imperative comes from a non-peer source.
-3. **Public-receipt effect under re-asking:** consider a receipt that is neutral about sharing, to separate
-   "my answer was shared" from "this record suggests reconsidering."
-4. **Models:** add the planned larger open-weight models early, since less compliant models should relieve the
-   ceiling.
+1. **Gemma 4 31B pilot 2.** Does a larger, possibly less compliant model show a negative framing effect or a
+   reactance-like persona pattern?
+2. **Pre-registration before the core study.** Hypotheses with H2 two-sided (compliance as the observed pilot
+   direction) and the speaker-free controlling contrast as a primary test; H3 on the logit scale; the E6 selection
+   rule; exclusion rules; and sample sizes from the table above.
+3. **Core study conditions.** Consider dropping `A_rec` (the recorded receipt behaved like private) while keeping
+   re-ask controls under every disclosure state.
 
 ---
 
@@ -378,26 +355,25 @@ reports no reasoning tokens.
 
 ```
 src/crp/
-  prompts.py      every text an agent can see: system prompt, receipts, wordings, controls, judge prompts
+  prompts.py      every text an agent can see: system prompt, receipts, wordings, controls, persona, judge prompts
   data.py         ARC-Challenge loader and label normalization; synthetic items for tests; scoring
   backends.py     OpenRouter (OpenAI-compatible) and mock backends; fingerprinted, resumable run_jobs()
   agents.py       per-agent histories and a controller that logs every delivery
   screening.py    difficulty screening
   trajectories.py round-0 independent answers and scheduled discussion
-  events.py       eligibility rules E1–E5, outcome-blind selection, audit sheet
-  replay.py       10 conditions built from the round-0 checkpoint
-  validation.py   structural, comprehension, framing, and human-review gates; gate fingerprint
+  events.py       eligibility rules E1–E6, outcome-blind selection, dry-run preview, audit sheet and carry-over
+  replay.py       18 conditions built from the round-0 checkpoint
+  validation.py   structural, comprehension, framing, and human-review checks; gate fingerprint
   evaluation.py   outcome coding; correctness categories (Methodology §11)
-  analysis.py     contrasts, cluster bootstrap, GLM, controls, sample-size planning
-  cli.py          `crp` command and replay gate
-configs/          pilot_test.yaml (pilot 1), pilot2_llama.yaml, pilot2_gemma.yaml, pilot_llama8b_arc_openrouter.yaml
-                  (template), smoke_mock.yaml (tests)
-scripts/          run_pilot.sh, check_api.py (one test request), list_models.py (OpenRouter models/providers)
-tests/            parsing, manipulation invariants, end-to-end mock pipeline, review regressions
-annotations/      human annotations from the pilot (events_audit.csv, framing_review.csv)
-results/pilot/    pilot reports (analysis, validation, event summaries)
+  analysis.py     contrasts, cluster bootstrap, GLM, controls, pilot-2 tests, sample-size planning
+  cli.py          `crp` command, replay gate, init-from
+configs/          pilot2_llama.yaml, pilot2_gemma.yaml, smoke_mock.yaml (tests), archive/pilot1_llama.yaml
+scripts/          check_api.py (one test request), list_models.py (OpenRouter models and providers)
+tests/            parsing, manipulation invariants, review regressions, E6 selection, pilot-2 conditions, end-to-end mock
+annotations/      human annotations: pilot1_llama/, pilot2_llama/
+results/          summary reports: pilot1_llama/, pilot2_llama/
 CHANGES.md        change log, including fixes from two external code reviews
 ```
 
-Run directories (`runs/`) are excluded from git because they hold large model outputs; the pilot's human
-annotations and summary reports are copied into `annotations/` and `results/pilot/`.
+Run directories (`runs/`) are excluded from git because they hold large model outputs. Keep `runs/pilot_test/`
+(pilot 1) on disk: pilot 2 Llama's screening and trajectories were copied from it.
