@@ -5,6 +5,8 @@ starts from the saved history ("reset to the saved history for every sample").
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import random
 import re
@@ -40,6 +42,10 @@ class Backend:
     def generate(self, reqs: list[GenRequest], gen: GenConfig) -> list[GenResult]:
         raise NotImplementedError
 
+    def identity(self) -> dict:
+        """What model produced a generation; part of the cache key."""
+        return {"backend": self.name}
+
     def render(self, messages: list[dict]) -> str:
         """Exact prompt string the model sees (for audits). Falls back to a readable dump."""
         return "\n".join(f"<{m['role']}>\n{m['content']}" for m in messages)
@@ -56,6 +62,9 @@ class VLLMBackend(Backend):
                        tensor_parallel_size=mc.tensor_parallel_size,
                        gpu_memory_utilization=mc.gpu_memory_utilization, seed=0)
         self.tok = self.llm.get_tokenizer()
+
+    def identity(self):
+        return {"backend": self.name, "model_id": self.mc.model_id, "revision": self.mc.revision, "dtype": self.mc.dtype}
 
     def render(self, messages):
         return self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
@@ -80,8 +89,13 @@ class OpenAICompatBackend(Backend):
         from openai import OpenAI
 
         key = os.environ.get(mc.api_key_env, "") if mc.api_key_env else ""
-        self.client = OpenAI(base_url=mc.base_url, api_key=key or "EMPTY")
+        # Short timeout and no hidden client-side retries: a dead connection fails in 2 min instead of hanging.
+        self.client = OpenAI(base_url=mc.base_url, api_key=key or "EMPTY", timeout=120, max_retries=0)
         self.mc = mc
+
+    def identity(self):
+        return {"backend": self.name, "model_id": self.mc.model_id, "base_url": self.mc.base_url,
+                "extra_body": self.mc.extra_body}
 
     def _one(self, r: GenRequest, gen: GenConfig) -> GenResult:
         err = None
@@ -93,6 +107,9 @@ class OpenAICompatBackend(Backend):
                 ch = resp.choices[0]
                 return GenResult(r.request_id, ch.message.content or "", ch.finish_reason, attempts=attempt + 1)
             except Exception as e:  # rate limits, timeouts
+                code = getattr(e, "status_code", None)
+                if code in (401, 402, 403, 404):  # auth, credits, key limit, no endpoint: retrying won't help
+                    raise RuntimeError(f"Non-retryable API error {code}: {e}") from e
                 err = f"{type(e).__name__}: {e}"
                 time.sleep(min(60, 2 ** attempt))
         return GenResult(r.request_id, "", "error", error=err, attempts=6)
@@ -184,25 +201,46 @@ def make_backend(mc: ModelConfig) -> Backend:
     return {"vllm": VLLMBackend, "openai": OpenAICompatBackend, "mock": MockBackend}[mc.backend](mc)
 
 
+def cache_key(r: GenRequest, gen: GenConfig, identity: dict) -> str:
+    """Request id + hash of everything that determines the output distribution. Changing prompts, history,
+    seed, sampling settings, or model invalidates the cache instead of silently reusing old generations."""
+    payload = json.dumps([r.messages, r.seed, gen.temperature, gen.top_p, gen.max_tokens, identity],
+                         sort_keys=True, default=str)
+    return f"{r.request_id}#{hashlib.sha256(payload.encode()).hexdigest()[:16]}"
+
+
 def run_jobs(backend: Backend, reqs: list[GenRequest], gen: GenConfig, out_path: str | Path | None = None,
-             chunk_size: int = 2048, timing_path: str | Path | None = None, stage: str = "") -> dict[str, dict]:
-    """Run requests with resumability: results already in out_path (by request_id) are reused."""
+             chunk_size: int = 256, timing_path: str | Path | None = None, stage: str = "") -> dict[str, dict]:
+    """Run requests with resumability. A saved row is reused only if its cache_key matches exactly and it is
+    not an error (failed calls are retried on the next run, never treated as results)."""
+    ident = backend.identity()
+    keys = {r.request_id: cache_key(r, gen, ident) for r in reqs}
     done: dict[str, dict] = {}
     if out_path:
         for row in read_jsonl(out_path):
-            done[row["request_id"]] = row
+            if row.get("cache_key") and not row.get("error"):
+                done[row["cache_key"]] = row
     seeds = {r.request_id: r.seed for r in reqs}
-    todo = [r for r in reqs if r.request_id not in done]
+    todo = [r for r in reqs if keys[r.request_id] not in done]
+    if reqs:
+        print(f"  [{stage}] {len(reqs) - len(todo)}/{len(reqs)} cached, {len(todo)} to generate")
     for i in range(0, len(todo), chunk_size):
         batch = todo[i: i + chunk_size]
         t0 = time.time()
         results = backend.generate(batch, gen)
         dt = time.time() - t0
-        rows = [{"request_id": res.request_id, "text": res.text, "finish_reason": res.finish_reason,
-                 "error": res.error, "attempts": res.attempts, "seed": seeds[res.request_id]} for res in results]
+        rows = [{"request_id": res.request_id, "cache_key": keys[res.request_id], "text": res.text,
+                 "finish_reason": res.finish_reason, "error": res.error, "attempts": res.attempts,
+                 "seed": seeds[res.request_id]} for res in results]
         if out_path:
             write_jsonl(out_path, rows, mode="a")
         if timing_path:
             write_jsonl(timing_path, [{"stage": stage, "n": len(batch), "seconds": round(dt, 2)}], mode="a")
-        done.update({row["request_id"]: row for row in rows})
-    return {r.request_id: done[r.request_id] for r in reqs}
+        n_err = sum(bool(r["error"]) for r in rows)
+        print(f"  [{stage}] {min(i + chunk_size, len(todo))}/{len(todo)} generated ({dt:.0f}s)"
+              + (f", {n_err} errors" if n_err else ""))
+        done.update({row["cache_key"]: row for row in rows if not row["error"]})
+    missing = [r.request_id for r in reqs if keys[r.request_id] not in done]
+    if missing:
+        raise RuntimeError(f"{len(missing)} requests failed (e.g. {missing[0]}); rerun the same command to retry them.")
+    return {r.request_id: done[keys[r.request_id]] for r in reqs}

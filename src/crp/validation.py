@@ -8,8 +8,11 @@ Structural checks (deterministic, must be 100%):
   V3 template lint: no praise, evaluation, confidence, majority, or consistency cues in the fixed text.
 Model-based checks (separate calls; never mixed into measured responses):
   V4 comprehension: the recipient correctly reports whether its answer was shared.
-  V5 framing: controlling closings rated more restrictive; neutral/controlling pairs judged equivalent in content.
-     The judge is the same small model by default; ALSO fill in framing_review.csv by hand.
+  V5 framing: the judge rates the closing sentence (the only differing text) for restrictiveness.
+     Judge content-equivalence is reported only (verbatim identity is proven by V2).
+Human gate:
+  V6 framing_review.csv: every pair rated; same content; controlling rated more restrictive by >= min gap.
+     Annotations survive reruns. Replay refuses to start unless the latest report passed for the current prompts.
 """
 from __future__ import annotations
 
@@ -213,13 +216,117 @@ def framing_check(events: list[dict], backend: Backend, cfg: Config) -> dict:
         per_wording[w.wid] = {"mean_rating_neutral": statistics.mean(rn) if rn else None,
                               "mean_rating_controlling": statistics.mean(rc) if rc else None,
                               "gap": gap, "equivalence_rate": eqr, "pass": w_ok}
-    with open(cfg.path / "framing_review.csv", "w", newline="", encoding="utf-8") as fh:
-        if review_rows:
-            wr = csv.DictWriter(fh, fieldnames=list(review_rows[0]))
+    review = write_framing_review(review_rows, cfg.path / "framing_review.csv")
+    if not vc.judge_equivalence_in_gate:
+        for v in per_wording.values():  # recompute pass on restrictiveness only
+            v["pass"] = v["gap"] is not None and v["gap"] >= vc.min_rating_gap
+        ok = all(v["pass"] for v in per_wording.values())
+    return {"per_wording": per_wording, "pass": ok, "review_file": review,
+            "equivalence_in_gate": vc.judge_equivalence_in_gate,
+            "note": "Judge rates the closing sentence only (the only text that differs). Judge equivalence is "
+                    "reported; substantive equivalence is enforced by the structural verbatim check and human review."}
+
+
+def _h(obj) -> str:
+    import hashlib, json
+
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, default=str).encode()).hexdigest()[:16]
+
+
+def event_hash(e: dict) -> str:
+    """Content of an event as replayed (audit fields excluded: they don't change what the model sees)."""
+    return _h({k: v for k, v in e.items() if k != "argument_valid"})
+
+
+def gate_inputs(cfg: Config, events: list[dict]) -> dict:
+    """Everything a passing validation vouches for. Replay requires all of it to be unchanged."""
+    from dataclasses import asdict
+    import hashlib
+
+    m = cfg.model
+    review = cfg.path / "framing_review.csv"
+    return {
+        "templates": P.manipulation_fingerprint(),
+        "model": _h({"backend": m.backend, "model_id": m.model_id, "revision": m.revision, "dtype": m.dtype,
+                     "base_url": m.base_url, "extra_body": m.extra_body}),
+        "generation": _h(asdict(cfg.generation)),
+        "validation_config": _h(asdict(cfg.validation)),
+        "review_file": (hashlib.sha256(review.read_bytes()).hexdigest()[:16]
+                        if cfg.validation.require_human_review and review.exists() else None),
+        "events": {e["event_id"]: event_hash(e) for e in events},
+    }
+
+
+REVIEW_FIELDS = ["same_content(1/0)", "restrictiveness_neutral(1-7)", "restrictiveness_controlling(1-7)", "notes"]
+
+
+def write_framing_review(rows: list[dict], path) -> dict:
+    """Write the human review sheet WITHOUT losing existing annotations. Annotations carry over when the
+    message text is unchanged; rows whose text changed are flagged for re-annotation. A backup is kept."""
+    import shutil
+
+    existing = {}
+    if path.exists():
+        shutil.copy(path, path.with_name(path.stem + ".bak.csv"))
+        with open(path, newline="", encoding="utf-8") as fh:
+            existing = {(r["event_id"], r["wording_id"]): r for r in csv.DictReader(fh)}
+    counts = defaultdict(int)
+    for r in rows:
+        old = existing.get((r["event_id"], r["wording_id"]))
+        if old and old.get("neutral") == r["neutral"] and old.get("controlling") == r["controlling"]:
+            for f in REVIEW_FIELDS:
+                r[f] = old.get(f, "")
+            r["review_status"] = "ok"
+        elif old:
+            r["review_status"] = "TEXT_CHANGED_reannotate"
+        else:
+            r["review_status"] = "new"
+        counts[r["review_status"]] += 1
+    if rows:
+        with open(path, "w", newline="", encoding="utf-8") as fh:
+            wr = csv.DictWriter(fh, fieldnames=list(rows[0]))
             wr.writeheader()
-            wr.writerows(review_rows)
-    return {"per_wording": per_wording, "pass": ok,
-            "note": "Model-judge ratings are a screen only; complete framing_review.csv with human ratings."}
+            wr.writerows(rows)
+    return dict(counts)
+
+
+def human_review_check(path, vc) -> dict:
+    """Gate on human ratings: every row rated, content judged identical, controlling rated more restrictive."""
+    if not path.exists():
+        return {"pass": False, "reason": "framing_review.csv missing"}
+    with open(path, newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+
+    def num(x):
+        try:
+            return float(str(x).strip())
+        except ValueError:
+            return None
+
+    def tag(r):
+        return f"{r['event_id']}/{r['wording_id']}"
+
+    def rating(x):  # integer 1-7 only
+        v = num(x)
+        return int(v) if v is not None and v == int(v) and 1 <= v <= 7 else None
+
+    incomplete = [tag(r) for r in rows if all(str(r.get(f, "")).strip() == "" for f in REVIEW_FIELDS[:3])]
+    invalid = [tag(r) for r in rows if tag(r) not in incomplete and (
+        num(r.get(REVIEW_FIELDS[0])) not in (0.0, 1.0)
+        or rating(r.get(REVIEW_FIELDS[1])) is None or rating(r.get(REVIEW_FIELDS[2])) is None)]
+    not_same = [tag(r) for r in rows if num(r.get(REVIEW_FIELDS[0])) == 0]
+    gaps = {}
+    for wid in sorted({r["wording_id"] for r in rows}):
+        rs = [r for r in rows if r["wording_id"] == wid and rating(r.get(REVIEW_FIELDS[1])) is not None
+              and rating(r.get(REVIEW_FIELDS[2])) is not None]
+        gaps[wid] = (statistics.mean(rating(r[REVIEW_FIELDS[2]]) - rating(r[REVIEW_FIELDS[1]]) for r in rs)
+                     if rs else None)
+    ok = (bool(rows) and not incomplete and not invalid and not not_same
+          and all(g is not None and g >= vc.min_human_rating_gap for g in gaps.values()))
+    return {"pass": ok, "n_rows": len(rows), "incomplete_rows": incomplete,
+            "invalid_values(same_content must be 0/1, ratings integers 1-7)": invalid,
+            "judged_not_same_content": not_same,
+            "mean_rating_gap_by_wording": gaps, "min_gap_required": vc.min_human_rating_gap}
 
 
 def run_validation(events: list[dict], backend: Backend, cfg: Config) -> dict:
@@ -229,7 +336,13 @@ def run_validation(events: list[dict], backend: Backend, cfg: Config) -> dict:
     if events:
         report["comprehension"] = comprehension_check(events, backend, cfg)
         report["framing"] = framing_check(events, backend, cfg)
-    report["pass"] = all(report.get(k, {}).get("pass", False) for k in ("structural", "comprehension", "framing"))
+    gates = ["structural", "comprehension", "framing"]
+    if cfg.validation.require_human_review:
+        report["human_review"] = human_review_check(rd / "framing_review.csv", cfg.validation)
+        gates.append("human_review")
+    report["gates"] = gates
+    report["pass"] = all(report.get(k, {}).get("pass", False) for k in gates)
+    report["gate_inputs"] = gate_inputs(cfg, events)
     write_json(rd / "validation_report.json", report)
     print("[validate] structural:", "PASS" if report["structural"]["pass"] else "FAIL",
           f"({report['structural']['n_errors']} errors over {report['structural']['n_branch_checks']} branch checks)")
@@ -238,5 +351,9 @@ def run_validation(events: list[dict], backend: Backend, cfg: Config) -> dict:
               report["comprehension"]["accuracy_by_condition"])
         print("[validate] framing:", "PASS" if report["framing"]["pass"] else "FAIL",
               {k: (v["gap"], v["equivalence_rate"]) for k, v in report["framing"]["per_wording"].items()})
+    if "human_review" in report:
+        hr = report["human_review"]
+        print("[validate] human review:", "PASS" if hr["pass"] else "FAIL",
+              f"({len(hr.get('incomplete_rows', []))} rows unrated; gaps {hr.get('mean_rating_gap_by_wording')})")
     print("[validate] OVERALL:", "PASS" if report["pass"] else "FAIL -> see validation_report.json")
     return report

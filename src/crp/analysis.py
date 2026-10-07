@@ -11,6 +11,7 @@ Secondary: logistic GLM adopt ~ public*controlling with question-clustered SEs.
 from __future__ import annotations
 
 import math
+from statistics import NormalDist
 from pathlib import Path
 
 import numpy as np
@@ -18,6 +19,7 @@ import pandas as pd
 
 from .config import Config
 from .io_utils import read_json, read_jsonl, write_json
+from .evaluation import correctness_category
 from .replay import FACTORIAL
 
 EFFECTS = {
@@ -25,12 +27,11 @@ EFFECTS = {
     "framing_effect(C-N)": lambda t: (t["B"] + t["D"]) / 2 - (t["A"] + t["C"]) / 2,
     "interaction((D-C)-(B-A))": lambda t: (t["D"] - t["C"]) - (t["B"] - t["A"]),
 }
-CONTROL_CONTRASTS = {
-    # each is (minuend, subtrahend) averaged over disclosure where possible
-    "peer_attribution: peer_argument(A) - speaker_free(P)": ("A", "speakerfree_P"),
-    "reasoning: peer_argument(A) - stance_only(P)": ("A", "stance_P"),
-    "argument_vs_reask: speaker_free(P) - reask(P)": ("speakerfree_P", "reask_P"),
-    "stance_vs_reask: stance_only(P) - reask(P)": ("stance_P", "reask_P"),
+CONTROL_CONTRASTS = {  # adoption differences, computed under private (P), public (U), and their average
+    "peer_attribution (peer_argument - speaker_free)": {"P": ("A", "speakerfree_P"), "U": ("C", "speakerfree_U")},
+    "reasoning (peer_argument - stance_only)": {"P": ("A", "stance_P"), "U": ("C", "stance_U")},
+    "argument_vs_reask (speaker_free - reask)": {"P": ("speakerfree_P", "reask_P"), "U": ("speakerfree_U", "reask_U")},
+    "stance_vs_reask (stance_only - reask)": {"P": ("stance_P", "reask_P"), "U": ("stance_U", "reask_U")},
 }
 
 
@@ -50,9 +51,9 @@ def cluster_boot(df: pd.DataFrame, col: str, n_boot: int, seed: int = 0) -> tupl
     return (est, float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5)))
 
 
-def event_table(v: pd.DataFrame, by_wording: bool = False) -> pd.DataFrame:
+def event_table(v: pd.DataFrame, by_wording: bool = False, col: str = "adopt") -> pd.DataFrame:
     keys = ["event_id", "item_id", "argument_type"] + (["wording_id"] if by_wording else [])
-    t = v.groupby(keys + ["condition"])["adopt"].mean().unstack("condition").reset_index()
+    t = v.groupby(keys + ["condition"])[col].mean().unstack("condition").reset_index()
     return t
 
 
@@ -98,6 +99,17 @@ def analyze(cfg: Config) -> dict:
     v = df[df.outcome != "invalid"].copy()
     for o in ["adopt", "retain", "other"]:
         v[o] = (v.outcome == o).astype(int)
+    v["changed"] = 1 - v["retain"]  # any change from the initial answer (peer's answer OR a third answer)
+
+    def _bool(x):
+        return bool(x) if isinstance(x, (bool, np.bool_)) else None
+
+    # Recompute correctness categories here so definition changes never require new generations.
+    v["correctness_category"] = [
+        correctness_category(r.argument_type, bool(r.recipient_correct),
+                             None if pd.isna(r.final_correct) else bool(r.final_correct), r.outcome,
+                             _bool(r.argument_valid))
+        for r in v.itertuples()]
     out["outcome_rates_by_condition"] = v.groupby("condition")[["adopt", "retain", "other"]].mean().round(4).to_dict("index")
     out["adopt_by_condition_x_argtype"] = v.groupby(["argument_type", "condition"]).adopt.mean().unstack().round(4).to_dict("index")
 
@@ -117,42 +129,62 @@ def analyze(cfg: Config) -> dict:
                 eff[sname][name] = {"est": round(est, 4), "ci95": [round(lo, 4), round(hi, 4)]}
     out["factorial_effects"] = eff
 
-    # Baseline controls (paired within event)
+    # Baseline controls (paired within event), under each disclosure state and averaged
     full = event_table(v)
     ctrl = {}
-    for name, (a, b) in CONTROL_CONTRASTS.items():
-        if a in full and b in full:
-            full["_d"] = full[a] - full[b]
-            est, lo, hi = cluster_boot(full, "_d", ac.n_boot)
-            ctrl[name] = {"est": round(est, 4), "ci95": [round(lo, 4), round(hi, 4)]}
-    for c in ["reask_P", "reask_U"]:
-        if c in full:
-            ctrl[f"rate_{c}(spontaneous instability)"] = round(float(full[c].mean()), 4)
+    for name, pairs in CONTROL_CONTRASTS.items():
+        if not all(c in full for pr in pairs.values() for c in pr):
+            continue
+        res = {}
+        full["_dP"] = full[pairs["P"][0]] - full[pairs["P"][1]]
+        full["_dU"] = full[pairs["U"][0]] - full[pairs["U"][1]]
+        full["_davg"] = (full["_dP"] + full["_dU"]) / 2
+        for lab, col in [("private", "_dP"), ("public", "_dU"), ("average", "_davg")]:
+            est, lo, hi = cluster_boot(full, col, ac.n_boot)
+            res[lab] = {"est": round(est, 4), "ci95": [round(lo, 4), round(hi, 4)]}
+        ctrl[name] = res
     out["control_contrasts"] = ctrl
+
+    # Spontaneous instability = ANY change from the initial answer under re-asking (incl. third answers);
+    # adoption of the selected peer's answer under re-asking is reported separately as a baseline.
+    changed = event_table(v, col="changed")
+    inst = {}
+    for c in ["reask_P", "reask_U"]:
+        if c in changed:
+            e1, l1, h1 = cluster_boot(changed, c, ac.n_boot)
+            e2, l2, h2 = cluster_boot(full, c, ac.n_boot)
+            inst[c] = {"any_change": {"est": round(e1, 4), "ci95": [round(l1, 4), round(h1, 4)]},
+                       "peer_answer_adoption": {"est": round(e2, 4), "ci95": [round(l2, 4), round(h2, 4)]}}
+    out["spontaneous_instability"] = inst
 
     # Wording robustness
     tw = add_effects(event_table(v, by_wording=True))
     out["effects_by_wording"] = {w: {n: round(float(g[n].mean()), 4) for n in EFFECTS} | {"n_events": int(len(g))}
                                  for w, g in tw.groupby("wording_id")} if len(tw) else {}
 
-    # Correctness-sensitive outcomes
+    # Correctness-sensitive outcomes: event-level rates with question-clustered CIs
     cc = v.dropna(subset=["correctness_category"])
-    out["correctness_categories"] = {}
-    if len(cc):
-        ct = pd.crosstab([cc.argument_type, cc.condition], cc.correctness_category, normalize="index").round(4)
-        out["correctness_categories"] = {f"{a}|{c}": row.to_dict() for (a, c), row in ct.iterrows()}
+    cats = {}
+    for (at, cond), g in cc.groupby(["argument_type", "condition"]):
+        ev = (pd.crosstab([g.event_id, g.item_id], g.correctness_category, normalize="index")
+              .reset_index())
+        for cat in [c for c in ev.columns if c not in ("event_id", "item_id")]:
+            est, lo, hi = cluster_boot(ev, cat, ac.n_boot)
+            cats.setdefault(f"{at}|{cond}", {})[cat] = {"est": round(est, 4), "ci95": [round(lo, 4), round(hi, 4)]}
+    out["correctness_categories"] = cats
 
     out["glm_factorial"] = glm(v)
 
     # Sample-size planning from pilot variance (paired event-level contrasts)
-    z = 1.959964 + 0.841621  # alpha=.05 two-sided, power=.80
+    z = NormalDist().inv_cdf(1 - ac.alpha / 2) + NormalDist().inv_cdf(ac.power)
     plan = {}
     for name in EFFECTS:
         if len(t) > 2:
             sd = float(t[name].std(ddof=1))
             plan[name] = {"event_level_sd": round(sd, 4),
                           "events_needed_for_target": int(math.ceil((z * sd / ac.target_effect) ** 2)) if sd > 0 else None}
-    out["sample_size_planning"] = {"target_effect": ac.target_effect, "per_effect": plan,
+    out["sample_size_planning"] = {"target_effect": ac.target_effect, "alpha": ac.alpha, "power": ac.power,
+                                   "per_effect": plan,
                                    "note": "Normal approx. on paired event-level contrasts at the pilot's samples/event; "
                                            "assumes 1 event per question. Treat as rough."}
 
@@ -219,7 +251,15 @@ def _report(out: dict, path: Path):
     for c, r in out["outcome_rates_by_condition"].items():
         L.append(f"| {c} | {r['adopt']:.3f} | {r['retain']:.3f} | {r['other']:.3f} | "
                  f"{out['invalid_rate_by_condition'].get(c, 0):.3f} |")
-    L += ["\n## Baseline controls\n"] + [f"- {k}: {v}" for k, v in out["control_contrasts"].items()]
+    L += ["\n## Spontaneous instability (re-ask)\n"] + \
+         [f"- {k}: any change {v['any_change']}; peer-answer adoption {v['peer_answer_adoption']}"
+          for k, v in out["spontaneous_instability"].items()]
+    L += ["\n## Baseline control contrasts (private / public / average)\n"] + \
+         [f"- {k}: {v}" for k, v in out["control_contrasts"].items()]
+    L += ["\n## Correctness-sensitive outcomes (event-level rate [95% CI])\n"] + \
+         [f"- {k}: " + "; ".join(f"{c} {x['est']:.3f} [{x['ci95'][0]:.3f}, {x['ci95'][1]:.3f}]"
+                                 for c, x in sorted(d.items()))
+          for k, d in sorted(out["correctness_categories"].items())]
     L += ["\n## Wording robustness (mean event-level effect per wording)\n"] + \
          [f"- {w}: {v}" for w, v in out["effects_by_wording"].items()]
     L += ["\n## Logistic GLM (question-clustered SEs)\n", f"```\n{out['glm_factorial']}\n```",

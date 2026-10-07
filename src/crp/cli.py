@@ -25,7 +25,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="crp")
     ap.add_argument("command", choices=STAGES + ["pilot"])
     ap.add_argument("--config", required=True)
-    ap.add_argument("--strict", action="store_true", help="pilot: stop if the validation gate fails")
+    ap.add_argument("--strict", action="store_true", help="pilot: stop right after validate if the gate fails")
+    ap.add_argument("--skip-gate", action="store_true",
+                    help="replay: run even without a passing validation report (recorded in the manifest)")
     ap.add_argument("--require-audit", action="store_true", help="replay: require manual audit for every event")
     args = ap.parse_args(argv)
 
@@ -34,7 +36,7 @@ def main(argv=None):
     rd.mkdir(parents=True, exist_ok=True)
     shutil.copy(args.config, rd / "config.yaml")
     write_json(rd / f"manifest_{args.command}_{time.strftime('%Y%m%d-%H%M%S')}.json",
-               {"command": args.command, "config": cfg.to_dict(), **run_manifest()})
+               {"command": args.command, "args": vars(args), "config": cfg.to_dict(), **run_manifest()})
 
     stages = STAGES if args.command == "pilot" else [args.command]
     backend = None
@@ -84,11 +86,41 @@ def main(argv=None):
             events = load_events(rd, require_audit=args.require_audit)
             if not events:
                 sys.exit("No eligible events.")
+            if not args.skip_gate:
+                check_gate(cfg, events)
             run_replay(events, get_backend(), cfg)
         elif stage == "analyze":
             from .analysis import analyze
 
             analyze(cfg)
+
+
+def check_gate(cfg, events):
+    """Replay only after a validation report that passed AND whose inputs are all unchanged: prompt templates,
+    model/provider, generation settings, validation thresholds, human review file, and each event's content."""
+    from .io_utils import read_json
+    from .validation import gate_inputs
+
+    path = cfg.path / "validation_report.json"
+    if not path.exists():
+        sys.exit("Validation gate: no validation_report.json. Run `crp validate` first.")
+    rep = read_json(path)
+    if not rep.get("pass"):
+        failed = [g for g in rep.get("gates", []) if not rep.get(g, {}).get("pass")]
+        sys.exit(f"Validation gate: last validation FAILED ({', '.join(failed) or 'see report'}). "
+                 "Fix and rerun `crp validate` (or pass --skip-gate, which is recorded).")
+    old, now = rep.get("gate_inputs") or {}, gate_inputs(cfg, events)
+    changed = [k for k in ("templates", "model", "generation", "validation_config", "review_file")
+               if old.get(k) != now[k]]
+    validated = old.get("events", {})
+    missing = [e for e in now["events"] if e not in validated]
+    altered = [e for e, h in now["events"].items() if e in validated and validated[e] != h]
+    if changed or missing or altered:
+        parts = ([f"changed since validation: {', '.join(changed)}"] if changed else []) + \
+                ([f"{len(missing)} events not validated (e.g. {missing[0]})"] if missing else []) + \
+                ([f"{len(altered)} events changed content (e.g. {altered[0]})"] if altered else [])
+        sys.exit("Validation gate: " + "; ".join(parts) + ". Rerun `crp validate` (cached calls are reused).")
+    print("[gate] validation passed and all validated inputs are unchanged")
 
 
 if __name__ == "__main__":

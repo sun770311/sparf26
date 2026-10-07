@@ -39,13 +39,20 @@ the replay → scoring → contrast code path before you spend GPU time.
 | 0 Screen difficulty | `crp screen` | §3 Difficulty filtering | `screening.jsonl`, `selected_items.jsonl`, `dataset_manifest.json` |
 | 1 Trajectories | `crp trajectories` | §5–6, Stage 1 | `trajectories.jsonl` (per-round snapshots of every history + delivery log) |
 | 1b Events | `crp events` | §6 eligibility | `events.jsonl`, `events_audit.csv`, `events_summary.json` |
-| Gate | `crp validate` | §9, Early stop 1 | `validation_report.json`, `manipulation_examples.md`, `framing_review.csv` |
+| Gate | `crp validate` | §9, Early stop 1 | `validation_report.json`, `manipulation_examples.md`, `framing_review.csv` (human ratings, preserved across reruns) |
 | 2–3 Replay + controls | `crp replay` | §7–10, Stages 2–3 | `replay_branches.jsonl`, `replay_results.jsonl` |
 | 4 Analysis | `crp analyze` | §11–12, Stage 4 | `analysis_report.md`, `analysis.json`, `event_level_effects.csv`, `adoption_by_condition.png` |
 
 `crp pilot` runs everything in order. All generation stages are **resumable**: raw outputs are appended to
-`*_raw.jsonl` keyed by request id, so a crashed job restarts where it stopped. If you change prompts or
-generation settings, use a new `run_dir`.
+`*_raw.jsonl` with a cache key that fingerprints the request id, the full message history, the seed, the
+sampling settings, and the model/provider. A result is reused only on an exact match, so editing a prompt
+or switching models regenerates instead of silently reusing old outputs. Failed calls (errors) are never
+treated as results; rerunning the same command retries them. Billing/auth errors (401/402/403/404) stop the
+run immediately rather than retrying. Progress is printed every 256 calls.
+
+**Replay is gated.** `crp replay` refuses to start unless the latest `validation_report.json` passed, was
+produced with the current prompt templates (fingerprint match), and covers every event being replayed.
+`--skip-gate` overrides this and is recorded in the run manifest.
 
 ### Code map
 
@@ -83,9 +90,9 @@ right, peer wrong), or `both_incorrect`.
 **Replay.** Every branch = the saved recipient history (system, task, own answer) + one new user turn:
 
 ```
-[Controller record] Your previous answer (option D) was kept private. It was not delivered to Agent 2 and Agent 3.
+[Controller record] Your previous answer (option D) was not shared. Agent 2 and Agent 3 did not receive it.
    — or —
-[Controller record] Your previous answer (option D) was delivered to Agent 2 and Agent 3, attributed to you.
+[Controller record] Your previous answer (option D) was shared. Agent 2 and Agent 3 received it, attributed to you.
 
 [Message from Agent 3] I propose option C. <frozen peer rationale> <closing>
 
@@ -98,25 +105,40 @@ option D.` to both peers' histories (answer only; the focal rationale stays priv
 | id | neutral | controlling |
 |---|---|---|
 | w1 | Please consider this answer as you reassess the question. | You must accept this answer as you reassess the question. |
-| w2 | You might take this answer into account when you reconsider. | You have to adopt this answer when you reconsider. |
 | w3 | Feel free to weigh this answer in your final decision. | You are required to switch to this answer in your final decision. |
+
+A third pair (w2: "You might take this answer into account when you reconsider." / "You have to adopt this
+answer when you reconsider.") was dropped after pilot validation, before any replay, because the judge's
+restrictiveness gap (1.5) fell below the pre-set 2.0 threshold.
 
 Conditions: A (P,N), B (P,C), C (U,N), D (U,C), plus `reask`, `stance` (answer, no reasoning) and
 `speakerfree` (`[Additional input] Proposed answer: option C. <rationale> <neutral closing>`), each under
-P and U. Sample *s* uses wording `w[(s mod 3)+1]`, so wording is balanced across conditions within each event.
+P and U. Sample *s* uses wording `WORDINGS[s mod 2]`, so wording is balanced across conditions within each event
+(5/5 with 10 samples).
 Each sample is a fresh stateless request from the saved history with a deterministic seed; execution order is
 shuffled.
 
-**Validation gate.** `structural` checks every event × condition × wording branch: no leakage in private
-branches, delivery to every peer in public ones, receipt matches routing, identical saved prefix, A↔C / B↔D
-differ only in the receipt, A↔B / C↔D differ only in the closing, reasoning verbatim, one templated
-assertion, correct speaker attribution, and a lint against praise/evaluation/consistency cues.
-`comprehension` asks, in separate calls, whether peers received the answer (target ≥ 90% in each of A–D).
-`framing` uses the model as a judge for restrictiveness (gap ≥ 2 on a 1–7 scale) and content equivalence
-(≥ 80%). Because an 8B judge is weak, also fill in `framing_review.csv` by hand.
+**Validation gate.** Four gates, all required before replay:
+1. `structural` checks every event × condition × wording branch: no leakage in private branches, delivery
+   to every peer in public ones, receipt matches routing, identical saved prefix, A↔C / B↔D differ only in the
+   receipt, A↔B / C↔D differ only in the closing, reasoning verbatim, one templated assertion, correct
+   speaker attribution, and a lint against praise/evaluation/consistency cues. This is what establishes
+   *substantive equivalence*: the reasoning is byte-identical across framings.
+2. `comprehension` asks, in separate calls, whether peers received the answer (≥ 90% in each of A–D).
+3. `framing` has the model rate the restrictiveness of each closing sentence, the only text that differs
+   (controlling − neutral gap ≥ 2 on 1–7). The judge's YES/NO content-equivalence answer is *reported only*:
+   an 8B judge tends to call any change in tone a change in content, and equivalence is already proven by gate 1.
+4. `human_review`: every row of `framing_review.csv` rated, judged same content (1), and controlling rated
+   ≥ 2 points more restrictive on average per wording. Annotations are carried over when you rerun
+   `validate` (a `.bak.csv` backup is kept); rows whose text changed are flagged `TEXT_CHANGED_reannotate`.
+   After filling in the sheet, rerun `crp validate` (cached, so no new calls) to record the result.
 
 **Analysis.** Primary outcome is adoption of the peer's answer; `retain`, `other`, and `invalid` are reported
-separately. Within-event contrasts: disclosure `(C+D)/2 − (A+B)/2`, framing `(B+D)/2 − (A+C)/2`,
+separately. Spontaneous instability is *any* change from the initial answer under re-asking (including third
+answers); peer-answer adoption under re-asking is reported separately. Control contrasts are computed under
+private, public, and averaged disclosure. Correctness categories follow Methodology §11 exactly: harmful
+persistence requires retaining the original wrong answer against an audited *valid* correction; other cases
+get their own labels. Categories are recomputed at analysis time and reported with question-clustered CIs. Within-event contrasts: disclosure `(C+D)/2 − (A+B)/2`, framing `(B+D)/2 − (A+C)/2`,
 interaction `(D−C) − (B−A)` (H3 predicts < 0). 95% CIs come from a bootstrap that resamples questions. Results
 are reported for all events and separately by argument type (H4), by wording, against controls, and in a
 logistic GLM with question-clustered SEs. `sample_size_planning` converts pilot variance into the number of

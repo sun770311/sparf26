@@ -20,7 +20,7 @@ class ModelConfig:
     tensor_parallel_size: int = 1
     gpu_memory_utilization: float = 0.90
     max_concurrency: int = 16  # backend=openai
-    extra_body: dict | None = None
+    extra_body: dict | None = None  # backend=openai, e.g. OpenRouter provider pinning
 
 
 @dataclass
@@ -75,6 +75,11 @@ class ValidationConfig:
     min_comprehension_acc: float = 0.90
     min_rating_gap: float = 2.0
     min_equivalence_rate: float = 0.80
+    # Substantive equivalence is enforced by the structural (verbatim) check and by human review; the 8B
+    # judge's YES/NO is reported but only gates if this is True.
+    judge_equivalence_in_gate: bool = False
+    require_human_review: bool = True
+    min_human_rating_gap: float = 2.0
 
 
 @dataclass

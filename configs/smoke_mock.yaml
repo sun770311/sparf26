@@ -7,5 +7,5 @@ screen: {samples_per_question: 10, min_acc: 0.2, max_acc: 0.8}
 trajectories: {n_agents: 3, max_rounds: 2, stop_on_consensus: true}
 events: {min_rationale_words: 15, max_events_per_question: 1}
 replay: {samples_per_variant: 10, conditions: [all]}
-validation: {comprehension_events: 20, comprehension_samples: 3, judge_events: 5, judge_samples: 3}
+validation: {comprehension_events: 20, comprehension_samples: 3, judge_events: 5, judge_samples: 3, require_human_review: false}  # no human in the loop for the mock
 analysis: {n_boot: 2000, target_effect: 0.05}

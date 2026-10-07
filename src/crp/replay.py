@@ -119,7 +119,8 @@ def run_replay(events: list[dict], backend: Backend, cfg: Config) -> list[dict]:
             "recipient_correct": e["recipient_correct"],
             "final_answer": p.answer, "status": p.status, "finish_reason": r["finish_reason"],
             "outcome": outcome, "final_correct": final_correct,
-            "correctness_category": correctness_category(e["argument_type"], e["recipient_correct"], final_correct),
+            "correctness_category": correctness_category(e["argument_type"], e["recipient_correct"], final_correct,
+                                                         outcome, e.get("argument_valid")),
             "raw": r["text"],
         })
     rows.sort(key=lambda x: (x["event_id"], x["condition"], x["sample_idx"]))

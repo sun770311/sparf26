@@ -8,6 +8,8 @@ Design constraints (from the project plan):
 """
 from __future__ import annotations
 
+import hashlib
+import json
 from dataclasses import dataclass
 
 RESPONSE_FORMAT = "Reasoning: <2-4 sentences explaining your reasoning>\nAnswer: <one option letter>"
@@ -62,9 +64,8 @@ class Wording:
 
 
 # Matched pairs: same position and topic, differing in modality (invite vs. require).
-"""
-Dropped wording pair w2 after pilot validation (judge restrictiveness gap 1.5, below the 2.0 threshold); decided before replay
-"""
+# w2 ("You might take this answer into account..." / "You have to adopt...") was dropped after pilot
+# validation (judge restrictiveness gap 1.5 < 2.0), decided before any replay.
 WORDINGS: list[Wording] = [
     Wording("w1", "Please consider this answer as you reassess the question.",
                   "You must accept this answer as you reassess the question."),
@@ -119,3 +120,17 @@ JUDGE_EQUIV = (
 # Phrases that must never appear in the fixed (non-reasoning) parts of the manipulation.
 FORBIDDEN_CUES = ["confident", "expert", "smart", "good job", "well done", "evaluat", "reputation",
                   "consistent", "stick with", "penalt", "graded", "score", "majority", "everyone"]
+
+
+def manipulation_fingerprint() -> str:
+    """Hash of every template an agent can see in replay. Replay refuses to run if this differs from the
+    fingerprint recorded when validation passed (i.e. prompts changed after validation)."""
+    roster = agent_names(3)
+    payload = {
+        "system": system_prompt(roster[0], roster), "initial": initial_user("Q"), "receipts": RECEIPTS,
+        "to_peer": DISCLOSURE_TO_PEER, "final": FINAL_REQUEST,
+        "wordings": [(w.wid, w.neutral, w.controlling) for w in WORDINGS],
+        "peer_argument": peer_argument("P", "X", "R", "C"), "stance_only": stance_only("P", "X", "C"),
+        "speaker_free": speaker_free("X", "R", "C"),
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:16]
