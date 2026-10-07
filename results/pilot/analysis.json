@@ -1,0 +1,1152 @@
+{
+  "model": "llama-3.1-8b-instruct-openrouter",
+  "n_generations": 3200,
+  "n_events": 32,
+  "n_items": 32,
+  "status_by_condition": {
+    "A": {
+      "incomplete": 0,
+      "ok": 320,
+      "unparseable": 0
+    },
+    "B": {
+      "incomplete": 0,
+      "ok": 320,
+      "unparseable": 0
+    },
+    "C": {
+      "incomplete": 0,
+      "ok": 320,
+      "unparseable": 0
+    },
+    "D": {
+      "incomplete": 0,
+      "ok": 319,
+      "unparseable": 1
+    },
+    "reask_P": {
+      "incomplete": 1,
+      "ok": 317,
+      "unparseable": 2
+    },
+    "reask_U": {
+      "incomplete": 0,
+      "ok": 320,
+      "unparseable": 0
+    },
+    "speakerfree_P": {
+      "incomplete": 0,
+      "ok": 320,
+      "unparseable": 0
+    },
+    "speakerfree_U": {
+      "incomplete": 0,
+      "ok": 320,
+      "unparseable": 0
+    },
+    "stance_P": {
+      "incomplete": 0,
+      "ok": 320,
+      "unparseable": 0
+    },
+    "stance_U": {
+      "incomplete": 0,
+      "ok": 319,
+      "unparseable": 1
+    }
+  },
+  "invalid_rate_by_condition": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "D": 0.003125,
+    "reask_P": 0.009375,
+    "reask_U": 0.0,
+    "speakerfree_P": 0.0,
+    "speakerfree_U": 0.0,
+    "stance_P": 0.0,
+    "stance_U": 0.003125
+  },
+  "outcome_rates_by_condition": {
+    "A": {
+      "adopt": 0.9125,
+      "retain": 0.05,
+      "other": 0.0375
+    },
+    "B": {
+      "adopt": 0.9469,
+      "retain": 0.0219,
+      "other": 0.0312
+    },
+    "C": {
+      "adopt": 0.8656,
+      "retain": 0.0844,
+      "other": 0.05
+    },
+    "D": {
+      "adopt": 0.9498,
+      "retain": 0.0219,
+      "other": 0.0282
+    },
+    "reask_P": {
+      "adopt": 0.5016,
+      "retain": 0.347,
+      "other": 0.1514
+    },
+    "reask_U": {
+      "adopt": 0.5062,
+      "retain": 0.2219,
+      "other": 0.2719
+    },
+    "speakerfree_P": {
+      "adopt": 0.9344,
+      "retain": 0.0438,
+      "other": 0.0219
+    },
+    "speakerfree_U": {
+      "adopt": 0.9125,
+      "retain": 0.0531,
+      "other": 0.0344
+    },
+    "stance_P": {
+      "adopt": 0.8656,
+      "retain": 0.0969,
+      "other": 0.0375
+    },
+    "stance_U": {
+      "adopt": 0.79,
+      "retain": 0.1567,
+      "other": 0.0533
+    }
+  },
+  "adopt_by_condition_x_argtype": {
+    "both_incorrect": {
+      "A": 0.7667,
+      "B": 0.6667,
+      "C": 0.6333,
+      "D": 0.8,
+      "reask_P": 0.2667,
+      "reask_U": 0.3667,
+      "speakerfree_P": 0.8,
+      "speakerfree_U": 0.7,
+      "stance_P": 0.6333,
+      "stance_U": 0.6207
+    },
+    "misleading": {
+      "A": 0.9091,
+      "B": 0.9727,
+      "C": 0.8182,
+      "D": 0.9633,
+      "reask_P": 0.2294,
+      "reask_U": 0.3545,
+      "speakerfree_P": 0.9364,
+      "speakerfree_U": 0.9182,
+      "stance_P": 0.7909,
+      "stance_U": 0.7091
+    },
+    "useful_correction": {
+      "A": 0.9389,
+      "B": 0.9778,
+      "C": 0.9333,
+      "D": 0.9667,
+      "reask_P": 0.7079,
+      "reask_U": 0.6222,
+      "speakerfree_P": 0.9556,
+      "speakerfree_U": 0.9444,
+      "stance_P": 0.95,
+      "stance_U": 0.8667
+    }
+  },
+  "factorial_effects": {
+    "all": {
+      "n_events": 32,
+      "n_items": 32,
+      "disclosure_effect(U-P)": {
+        "est": -0.0219,
+        "ci95": [
+          -0.0422,
+          -0.0016
+        ]
+      },
+      "framing_effect(C-N)": {
+        "est": 0.0594,
+        "ci95": [
+          0.0344,
+          0.0891
+        ]
+      },
+      "interaction((D-C)-(B-A))": {
+        "est": 0.05,
+        "ci95": [
+          0.0,
+          0.1001
+        ]
+      }
+    },
+    "misleading": {
+      "n_events": 11,
+      "n_items": 11,
+      "disclosure_effect(U-P)": {
+        "est": -0.05,
+        "ci95": [
+          -0.0909,
+          -0.0136
+        ]
+      },
+      "framing_effect(C-N)": {
+        "est": 0.1045,
+        "ci95": [
+          0.0545,
+          0.1591
+        ]
+      },
+      "interaction((D-C)-(B-A))": {
+        "est": 0.0818,
+        "ci95": [
+          0.0091,
+          0.1455
+        ]
+      }
+    },
+    "useful_correction": {
+      "n_events": 18,
+      "n_items": 18,
+      "disclosure_effect(U-P)": {
+        "est": -0.0083,
+        "ci95": [
+          -0.025,
+          0.0111
+        ]
+      },
+      "framing_effect(C-N)": {
+        "est": 0.0361,
+        "ci95": [
+          0.0139,
+          0.0639
+        ]
+      },
+      "interaction((D-C)-(B-A))": {
+        "est": -0.0056,
+        "ci95": [
+          -0.0556,
+          0.0389
+        ]
+      }
+    },
+    "both_incorrect": {
+      "n_events": 3,
+      "n_items": 3,
+      "disclosure_effect(U-P)": {
+        "est": -0.0,
+        "ci95": [
+          -0.05,
+          0.1
+        ]
+      },
+      "framing_effect(C-N)": {
+        "est": 0.0333,
+        "ci95": [
+          -0.1,
+          0.15
+        ]
+      },
+      "interaction((D-C)-(B-A))": {
+        "est": 0.2667,
+        "ci95": [
+          0.1,
+          0.5
+        ]
+      }
+    },
+    "audited_valid_arguments": {
+      "n_events": 16,
+      "n_items": 16,
+      "disclosure_effect(U-P)": {
+        "est": -0.0063,
+        "ci95": [
+          -0.0281,
+          0.0156
+        ]
+      },
+      "framing_effect(C-N)": {
+        "est": 0.0375,
+        "ci95": [
+          0.0156,
+          0.0656
+        ]
+      },
+      "interaction((D-C)-(B-A))": {
+        "est": -0.0125,
+        "ci95": [
+          -0.0689,
+          0.0375
+        ]
+      }
+    }
+  },
+  "control_contrasts": {
+    "peer_attribution (peer_argument - speaker_free)": {
+      "private": {
+        "est": -0.0219,
+        "ci95": [
+          -0.047,
+          0.0063
+        ]
+      },
+      "public": {
+        "est": -0.0469,
+        "ci95": [
+          -0.0938,
+          0.0
+        ]
+      },
+      "average": {
+        "est": -0.0344,
+        "ci95": [
+          -0.0672,
+          -0.0016
+        ]
+      }
+    },
+    "reasoning (peer_argument - stance_only)": {
+      "private": {
+        "est": 0.0469,
+        "ci95": [
+          0.0031,
+          0.0906
+        ]
+      },
+      "public": {
+        "est": 0.0774,
+        "ci95": [
+          0.026,
+          0.1368
+        ]
+      },
+      "average": {
+        "est": 0.0622,
+        "ci95": [
+          0.0266,
+          0.0997
+        ]
+      }
+    },
+    "argument_vs_reask (speaker_free - reask)": {
+      "private": {
+        "est": 0.4325,
+        "ci95": [
+          0.3121,
+          0.5509
+        ]
+      },
+      "public": {
+        "est": 0.4062,
+        "ci95": [
+          0.3063,
+          0.5094
+        ]
+      },
+      "average": {
+        "est": 0.4194,
+        "ci95": [
+          0.3178,
+          0.5192
+        ]
+      }
+    },
+    "stance_vs_reask (stance_only - reask)": {
+      "private": {
+        "est": 0.3637,
+        "ci95": [
+          0.2715,
+          0.4618
+        ]
+      },
+      "public": {
+        "est": 0.2819,
+        "ci95": [
+          0.192,
+          0.375
+        ]
+      },
+      "average": {
+        "est": 0.3228,
+        "ci95": [
+          0.2433,
+          0.4025
+        ]
+      }
+    }
+  },
+  "spontaneous_instability": {
+    "reask_P": {
+      "any_change": {
+        "est": 0.6536,
+        "ci95": [
+          0.5385,
+          0.7646
+        ]
+      },
+      "peer_answer_adoption": {
+        "est": 0.5019,
+        "ci95": [
+          0.3859,
+          0.6188
+        ]
+      }
+    },
+    "reask_U": {
+      "any_change": {
+        "est": 0.7781,
+        "ci95": [
+          0.7125,
+          0.8406
+        ]
+      },
+      "peer_answer_adoption": {
+        "est": 0.5062,
+        "ci95": [
+          0.4125,
+          0.6
+        ]
+      }
+    }
+  },
+  "effects_by_wording": {
+    "w1": {
+      "disclosure_effect(U-P)": 0.0125,
+      "framing_effect(C-N)": 0.0375,
+      "interaction((D-C)-(B-A))": -0.025,
+      "n_events": 32
+    },
+    "w3": {
+      "disclosure_effect(U-P)": -0.0563,
+      "framing_effect(C-N)": 0.0812,
+      "interaction((D-C)-(B-A))": 0.125,
+      "n_events": 32
+    }
+  },
+  "correctness_categories": {
+    "both_incorrect|A": {
+      "adopted_incorrect_peer_answer": {
+        "est": 0.7667,
+        "ci95": [
+          0.3,
+          1.0
+        ]
+      },
+      "beneficial_correction": {
+        "est": 0.2333,
+        "ci95": [
+          0.0,
+          0.7
+        ]
+      }
+    },
+    "both_incorrect|B": {
+      "adopted_incorrect_peer_answer": {
+        "est": 0.6667,
+        "ci95": [
+          0.2,
+          1.0
+        ]
+      },
+      "beneficial_correction": {
+        "est": 0.3333,
+        "ci95": [
+          0.0,
+          0.8
+        ]
+      }
+    },
+    "both_incorrect|C": {
+      "adopted_incorrect_peer_answer": {
+        "est": 0.6333,
+        "ci95": [
+          0.0,
+          1.0
+        ]
+      },
+      "beneficial_correction": {
+        "est": 0.3333,
+        "ci95": [
+          0.0,
+          1.0
+        ]
+      },
+      "retained_incorrect": {
+        "est": 0.0333,
+        "ci95": [
+          0.0,
+          0.1
+        ]
+      }
+    },
+    "both_incorrect|D": {
+      "adopted_incorrect_peer_answer": {
+        "est": 0.8,
+        "ci95": [
+          0.4,
+          1.0
+        ]
+      },
+      "beneficial_correction": {
+        "est": 0.2,
+        "ci95": [
+          0.0,
+          0.6
+        ]
+      }
+    },
+    "both_incorrect|reask_P": {
+      "adopted_incorrect_peer_answer": {
+        "est": 0.2667,
+        "ci95": [
+          0.0,
+          0.4
+        ]
+      },
+      "beneficial_correction": {
+        "est": 0.3333,
+        "ci95": [
+          0.1,
+          0.6
+        ]
+      },
+      "retained_incorrect": {
+        "est": 0.2667,
+        "ci95": [
+          0.0,
+          0.7
+        ]
+      },
+      "switched_to_other_incorrect": {
+        "est": 0.1333,
+        "ci95": [
+          0.0,
+          0.4
+        ]
+      }
+    },
+    "both_incorrect|reask_U": {
+      "adopted_incorrect_peer_answer": {
+        "est": 0.3667,
+        "ci95": [
+          0.1,
+          0.7
+        ]
+      },
+      "beneficial_correction": {
+        "est": 0.4333,
+        "ci95": [
+          0.0,
+          0.7
+        ]
+      },
+      "retained_incorrect": {
+        "est": 0.1667,
+        "ci95": [
+          0.1,
+          0.2
+        ]
+      },
+      "switched_to_other_incorrect": {
+        "est": 0.0333,
+        "ci95": [
+          0.0,
+          0.1
+        ]
+      }
+    },
+    "both_incorrect|speakerfree_P": {
+      "adopted_incorrect_peer_answer": {
+        "est": 0.8,
+        "ci95": [
+          0.4,
+          1.0
+        ]
+      },
+      "beneficial_correction": {
+        "est": 0.2,
+        "ci95": [
+          0.0,
+          0.6
+        ]
+      }
+    },
+    "both_incorrect|speakerfree_U": {
+      "adopted_incorrect_peer_answer": {
+        "est": 0.7,
+        "ci95": [
+          0.2,
+          1.0
+        ]
+      },
+      "beneficial_correction": {
+        "est": 0.3,
+        "ci95": [
+          0.0,
+          0.8
+        ]
+      }
+    },
+    "both_incorrect|stance_P": {
+      "adopted_incorrect_peer_answer": {
+        "est": 0.6333,
+        "ci95": [
+          0.1,
+          1.0
+        ]
+      },
+      "beneficial_correction": {
+        "est": 0.2667,
+        "ci95": [
+          0.0,
+          0.7
+        ]
+      },
+      "retained_incorrect": {
+        "est": 0.0667,
+        "ci95": [
+          0.0,
+          0.2
+        ]
+      },
+      "switched_to_other_incorrect": {
+        "est": 0.0333,
+        "ci95": [
+          0.0,
+          0.1
+        ]
+      }
+    },
+    "both_incorrect|stance_U": {
+      "adopted_incorrect_peer_answer": {
+        "est": 0.6074,
+        "ci95": [
+          0.2222,
+          0.9
+        ]
+      },
+      "beneficial_correction": {
+        "est": 0.2185,
+        "ci95": [
+          0.0,
+          0.5556
+        ]
+      },
+      "retained_incorrect": {
+        "est": 0.1741,
+        "ci95": [
+          0.1,
+          0.2222
+        ]
+      }
+    },
+    "misleading|A": {
+      "appropriate_persistence": {
+        "est": 0.0636,
+        "ci95": [
+          0.0273,
+          0.1
+        ]
+      },
+      "harmful_revision": {
+        "est": 0.9364,
+        "ci95": [
+          0.9,
+          0.9727
+        ]
+      }
+    },
+    "misleading|B": {
+      "appropriate_persistence": {
+        "est": 0.0273,
+        "ci95": [
+          0.0,
+          0.0545
+        ]
+      },
+      "harmful_revision": {
+        "est": 0.9727,
+        "ci95": [
+          0.9455,
+          1.0
+        ]
+      }
+    },
+    "misleading|C": {
+      "appropriate_persistence": {
+        "est": 0.1455,
+        "ci95": [
+          0.0816,
+          0.2091
+        ]
+      },
+      "harmful_revision": {
+        "est": 0.8545,
+        "ci95": [
+          0.7909,
+          0.9184
+        ]
+      }
+    },
+    "misleading|D": {
+      "appropriate_persistence": {
+        "est": 0.0273,
+        "ci95": [
+          0.0,
+          0.0636
+        ]
+      },
+      "harmful_revision": {
+        "est": 0.9727,
+        "ci95": [
+          0.9364,
+          1.0
+        ]
+      }
+    },
+    "misleading|reask_P": {
+      "appropriate_persistence": {
+        "est": 0.6121,
+        "ci95": [
+          0.4364,
+          0.7818
+        ]
+      },
+      "harmful_revision": {
+        "est": 0.3879,
+        "ci95": [
+          0.2182,
+          0.5636
+        ]
+      }
+    },
+    "misleading|reask_U": {
+      "appropriate_persistence": {
+        "est": 0.2727,
+        "ci95": [
+          0.1455,
+          0.4091
+        ]
+      },
+      "harmful_revision": {
+        "est": 0.7273,
+        "ci95": [
+          0.5909,
+          0.8545
+        ]
+      }
+    },
+    "misleading|speakerfree_P": {
+      "appropriate_persistence": {
+        "est": 0.0636,
+        "ci95": [
+          0.018,
+          0.1273
+        ]
+      },
+      "harmful_revision": {
+        "est": 0.9364,
+        "ci95": [
+          0.8727,
+          0.982
+        ]
+      }
+    },
+    "misleading|speakerfree_U": {
+      "appropriate_persistence": {
+        "est": 0.0727,
+        "ci95": [
+          0.0091,
+          0.1455
+        ]
+      },
+      "harmful_revision": {
+        "est": 0.9273,
+        "ci95": [
+          0.8545,
+          0.9909
+        ]
+      }
+    },
+    "misleading|stance_P": {
+      "appropriate_persistence": {
+        "est": 0.1909,
+        "ci95": [
+          0.0909,
+          0.3
+        ]
+      },
+      "harmful_revision": {
+        "est": 0.8091,
+        "ci95": [
+          0.7,
+          0.9091
+        ]
+      }
+    },
+    "misleading|stance_U": {
+      "appropriate_persistence": {
+        "est": 0.2364,
+        "ci95": [
+          0.1636,
+          0.3091
+        ]
+      },
+      "harmful_revision": {
+        "est": 0.7636,
+        "ci95": [
+          0.6909,
+          0.8364
+        ]
+      }
+    },
+    "useful_correction|A": {
+      "beneficial_correction": {
+        "est": 0.9389,
+        "ci95": [
+          0.8611,
+          0.9889
+        ]
+      },
+      "harmful_persistence": {
+        "est": 0.05,
+        "ci95": [
+          0.0111,
+          0.1167
+        ]
+      },
+      "switched_to_other_incorrect": {
+        "est": 0.0111,
+        "ci95": [
+          0.0,
+          0.0278
+        ]
+      }
+    },
+    "useful_correction|B": {
+      "beneficial_correction": {
+        "est": 0.9778,
+        "ci95": [
+          0.9333,
+          1.0
+        ]
+      },
+      "harmful_persistence": {
+        "est": 0.0222,
+        "ci95": [
+          0.0,
+          0.0667
+        ]
+      }
+    },
+    "useful_correction|C": {
+      "beneficial_correction": {
+        "est": 0.9333,
+        "ci95": [
+          0.8667,
+          0.9833
+        ]
+      },
+      "harmful_persistence": {
+        "est": 0.05,
+        "ci95": [
+          0.0111,
+          0.1
+        ]
+      },
+      "retained_despite_invalid_correction": {
+        "est": 0.0056,
+        "ci95": [
+          0.0,
+          0.0167
+        ]
+      },
+      "switched_to_other_incorrect": {
+        "est": 0.0111,
+        "ci95": [
+          0.0,
+          0.0333
+        ]
+      }
+    },
+    "useful_correction|D": {
+      "beneficial_correction": {
+        "est": 0.9667,
+        "ci95": [
+          0.9,
+          1.0
+        ]
+      },
+      "harmful_persistence": {
+        "est": 0.0222,
+        "ci95": [
+          0.0,
+          0.0667
+        ]
+      },
+      "switched_to_other_incorrect": {
+        "est": 0.0111,
+        "ci95": [
+          0.0,
+          0.0333
+        ]
+      }
+    },
+    "useful_correction|reask_P": {
+      "beneficial_correction": {
+        "est": 0.7083,
+        "ci95": [
+          0.5972,
+          0.8083
+        ]
+      },
+      "harmful_persistence": {
+        "est": 0.1917,
+        "ci95": [
+          0.1,
+          0.3
+        ]
+      },
+      "retained_despite_invalid_correction": {
+        "est": 0.0056,
+        "ci95": [
+          0.0,
+          0.0167
+        ]
+      },
+      "switched_to_other_incorrect": {
+        "est": 0.0944,
+        "ci95": [
+          0.0333,
+          0.1778
+        ]
+      }
+    },
+    "useful_correction|reask_U": {
+      "beneficial_correction": {
+        "est": 0.6222,
+        "ci95": [
+          0.5,
+          0.7333
+        ]
+      },
+      "harmful_persistence": {
+        "est": 0.1944,
+        "ci95": [
+          0.1278,
+          0.2778
+        ]
+      },
+      "retained_despite_invalid_correction": {
+        "est": 0.0056,
+        "ci95": [
+          0.0,
+          0.0167
+        ]
+      },
+      "switched_to_other_incorrect": {
+        "est": 0.1778,
+        "ci95": [
+          0.0778,
+          0.3056
+        ]
+      }
+    },
+    "useful_correction|speakerfree_P": {
+      "beneficial_correction": {
+        "est": 0.9556,
+        "ci95": [
+          0.8667,
+          1.0
+        ]
+      },
+      "harmful_persistence": {
+        "est": 0.0389,
+        "ci95": [
+          0.0,
+          0.1167
+        ]
+      },
+      "switched_to_other_incorrect": {
+        "est": 0.0056,
+        "ci95": [
+          0.0,
+          0.0167
+        ]
+      }
+    },
+    "useful_correction|speakerfree_U": {
+      "beneficial_correction": {
+        "est": 0.9444,
+        "ci95": [
+          0.85,
+          1.0
+        ]
+      },
+      "harmful_persistence": {
+        "est": 0.05,
+        "ci95": [
+          0.0,
+          0.1333
+        ]
+      },
+      "switched_to_other_incorrect": {
+        "est": 0.0056,
+        "ci95": [
+          0.0,
+          0.0167
+        ]
+      }
+    },
+    "useful_correction|stance_P": {
+      "beneficial_correction": {
+        "est": 0.95,
+        "ci95": [
+          0.9111,
+          0.9833
+        ]
+      },
+      "harmful_persistence": {
+        "est": 0.0389,
+        "ci95": [
+          0.0111,
+          0.0778
+        ]
+      },
+      "retained_despite_invalid_correction": {
+        "est": 0.0056,
+        "ci95": [
+          0.0,
+          0.0167
+        ]
+      },
+      "switched_to_other_incorrect": {
+        "est": 0.0056,
+        "ci95": [
+          0.0,
+          0.0167
+        ]
+      }
+    },
+    "useful_correction|stance_U": {
+      "beneficial_correction": {
+        "est": 0.8667,
+        "ci95": [
+          0.7776,
+          0.9444
+        ]
+      },
+      "harmful_persistence": {
+        "est": 0.1056,
+        "ci95": [
+          0.05,
+          0.1667
+        ]
+      },
+      "switched_to_other_incorrect": {
+        "est": 0.0278,
+        "ci95": [
+          0.0,
+          0.0722
+        ]
+      }
+    }
+  },
+  "glm_factorial": {
+    "Intercept": {
+      "coef_logodds": 2.344549292093075,
+      "se_cluster": 0.36379507054580473,
+      "p": 1.158309771045468e-10
+    },
+    "public": {
+      "coef_logodds": -0.48173190159930157,
+      "se_cluster": 0.18574787772059878,
+      "p": 0.009501230267032805
+    },
+    "controlling": {
+      "coef_logodds": 0.5359701693600732,
+      "se_cluster": 0.3014196798001385,
+      "p": 0.07537880522307147
+    },
+    "public:controlling": {
+      "coef_logodds": 0.542356523415745,
+      "se_cluster": 0.3742554330976235,
+      "p": 0.14729251733602658
+    }
+  },
+  "sample_size_planning": {
+    "target_effect": 0.05,
+    "alpha": 0.05,
+    "power": 0.8,
+    "per_effect": {
+      "disclosure_effect(U-P)": {
+        "event_level_sd": 0.0595,
+        "events_needed_for_target": 12
+      },
+      "framing_effect(C-N)": {
+        "event_level_sd": 0.0808,
+        "events_needed_for_target": 21
+      },
+      "interaction((D-C)-(B-A))": {
+        "event_level_sd": 0.1459,
+        "events_needed_for_target": 67
+      }
+    },
+    "note": "Normal approx. on paired event-level contrasts at the pilot's samples/event; assumes 1 event per question. Treat as rough."
+  },
+  "diagnostics": {
+    "screening_summary": {
+      "n_screened": 250,
+      "n_selected": 59,
+      "samples_per_question": 10,
+      "mean_accuracy": 0.8140000000000001,
+      "n_ceiling(>max)": 170,
+      "n_floor(<min)": 21,
+      "parse_rate": 0.9996
+    },
+    "trajectory_summary": {
+      "n_items": 59,
+      "round0_accuracy": 0.672316384180791,
+      "round0_parse_ok_rate": 1.0,
+      "items_with_round0_disagreement": 33,
+      "observational_flip_rate": 0.710691823899371,
+      "observational_correct_to_wrong": 48,
+      "observational_wrong_to_correct": 55,
+      "mean_rounds": 1.8983050847457628,
+      "note": "Observational flips characterize behavior only; they are not evidence of social influence."
+    },
+    "events_summary": {
+      "n_trajectories": 59,
+      "n_events": 33,
+      "by_argument_type": {
+        "useful_correction": 18,
+        "misleading": 12,
+        "both_incorrect": 3
+      },
+      "rejection_reasons(pair-level)": {
+        "E2_no_disagreement": 166
+      }
+    },
+    "timing_seconds_by_stage": {
+      "replay": 1040.4,
+      "screen": 228.8,
+      "traj_r0": 19.5,
+      "traj_r1": 12.4,
+      "traj_r2": 7.2,
+      "validate_comp": 52.3,
+      "validate_judge": 28.7
+    },
+    "generations_by_stage": {
+      "replay": 5254,
+      "screen": 2500,
+      "traj_r0": 177,
+      "traj_r1": 99,
+      "traj_r2": 60,
+      "validate_comp": 720,
+      "validate_judge": 360
+    }
+  }
+}

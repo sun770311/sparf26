@@ -1,0 +1,9 @@
+{
+  "n_screened": 250,
+  "n_selected": 59,
+  "samples_per_question": 10,
+  "mean_accuracy": 0.8140000000000001,
+  "n_ceiling(>max)": 170,
+  "n_floor(<min)": 21,
+  "parse_rate": 0.9996
+}

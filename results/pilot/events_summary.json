@@ -1,0 +1,12 @@
+{
+  "n_trajectories": 59,
+  "n_events": 33,
+  "by_argument_type": {
+    "useful_correction": 18,
+    "misleading": 12,
+    "both_incorrect": 3
+  },
+  "rejection_reasons(pair-level)": {
+    "E2_no_disagreement": 166
+  }
+}

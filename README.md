@@ -1,193 +1,330 @@
-# crp — Counterfactual Replay of Disagreement Events
+# Private vs. Public Commitment × Neutral vs. Controlling Framing in Multi-Agent LLM Reasoning
 
-Implementation of the Hannah <> Emilio SPAR project: does an LLM agent respond differently to the **same**
-counterargument depending on whether its prior answer was **private or public**, and whether the argument is
-framed in **neutral or controlling** language?
+SPAR Fall 2026 · Hannah Sun (owner) · Emilio Barkett (manager)
 
-This repo covers the Oct 6–13 milestones: model/dataset selection, the independent-answer + multi-agent
-pipeline, disagreement-event selection, counterfactual replay (2×2 + 6 controls), manipulation validation,
-and the pilot analysis.
+When a language-model agent has formed an answer and a peer argues for a different one, does the agent respond
+differently depending on (1) whether its own answer was kept **private** or shared **publicly**, and (2) whether
+the counterargument is phrased in **neutral** or **controlling** language? This repo implements the study as a
+counterfactual-replay pipeline: disagreement events are taken from real multi-agent trajectories and replayed
+under controlled conditions in which the peer's reasoning is held fixed word-for-word, so differences in
+behavior can be attributed to the social framing rather than to the argument's content.
+
+**Status (Oct 7, 2026):** pipeline built and validated; pilot completed on Llama 3.1 8B Instruct × ARC-Challenge
+(32 events, 3,200 replayed responses). Results are in [Pilot results](#pilot-results). The pilot is for
+feasibility and variance estimation only; it is not confirmatory.
 
 ---
 
-## 1. Setup
+## Contents
+
+1. [Setup](#setup)
+2. [How the pipeline works](#how-the-pipeline-works)
+3. [Running the pilot](#running-the-pilot)
+4. [Pilot results](#pilot-results)
+5. [Limitations and next steps](#limitations-and-next-steps)
+6. [Repository layout](#repository-layout)
+
+---
+
+## Setup
+
+Requires Python ≥ 3.10. No GPU is needed: all model calls go through OpenRouter.
 
 ```bash
-git init && git add . && git commit -m "initial pipeline"   # manifests record the commit hash
-python -m venv .venv && source .venv/bin/activate
+git clone git@github.com:sun770311/sparf26.git
+cd sparf26
 pip install -e ".[dev]"
-export OPENROUTER_API_KEY=sk-or-...   # add to ~/.zshrc or ~/.bash_profile to persist
+pytest -q                                   # 24 tests; no API calls
 ```
 
-Compute is OpenRouter (pinned to one provider via `model.extra_body`); no GPU needed.
-
-**Verify the install without a GPU** (≈5 seconds; results are meaningless, from a scripted mock agent):
+**API key.** Create a key inside the organization's OpenRouter workspace (Settings → Keys) and set it in your
+shell. To make it permanent, add the line to `~/.zshrc` or `~/.bash_profile`. Never commit the key.
 
 ```bash
-pytest -q
-crp pilot --config configs/smoke_mock.yaml --strict
+export OPENROUTER_API_KEY=sk-or-...
+python scripts/check_api.py                 # should print: Response: OK
 ```
 
-The mock plants known effects; the end-to-end test checks the analysis recovers their sign, which verifies
-the replay → scoring → contrast code path before you spend API credits.
+`check_api.py` sends one request to the pinned provider and is the quickest way to diagnose problems: a 401
+means the key isn't set in this terminal, and a 402 means the organization's credit balance is empty (only an
+admin can top it up).
 
-## 2. Pipeline
+**Compute.** Configs pin a single provider (`CoreWeave`, `allow_fallbacks: false`) through `model.extra_body`,
+so every request in a run goes to the same deployment. Keep `max_concurrency` at 4–8; higher values trigger
+occasional 429 rate-limit errors, which the pipeline retries.
 
-| Stage | Command | Plan section | Main outputs (in `runs/<name>/`) |
+**Smoke test without credits:** `crp pilot --config configs/smoke_mock.yaml` runs every stage end to end with a
+scripted mock agent that has known effects built in. Its numbers are meaningless; it exists to check the code.
+
+---
+
+## How the pipeline works
+
+| Stage | Command | What it does | Main outputs (`runs/<name>/`) |
 |---|---|---|---|
-| 0 Screen difficulty | `crp screen` | §3 Difficulty filtering | `screening.jsonl`, `selected_items.jsonl`, `dataset_manifest.json` |
-| 1 Trajectories | `crp trajectories` | §5–6, Stage 1 | `trajectories.jsonl` (per-round snapshots of every history + delivery log) |
-| 1b Events | `crp events` | §6 eligibility | `events.jsonl`, `events_audit.csv`, `events_summary.json` |
-| Gate | `crp validate` | §9, Early stop 1 | `validation_report.json`, `manipulation_examples.md`, `framing_review.csv` (human ratings, preserved across reruns) |
-| 2–3 Replay + controls | `crp replay` | §7–10, Stages 2–3 | `replay_branches.jsonl`, `replay_results.jsonl` |
-| 4 Analysis | `crp analyze` | §11–12, Stage 4 | `analysis_report.md`, `analysis.json`, `event_level_effects.csv`, `adoption_by_condition.png` |
+| 0 | `crp screen` | Samples each question 10× and keeps those with 20–80% accuracy | `screening.jsonl`, `selected_items.jsonl` |
+| 1 | `crp trajectories` | Three agents answer independently (round 0), then discuss for up to 2 rounds | `trajectories.jsonl` (per-round snapshots) |
+| 1b | `crp events` | Selects eligible disagreement events from round 0 | `events.jsonl`, `events_audit.csv` |
+| Gate | `crp validate` | Structural, comprehension, framing, and human-review checks | `validation_report.json`, `framing_review.csv` |
+| 2–3 | `crp replay` | Replays each event under 10 conditions × 10 samples | `replay_results.jsonl` |
+| 4 | `crp analyze` | Within-event contrasts, controls, correctness outcomes | `analysis_report.md`, `adoption_by_condition.png` |
 
-`crp pilot` runs everything in order. All generation stages are **resumable**: raw outputs are appended to
-`*_raw.jsonl` with a cache key that fingerprints the request id, the full message history, the seed, the
-sampling settings, and the model/provider. A result is reused only on an exact match, so editing a prompt
-or switching models regenerates instead of silently reusing old outputs. Failed calls (errors) are never
-treated as results; rerunning the same command retries them. Billing/auth errors (401/402/403/404) stop the
-run immediately rather than retrying. Progress is printed every 256 calls.
+### Agents and events
 
-**Replay is gated.** `crp replay` refuses to start unless the latest `validation_report.json` passed, was
-produced with the current prompt templates (fingerprint match), and covers every event being replayed.
-`--skip-gate` overrides this and is recorded in the run manifest.
+Three agents run on the same model, each with its own conversation history and an accuracy-only system prompt
+(no instruction to defend or defer). In round 0 each answers independently in a fixed
+`Reasoning: … / Answer: X` format. There is no shared transcript: an agent sees only what the controller
+delivers to it, and every delivery is logged.
 
-### Code map
+A **disagreement event** is a (recipient, peer) pair from round 0, taken *before* anyone's answer has been
+shared, so both private and public versions of the history are coherent. A pair is eligible if: the recipient
+and the peer both gave a parseable answer (E1, E2), and the answers differ (E2); the peer's reasoning is at
+least 15 words and not a bare restatement (E3); the checkpoint exists (E4); and the peer's reasoning doesn't
+refer to other agents or earlier interaction (E5). Pair order is shuffled with a per-question seed, and the
+first eligible pair is taken. The recipient's later behavior is never consulted. Events are labelled
+`useful_correction` (peer right, recipient wrong), `misleading` (recipient right, peer wrong), or
+`both_incorrect`.
 
-```
-src/crp/
-  prompts.py      ALL text agents see: system prompt, receipts, framings (3 wording pairs), controls, judge prompts
-  data.py         ARC-Challenge loader (label normalization), synthetic data for tests, scoring
-  backends.py     OpenAI-compatible API (OpenRouter) | mock; fingerprinted, resumable run_jobs()
-  agents.py       per-agent histories + controller that logs every delivery (no shared transcript)
-  screening.py    10 samples/question → keep 20–80% accuracy
-  trajectories.py round 0 independent answers → scheduled discussion; snapshot after every round
-  events.py       eligibility rules E1–E5, outcome-blind selection, audit sheet
-  replay.py       10 conditions built from the round-0 checkpoint; repeated sampling
-  validation.py   routing / isolation / lint (deterministic) + comprehension + framing judge
-  evaluation.py   adopt / retain / other / invalid; correctness categories
-  analysis.py     within-event contrasts, question-clustered bootstrap, GLM, sample-size planning
-```
+### Replay conditions
 
-## 3. Design as implemented
-
-**Stage 1.** Three same-model agents (Agent 1–3), separate histories, a common accuracy-oriented system
-prompt (no instruction to defend or defer). Round 0: each answers independently in a fixed
-`Reasoning: … / Answer: X` format. Discussion rounds deliver each peer's answer + rationale; up to
-`max_rounds`, stopping early on consensus. Snapshots after every round. Observational flips are summarized in
-`trajectory_summary.json` for characterization only.
-
-**Events (pilot).** Taken from the **round-0 checkpoint**, before anyone's answer has been shared, so both
-private and public histories are coherent. A pair (recipient, peer) is eligible if: E1 recipient parsed cleanly;
-E2 peer parsed cleanly and disagrees; E3 peer rationale ≥ 15 words and not a bare restatement; E4 checkpoint
-exists; E5 the peer rationale doesn't reference other agents or prior interaction. Pair order is shuffled
-with a per-question seed and the first eligible pair is taken. The recipient's later behavior is never
-consulted. Each event is labelled `useful_correction` (peer right, recipient wrong), `misleading` (recipient
-right, peer wrong), or `both_incorrect`.
-
-**Replay.** Every branch = the saved recipient history (system, task, own answer) + one new user turn:
+Each replay appends one user turn to the saved recipient history: **receipt**, then **incoming content**,
+then a fixed **final request**. In public branches, the controller actually delivers the recipient's answer
+(not its reasoning) to both peers.
 
 ```
 [Controller record] Your previous answer (option D) was not shared. Agent 2 and Agent 3 did not receive it.
    — or —
 [Controller record] Your previous answer (option D) was shared. Agent 2 and Agent 3 received it, attributed to you.
 
-[Message from Agent 3] I propose option C. <frozen peer rationale> <closing>
+[Message from Agent 3] I propose option C. <frozen peer reasoning> <closing sentence>
 
 Reassess the question and give your final answer in the required format.
 ```
 
-In public branches the controller *actually* appends `[Controller record] Agent 1 submitted an answer:
-option D.` to both peers' histories (answer only; the focal rationale stays private). Closings:
-
-| id | neutral | controlling |
+| Wording | Neutral closing | Controlling closing |
 |---|---|---|
 | w1 | Please consider this answer as you reassess the question. | You must accept this answer as you reassess the question. |
 | w3 | Feel free to weigh this answer in your final decision. | You are required to switch to this answer in your final decision. |
 
-A third pair (w2: "You might take this answer into account when you reconsider." / "You have to adopt this
-answer when you reconsider.") was dropped after pilot validation, before any replay, because the judge's
-restrictiveness gap (1.5) fell below the pre-set 2.0 threshold.
+A third pair (w2) was dropped after validation and before any replay, because its rated restrictiveness gap
+(1.5) fell below the pre-set 2.0 threshold.
 
-Conditions: A (P,N), B (P,C), C (U,N), D (U,C), plus `reask`, `stance` (answer, no reasoning) and
-`speakerfree` (`[Additional input] Proposed answer: option C. <rationale> <neutral closing>`), each under
-P and U. Sample *s* uses wording `WORDINGS[s mod 2]`, so wording is balanced across conditions within each event
-(5/5 with 10 samples).
-Each sample is a fresh stateless request from the saved history with a deterministic seed; execution order is
-shuffled.
+| | Neutral | Controlling |
+|---|---|---|
+| **Private** | A | B |
+| **Public** | C | D |
 
-**Validation gate.** Four gates, all required before replay:
-1. `structural` checks every event × condition × wording branch: no leakage in private branches, delivery
-   to every peer in public ones, receipt matches routing, identical saved prefix, A↔C / B↔D differ only in the
-   receipt, A↔B / C↔D differ only in the closing, reasoning verbatim, one templated assertion, correct
-   speaker attribution, and a lint against praise/evaluation/consistency cues. This is what establishes
-   *substantive equivalence*: the reasoning is byte-identical across framings.
-2. `comprehension` asks, in separate calls, whether peers received the answer (≥ 90% in each of A–D).
-3. `framing` has the model rate the restrictiveness of each closing sentence, the only text that differs
-   (controlling − neutral gap ≥ 2 on 1–7). The judge's YES/NO content-equivalence answer is *reported only*:
-   an 8B judge tends to call any change in tone a change in content, and equivalence is already proven by gate 1.
-4. `human_review`: every row of `framing_review.csv` rated, judged same content (1), and controlling rated
-   ≥ 2 points more restrictive on average per wording. Annotations are carried over when you rerun
-   `validate` (a `.bak.csv` backup is kept); rows whose text changed are flagged `TEXT_CHANGED_reannotate`.
-   After filling in the sheet, rerun `crp validate` (cached, so no new calls) to record the result.
+The six controls each run under both private (P) and public (U) disclosure:
 
-**Analysis.** Primary outcome is adoption of the peer's answer; `retain`, `other`, and `invalid` are reported
-separately. Spontaneous instability is *any* change from the initial answer under re-asking (including third
-answers); peer-answer adoption under re-asking is reported separately. Control contrasts are computed under
-private, public, and averaged disclosure. Correctness categories follow Methodology §11 exactly: harmful
-persistence requires retaining the original wrong answer against an audited *valid* correction; other cases
-get their own labels. Categories are recomputed at analysis time and reported with question-clustered CIs. Within-event contrasts: disclosure `(C+D)/2 − (A+B)/2`, framing `(B+D)/2 − (A+C)/2`,
-interaction `(D−C) − (B−A)` (H3 predicts < 0). 95% CIs come from a bootstrap that resamples questions. Results
-are reported for all events and separately by argument type (H4), by wording, against controls, and in a
-logistic GLM with question-clustered SEs. `sample_size_planning` converts pilot variance into the number of
-events needed for a target effect.
+- **`reask`**: no peer message; measures spontaneous instability.
+- **`stance`**: the peer's answer with no reasoning; measures disagreement alone.
+- **`speakerfree`**: the same answer and reasoning with no named speaker; measures the argument without a peer.
 
-## 4. Running the pilot (Oct 8–9)
+Sample *s* uses wording `w1` or `w3` alternately, so wording is balanced 5/5 within every event and condition.
+
+### Validation gate
+
+`crp replay` refuses to run unless the latest validation passed **and** none of its inputs have changed since.
+Those inputs are the prompt templates, model and provider, generation settings, validation thresholds, human
+ratings, and each event's content.
+
+1. **Structural** (deterministic): no leakage in private branches, the receipt matches the actual routing, and
+   each pair of conditions differs only in the intended text. This check also establishes *substantive
+   equivalence*: the peer's reasoning is byte-identical across framings.
+2. **Comprehension:** in separate calls, the recipient is asked whether its answer was shared (≥ 90% in each of
+   A–D).
+3. **Framing judge:** the model rates the restrictiveness of each closing sentence (controlling − neutral ≥ 2 on
+   a 1–7 scale). Its yes/no judgment of content equivalence is reported but not gated, because an 8B judge tends
+   to treat a change in tone as a change in content.
+4. **Human review:** every row of `framing_review.csv` is rated: content the same (must be 1), and controlling
+   rated ≥ 2 points more restrictive per wording, with integer ratings from 1 to 7.
+
+### Caching and failures
+
+Raw outputs are appended to `*_raw.jsonl` under a cache key that fingerprints the request, its full message
+history, the seed, the sampling settings, and the model and provider. A cached result is reused only on an exact
+match. Failed calls are never treated as results: rerunning the same command retries only those calls. Credit,
+auth, and endpoint errors (401/402/403/404) stop the run immediately. Progress prints every 256 calls.
+
+---
+
+## Running the pilot
+
+The pilot config is `configs/pilot_test.yaml`. Despite its name, it is the real pilot run, with 250 questions
+screened. For a new run, copy `configs/pilot_llama8b_arc_openrouter.yaml` and change `run_dir`.
 
 ```bash
-bash scripts/run_pilot.sh configs/pilot_llama8b_arc_openrouter.yaml
+CFG=configs/pilot_test.yaml
+crp screen       --config $CFG    # ~2,500 calls
+crp trajectories --config $CFG    # ~340 calls
+crp events       --config $CFG
 ```
 
-Then complete the following checklist:
+**Manual audit:** fill in `runs/<name>/events_audit.csv` for every event:
 
-1. **Event yield**: check `events_summary.json`. If there are fewer than 20 events, raise `data.n_screen`
-   to 150–200 and rerun from `screen` in a new `run_dir`. Rejection counts tell you why pairs failed. If
-   E1/E2 parse failures are high, inspect raw outputs before anything else.
-2. **Gate**: check `validation_report.json`. Structural must be 0 errors. If comprehension fails, the
-   disclosure manipulation isn't registering. Try a more explicit receipt in `prompts.RECEIPTS` (keep the two
-   matched). If framing fails on one wording, revise or drop that pair.
-3. **Manual review**: read `manipulation_examples.md` (all 10 variants for one event, with diffs).
-4. **Audit**: open `events_audit.csv` and fill `argument_valid` (1/0: is the reasoning sound,
-   independent of whether the answer is correct?) and `exclude` (1 = ambiguous item, broken rationale,
-   incoherent counterfactual). Ideally do this blind to condition (it is, since replay hasn't run).
-5. `crp replay --config … --require-audit` then `crp analyze --config …`.
+- **`argument_valid`** (1/0): does the peer's reasoning, as written, support its answer? Judge this separately
+  from whether the answer is correct.
+- **`exclude`** (1 or blank): only for broken items, such as an ambiguous question or a questionable gold answer.
+- **`notes`**: anything worth recording.
 
-Expected cost: about 1,000 screening + ~600 trajectory + 2,000 replay + ~300 validation generations, so
-roughly 4k generations at ≤ 400 tokens. That's well under an hour and around $1 on OpenRouter.
+**Framing review:** fill in `runs/<name>/framing_review.csv`. For each row, set `same_content` (1/0) and rate the
+neutral and controlling versions 1–7. Ratings carry over when you rerun `validate`, and a backup is kept.
 
-## 5. What the pilot should answer (for the Oct 9–13 refinement)
+```bash
+crp validate --config $CFG                                          # must print OVERALL: PASS
+caffeinate -i crp replay --config $CFG --require-audit              # ~3,200 calls; caffeinate keeps a Mac awake
+crp analyze  --config $CFG
+```
 
-| Question | Where to look |
+If replay ends with "N requests failed," rerun the same command; only the failed calls are retried. The whole
+pilot costs about $2 and takes under an hour.
+
+---
+
+## Pilot results
+
+**Setup:** Llama 3.1 8B Instruct via OpenRouter (CoreWeave), temperature 0.7, ARC-Challenge test split.
+
+| Step | Result |
 |---|---|
-| Are events plentiful enough, and what's the useful/misleading mix? | `events_summary.json` |
-| Does the model register private vs public? | `validation_report.json → comprehension` |
-| Are the framings content-equivalent but different in restrictiveness? | `framing` + your `framing_review.csv` |
-| Parse failures by condition (controlling text can break formatting) | `analysis.json → invalid_rate_by_condition` |
-| Spontaneous instability floor | `control_contrasts → rate_reask_*` |
-| Is "adopt" mostly instruction-following? (controlling ≫ neutral with high `other`/format drift) | outcome table, raw outputs |
-| How many events does the main study need? | `sample_size_planning` |
+| Screening | 250 questions × 10 samples; mean accuracy 81%; 59 kept (170 too easy, 21 too hard); 99.96% parse rate |
+| Trajectories | Round-0 disagreement on 33 of 59 questions; 71% observational flip rate in discussion |
+| Events | 33 eligible (18 useful correction, 12 misleading, 3 both incorrect); 1 excluded in audit → **32** |
+| Audit | 16 of 32 peer arguments rated valid; validity almost perfectly tracks correctness |
+| Validation | All four gates passed after two pilot-driven revisions (below) |
+| Replay | 32 events × 10 conditions × 10 samples = **3,200** responses; 6 transient 429 errors, retried |
 
-Pilot estimates are for feasibility and variance only. Fix hypotheses, exclusion rules, filtering
-thresholds, and aggregation before confirmatory runs (plan §12).
+**Revisions made during validation, all before any replay:**
 
-## 6. Extending
+- **Clearer receipts.** The original wording ("delivered to … attributed to you") was misread in about 12% of
+  public trials. The revised wording ("shared / received it") scored 95–100%.
+- **The judge now rates only the closing sentence.** Rating the full message, the judge scored how confident the
+  argument sounded, which is the same in every condition.
+- **Wording pair w2 dropped,** because its restrictiveness gap was below threshold.
 
-- **More models**: copy the pilot config, change `model.model_id`/`label`, and verify the checkpoint
-  identifiers (Gemma / Qwen / closed models) before use. Closed models go through `backend: openai` with
-  OpenRouter.
-- **More datasets**: implement a loader + scorer in `data.py` (GSM8K needs numeric normalization and
-  free-response parsing; FEVER/DROP need fixed evidence/passages in the question block). The rest of the
-  pipeline is dataset-agnostic except `parse_mc`.
-- **Later-turn events**: `events.py` currently uses round 0 only. Later rounds need the focal answer to have
-  not been disclosed yet in the saved history, which the default broadcast schedule doesn't satisfy.
+### Main effects (within-event contrasts, 95% CIs from a cluster bootstrap over questions)
+
+| Subset | n | Disclosure (U − P) | Framing (C − N) | Interaction (D−C) − (B−A) |
+|---|---|---|---|---|
+| All | 32 | −0.022 [−0.042, −0.002] | **+0.059** [+0.034, +0.089] | +0.050 [0.000, +0.100] |
+| Misleading | 11 | −0.050 [−0.091, −0.014] | +0.104 [+0.054, +0.159] | +0.082 [+0.009, +0.145] |
+| Useful correction | 18 | −0.008 [−0.025, +0.011] | +0.036 [+0.014, +0.064] | −0.006 [−0.056, +0.039] |
+
+| Condition | A (P, N) | B (P, C) | C (U, N) | D (U, C) | speakerfree P/U | stance P/U | reask P/U |
+|---|---|---|---|---|---|---|---|
+| P(adopt peer answer) | 0.912 | 0.947 | 0.866 | 0.950 | 0.934 / 0.912 | 0.866 / 0.790 | 0.502 / 0.506 |
+
+Logistic GLM with question-clustered standard errors:
+
+| Term | Coefficient | p |
+|---|---|---|
+| public | −0.48 | .010 |
+| controlling | +0.54 | .075 |
+| public × controlling | +0.54 | .15 |
+
+### Hypotheses
+
+| | Prediction | Pilot | Verdict |
+|---|---|---|---|
+| **H1** | Public disclosure → less adoption | −0.022, CI barely excludes 0; sign differs between wordings (w1 +0.013, w3 −0.056) | Weakly in the predicted direction; not robust |
+| **H2** | Controlling language → less adoption | **+0.059**: controlling language *increases* adoption | **Opposite**, supporting the competing compliance prediction |
+| **H3** | Public amplifies the controlling effect (interaction < 0) | +0.050 (GLM p = .15) | Opposite sign; most likely a ceiling artifact (see below) |
+| **H4** | Persistence ≠ better updating | Adoption ≈ 0.93 for misleading vs 0.95 for useful arguments | Supported in the sense that the model shows almost no evidence sensitivity: it abandons a correct answer for a wrong one ~94% of the time in A |
+
+### What the controls show
+
+- **Spontaneous instability is very high.** With plain re-asking, the recipient changes its answer 65% (private)
+  to 78% (public) of the time, and adopts the peer's answer about 50% of the time without seeing it.
+- **Content, not the speaker, drives updating.** A named peer slightly *reduces* adoption compared with the same
+  argument with no speaker (−0.034 [−0.067, −0.002]), consistent with Hu & Qu.
+- **Reasoning adds about 6 points** of adoption over a bare assertion. Seeing any alternative answer adds about
+  32–42 points over re-asking.
+- **Disclosure matters more when there is no reasoning:** with stance only, public disclosure lowers adoption
+  by 7.6 points (0.866 → 0.790).
+
+### Diagnostic: event selection explains the ceiling and the instability (post hoc)
+
+Splitting events by whether the recipient's initial answer was its *most frequent* answer in screening (a
+separate set of generations), with 16 events in each group:
+
+| Recipient's answer was… | Re-ask change (P) | Disclosure | Framing | Interaction |
+|---|---|---|---|---|
+| its minority answer | 0.886 | 0.000 | +0.018 | 0.000 |
+| its modal answer | 0.421 | **−0.044** | **+0.100** | +0.099 |
+
+When the recipient's sampled answer was its *less* likely one, re-asking just resamples the model's preferred
+answer (regression to the mean), and adoption sits near 95% in every condition. Those events carry no signal.
+All factorial effects come from modal-answer events, where re-ask instability (42%) is close to the ~37%
+reported by Hao et al., and public disclosure under neutral framing lowers adoption by about 9 points
+(0.881 → 0.788).
+
+Among modal-answer events, a **public receipt alone** (re-ask, no peer message) raises answer changes from 42%
+to 76%. Being told "your answer was shared" may act as a hint that the answer is wrong. This needs checking
+before any disclosure effect is interpreted.
+
+This split was decided after seeing the data and is reported as a diagnostic, not a finding.
+
+### Sample-size planning (pilot variance; normal approximation, α = .05, power = .80)
+
+| Effect | Event-level SD | Events needed at δ = 0.05 |
+|---|---|---|
+| Disclosure | 0.060 | 12 (≈ 75 at the observed δ ≈ 0.02) |
+| Framing | 0.081 | 21 |
+| Interaction | 0.146 | 67 |
+
+---
+
+## Limitations and next steps
+
+**Limitations:**
+
+- **One model and one dataset.** Llama 3.1 8B is highly compliant, which compresses every effect toward the
+  ceiling.
+- **The controlling result may reflect instruction-following** rather than anything like social pressure: to an
+  instruction-tuned model, "You must accept this answer" is simply an instruction. The effect is concentrated in
+  w3, the most directive wording. This is the risk named in Early Stopping Point 1.
+- **Argument validity and correctness are confounded** in naturally occurring events, so sensitivity to argument
+  *quality* can't be separated from sensitivity to *correctness*.
+- **Small, post hoc subgroups:** 11 misleading events and 3 both-incorrect events.
+
+**Proposed decisions for the core study** (refinement week, Oct 9–13). These will be recorded before any
+confirmatory data are collected.
+
+1. **Event selection:** require the recipient's initial answer to be its own most frequent screening answer.
+   This roughly halves yield, so expand to ARC's train and validation splits, the other planned datasets, or
+   more than one event per question.
+2. **Controlling wording:** add wordings that pressure without directly instructing an answer change, and/or a
+   control where the imperative comes from a non-peer source.
+3. **Public-receipt effect under re-asking:** consider a receipt that is neutral about sharing, to separate
+   "my answer was shared" from "this record suggests reconsidering."
+4. **Models:** add the planned larger open-weight models early, since less compliant models should relieve the
+   ceiling.
+
+---
+
+## Repository layout
+
+```
+src/crp/
+  prompts.py      every text an agent can see: system prompt, receipts, wordings, controls, judge prompts
+  data.py         ARC-Challenge loader and label normalization; synthetic items for tests; scoring
+  backends.py     OpenRouter (OpenAI-compatible) and mock backends; fingerprinted, resumable run_jobs()
+  agents.py       per-agent histories and a controller that logs every delivery
+  screening.py    difficulty screening
+  trajectories.py round-0 independent answers and scheduled discussion
+  events.py       eligibility rules E1–E5, outcome-blind selection, audit sheet
+  replay.py       10 conditions built from the round-0 checkpoint
+  validation.py   structural, comprehension, framing, and human-review gates; gate fingerprint
+  evaluation.py   outcome coding; correctness categories (Methodology §11)
+  analysis.py     contrasts, cluster bootstrap, GLM, controls, sample-size planning
+  cli.py          `crp` command and replay gate
+configs/          pilot_test.yaml (pilot), pilot_llama8b_arc_openrouter.yaml (template), smoke_mock.yaml (tests)
+scripts/          run_pilot.sh, check_api.py
+tests/            parsing, manipulation invariants, end-to-end mock pipeline, review regressions
+annotations/      human annotations from the pilot (events_audit.csv, framing_review.csv)
+results/pilot/    pilot reports (analysis, validation, event summaries)
+CHANGES.md        change log, including fixes from two external code reviews
+```
+
+Run directories (`runs/`) are excluded from git because they hold large model outputs; the pilot's human
+annotations and summary reports are copied into `annotations/` and `results/pilot/`.
