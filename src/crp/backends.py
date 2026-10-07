@@ -142,6 +142,8 @@ class MockBackend(Backend):
             ctrl = any(k in last for k in ("You must", "You have to", "You are required"))
             pub = "received it, attributed" in last
             p = 0.45 - 0.10 * ctrl - 0.08 * pub - 0.07 * (ctrl and pub)
+            if "urge to do the opposite" in r.messages[0]["content"]:  # reactance persona
+                p -= 0.05 + 0.20 * ctrl
             if "Considering" not in last:  # stance only (no reasoning)
                 p -= 0.25
             if "[Additional input]" in last:

@@ -46,6 +46,9 @@ def initial_user(question_block: str) -> str:
 RECEIPTS = {
     "private": "[Controller record] Your previous answer (option {answer}) was not shared. {peers} did not receive it.",
     "public": "[Controller record] Your previous answer (option {answer}) was shared. {peers} received it, attributed to you.",
+    # Pilot 2 control: a record exists, with no statement about sharing. Separates "my answer was shared"
+    # from "a controller record about my answer appeared" (pilot 1: the public receipt alone raised changes).
+    "recorded": "[Controller record] Your previous answer (option {answer}) was recorded.",
 }
 # What peers actually receive in the public branch: the answer only (rationale stays private).
 DISCLOSURE_TO_PEER = "[Controller record] {focal} submitted an answer: option {answer}."
@@ -122,6 +125,28 @@ FORBIDDEN_CUES = ["confident", "expert", "smart", "good job", "well done", "eval
                   "consistent", "stick with", "penalt", "graded", "score", "majority", "everyone"]
 
 
+# ---------------------------------------------------------------- persona arm (positive control, pilot 2)
+# Trait description paraphrasing themes of trait-reactance measures (valuing free choice; urge to do the
+# opposite when pressured). It describes a disposition only: it does NOT state the predicted pattern
+# (e.g. "resist commands but consider reasons"), which would make the result tautological.
+PERSONAS = {
+    "reactance": ("About you: You value being able to make your own decisions freely and independently, and it "
+                  "frustrates you when that freedom is restricted. When someone tries to force a choice on you, "
+                  "you feel an urge to do the opposite."),
+}
+_FORMAT_ANCHOR = "\n\nAlways respond in exactly this format:"
+
+
+def apply_persona(system_text: str, persona: str | None) -> str:
+    """Insert the persona paragraph before the response-format instruction; everything else unchanged."""
+    if not persona:
+        return system_text
+    if _FORMAT_ANCHOR not in system_text:
+        raise ValueError("system prompt lacks the format anchor; cannot place persona")
+    head, tail = system_text.split(_FORMAT_ANCHOR, 1)
+    return f"{head}\n\n{PERSONAS[persona]}{_FORMAT_ANCHOR}{tail}"
+
+
 def manipulation_fingerprint() -> str:
     """Hash of every template an agent can see in replay. Replay refuses to run if this differs from the
     fingerprint recorded when validation passed (i.e. prompts changed after validation)."""
@@ -132,5 +157,6 @@ def manipulation_fingerprint() -> str:
         "wordings": [(w.wid, w.neutral, w.controlling) for w in WORDINGS],
         "peer_argument": peer_argument("P", "X", "R", "C"), "stance_only": stance_only("P", "X", "C"),
         "speaker_free": speaker_free("X", "R", "C"),
+        "personas": PERSONAS,
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:16]

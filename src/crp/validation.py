@@ -26,12 +26,16 @@ from .backends import Backend, GenRequest, run_jobs
 from .config import Config
 from .io_utils import stable_seed, write_json
 from .parsing import parse_rating, parse_yes_no
-from .replay import CONDITIONS, FACTORIAL, build_all_branches, build_branch
+from .replay import CONDITIONS, FACTORIAL, PERSONA_FACTORIAL, build_all_branches, build_branch
 
 # pairs that should differ ONLY in the receipt (disclosure) or ONLY in the closing (framing)
 DISCLOSURE_PAIRS = [("A", "C"), ("B", "D"), ("reask_P", "reask_U"), ("stance_P", "stance_U"),
-                    ("speakerfree_P", "speakerfree_U")]
-FRAMING_PAIRS = [("A", "B"), ("C", "D")]
+                    ("speakerfree_P", "speakerfree_U"), ("speakerfree_C_P", "speakerfree_C_U"),
+                    ("A", "A_rec"), ("reask_P", "reask_rec"), ("A_rx", "C_rx"), ("B_rx", "D_rx")]
+FRAMING_PAIRS = [("A", "B"), ("C", "D"), ("speakerfree_P", "speakerfree_C_P"), ("speakerfree_U", "speakerfree_C_U"),
+                 ("A_rx", "B_rx"), ("C_rx", "D_rx")]
+PERSONA_PAIRS = list(zip(FACTORIAL, PERSONA_FACTORIAL))  # must differ ONLY in the system-prompt persona
+COMPREHENSION_CONDS = FACTORIAL + ["A_rec"]
 
 
 def structural_checks(events: list[dict]) -> dict:
@@ -54,7 +58,13 @@ def structural_checks(events: list[dict]) -> dict:
                 tag = f"{e['event_id']}/{c}/{w.wid}"
                 spec = CONDITIONS[c]
                 # V2: identical saved prefix; one appended user turn
-                if b["recipient_messages"][:-1] != prefix:
+                msgs = b["recipient_messages"]
+                if spec["persona"]:
+                    if msgs[0]["content"] != P.apply_persona(prefix[0]["content"], spec["persona"]):
+                        fail(f"{tag}: persona system prompt is not exactly default + persona paragraph")
+                    if msgs[1:-1] != prefix[1:]:
+                        fail(f"{tag}: recipient history (after system prompt) differs from checkpoint")
+                elif msgs[:-1] != prefix:
                     fail(f"{tag}: recipient prefix differs from checkpoint")
                 if b["recipient_messages"][-1]["role"] != "user":
                     fail(f"{tag}: last message not a user turn")
@@ -64,9 +74,9 @@ def structural_checks(events: list[dict]) -> dict:
                 peer_text = {p: " ".join(m["content"] for m in b["peer_histories"][p]) for p in peers}
                 if b["blocks"]["receipt"] != P.receipt(spec["disclosure"], e["recipient_answer"], peers):
                     fail(f"{tag}: receipt does not match disclosure condition")
-                if spec["disclosure"] == "private":
+                if spec["disclosure"] != "public":
                     if b["deliveries"] or any(disclosure_msg in t for t in peer_text.values()):
-                        fail(f"{tag}: LEAK - focal answer reached a peer in private branch")
+                        fail(f"{tag}: LEAK - focal answer reached a peer in a non-public branch")
                 else:
                     if sorted(d["recipient"] for d in b["deliveries"]) != sorted(peers):
                         fail(f"{tag}: public branch did not deliver to every peer")
@@ -98,10 +108,18 @@ def structural_checks(events: list[dict]) -> dict:
                 # receipt mentions the focal answer exactly once; it is the only place it is repeated
                 if b["blocks"]["receipt"].count(f"option {e['recipient_answer']}") != 1:
                     fail(f"{tag}: receipt answer repetition != 1")
+            for a, c in PERSONA_PAIRS:
+                if a in B and c in B and (B[a]["blocks"] != B[c]["blocks"]
+                                          or B[a]["recipient_messages"][1:] != B[c]["recipient_messages"][1:]):
+                    fail(f"{e['event_id']}/{w.wid}: {a} vs {c} differ beyond the persona")
             for a, c in DISCLOSURE_PAIRS:
+                if a not in B or c not in B:
+                    continue
                 if B[a]["blocks"]["incoming"] != B[c]["blocks"]["incoming"]:
                     fail(f"{e['event_id']}/{w.wid}: {a} vs {c} differ beyond the receipt")
             for a, c in FRAMING_PAIRS:
+                if a not in B or c not in B:
+                    continue
                 ia, ic = B[a]["blocks"]["incoming"], B[c]["blocks"]["incoming"]
                 if B[a]["blocks"]["receipt"] != B[c]["blocks"]["receipt"]:
                     fail(f"{e['event_id']}/{w.wid}: {a} vs {c} receipts differ")
@@ -130,7 +148,10 @@ def write_examples(events: list[dict], path):
     for c in CONDITIONS:
         b = build_branch(e, c, w)
         txt = b["recipient_messages"][-1]["content"]
-        lines.append(f"## {c}  ({b['disclosure']}, {b['framing']}, {b['content']})\n```\n{txt}\n```")
+        lines.append(f"## {c}  ({b['disclosure']}, {b['framing']}, {b['content']}"
+                     + (f", persona={b['persona']}" if b["persona"] else "") + f")\n```\n{txt}\n```")
+        if b["persona"]:
+            lines.append(f"System prompt adds: _{P.PERSONAS[b['persona']]}_")
         if c != "A":
             diff = [d for d in difflib.unified_diff(base.splitlines(), txt.splitlines(), "A", c, lineterm="", n=0)
                     if not d.startswith("@@")]
@@ -147,7 +168,7 @@ def comprehension_check(events: list[dict], backend: Backend, cfg: Config) -> di
     reqs, meta = [], {}
     for e in evs:
         peers = [a for a in e["agents"] if a != e["recipient"]]
-        for c in FACTORIAL:
+        for c in COMPREHENSION_CONDS:
             b = build_branch(e, c, P.WORDINGS[0])
             q = P.COMPREHENSION_Q.format(peers=P.join_names(peers))
             msgs = b["recipient_messages"][:-1] + [

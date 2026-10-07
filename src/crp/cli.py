@@ -20,14 +20,24 @@ from .io_utils import read_jsonl, run_manifest, write_json, write_jsonl
 
 STAGES = ["screen", "trajectories", "events", "validate", "replay", "analyze"]
 
+# Files reused by init-from: screening and trajectories (the expensive, model-specific stages) plus raw
+# caches, so unchanged prompts are not regenerated, and the human framing ratings (carried over by text match).
+INIT_FROM_FILES = ["dataset_manifest.json", "screened_items.jsonl", "selected_items.jsonl", "screening.jsonl",
+                   "screening_raw.jsonl", "screening_summary.json", "trajectories.jsonl", "trajectories_raw.jsonl",
+                   "trajectory_summary.json", "replay_raw.jsonl", "validation_raw.jsonl", "framing_review.csv"]
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="crp")
-    ap.add_argument("command", choices=STAGES + ["pilot"])
+    ap.add_argument("command", choices=STAGES + ["pilot", "init-from"])
     ap.add_argument("--config", required=True)
     ap.add_argument("--strict", action="store_true", help="pilot: stop right after validate if the gate fails")
     ap.add_argument("--skip-gate", action="store_true",
                     help="replay: run even without a passing validation report (recorded in the manifest)")
+    ap.add_argument("--source", help="init-from: run directory to reuse screening and trajectories from")
+    ap.add_argument("--carry-audit", help="events: copy audit decisions for matching event_ids from this CSV")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="events: preview selection rules on existing trajectories without writing events.jsonl")
     ap.add_argument("--require-audit", action="store_true", help="replay: require manual audit for every event")
     args = ap.parse_args(argv)
 
@@ -38,6 +48,9 @@ def main(argv=None):
     write_json(rd / f"manifest_{args.command}_{time.strftime('%Y%m%d-%H%M%S')}.json",
                {"command": args.command, "args": vars(args), "config": cfg.to_dict(), **run_manifest()})
 
+    if args.command == "init-from":
+        init_from(cfg, args.source)
+        return
     stages = STAGES if args.command == "pilot" else [args.command]
     backend = None
 
@@ -68,9 +81,19 @@ def main(argv=None):
                 sys.exit("No selected items; run `screen` first (or loosen screen thresholds).")
             run_trajectories(items, get_backend(), cfg)
         elif stage == "events":
-            from .events import select_events
+            from .events import preview_selection, select_events
 
-            select_events(read_jsonl(rd / "trajectories.jsonl"), cfg)
+            if args.dry_run:
+                preview_selection(read_jsonl(rd / "trajectories.jsonl"), cfg)
+            else:
+                select_events(read_jsonl(rd / "trajectories.jsonl"), cfg)
+                if args.carry_audit:
+                    from pathlib import Path
+                    from .events import carry_audit
+
+                    done, todo = carry_audit(Path(args.carry_audit), rd / "events_audit.csv")
+                    print(f"[events] carried audit decisions for {done} events; {todo} still need auditing "
+                          f"in {rd / 'events_audit.csv'}")
         elif stage == "validate":
             from .events import load_events
             from .validation import run_validation
@@ -93,6 +116,44 @@ def main(argv=None):
             from .analysis import analyze
 
             analyze(cfg)
+
+
+def init_from(cfg, source):
+    """Start a new run from an existing run's screening + trajectories. Refuses unless the model, provider,
+    generation settings, data sample, screening and trajectory settings are identical: events depend on the
+    model's own answers, so mixing them across settings would be invalid."""
+    import shutil
+    from pathlib import Path
+
+    if not source:
+        sys.exit("init-from needs --source runs/<existing_run>")
+    src = Path(source)
+    if not (src / "config.yaml").exists() or not (src / "trajectories.jsonl").exists():
+        sys.exit(f"{src} has no config.yaml/trajectories.jsonl; is it a completed run directory?")
+    from .config import Config
+
+    old, new = Config.load(src / "config.yaml").to_dict(), cfg.to_dict()  # both with defaults resolved
+    keys = {"model": ["backend", "model_id", "base_url", "extra_body"], "generation": None,
+            "data": ["name", "split", "n_screen", "seed"], "screen": None,
+            "trajectories": ["n_agents", "max_rounds", "stop_on_consensus"]}
+    diffs = []
+    for sec, fields in keys.items():
+        o, n = old.get(sec, {}) or {}, new.get(sec, {}) or {}
+        for k in (fields or sorted(set(o) | set(n))):
+            if o.get(k) != n.get(k):
+                diffs.append(f"{sec}.{k}: {o.get(k)!r} (source) vs {n.get(k)!r} (new)")
+    if diffs:
+        sys.exit("init-from refused; these settings differ from the source run:\n  " + "\n  ".join(diffs))
+    dst = cfg.path
+    if (dst / "trajectories.jsonl").exists():
+        sys.exit(f"{dst} already has trajectories.jsonl; refusing to overwrite.")
+    copied = []
+    for name in INIT_FROM_FILES:
+        if (src / name).exists():
+            shutil.copy(src / name, dst / name)
+            copied.append(name)
+    print(f"[init-from] copied {len(copied)} files from {src} to {dst}: {', '.join(copied)}")
+    print("[init-from] next: crp events --config <cfg> --carry-audit " + str(src / "events_audit.csv"))
 
 
 def check_gate(cfg, events):

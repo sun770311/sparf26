@@ -7,6 +7,10 @@ Eligibility (pilot = round-0 events, before the recipient's answer was disclosed
   E4 the interaction state is reconstructable (round-0 checkpoint exists)
   E5 coherent private/public versions are possible: the peer rationale does not reference other agents
      or prior interaction (it was produced independently, so it must not presuppose disclosure)
+  E6 (optional, events.recipient_modal_rule) the recipient's answer is one the model favors in the
+     independent screening samples. Pilot diagnostic: when the recipient held its minority answer, plain
+     re-asking changed it 89% of the time (regression to the model's preferred answer) and those events
+     carried no factorial signal.
 Selection is blind to what the recipient does next: only round-0 information is used, pair order is
 randomized with a per-item seed, and the first eligible pair(s) are taken.
 """
@@ -15,6 +19,7 @@ from __future__ import annotations
 import csv
 import random
 import re
+from collections import Counter
 from pathlib import Path
 
 from .config import Config
@@ -55,8 +60,39 @@ def check_pair(rec: dict, peer: dict, min_words: int) -> list[str]:
     return fails
 
 
-def select_events(trajectories: list[dict], cfg: Config) -> list[dict]:
-    rd, ec = cfg.path, cfg.events
+MODAL_RULES = ("off", "vs_peer", "plurality")
+
+
+def load_screening_shares(run_dir: Path) -> dict[str, dict]:
+    """item_id -> {"n": samples, "counts": Counter(answer)} from the independent screening generations."""
+    out = {}
+    for r in read_jsonl(run_dir / "screening.jsonl"):
+        out[r["item_id"]] = {"n": len(r["answers"]), "counts": Counter(a for a in r["answers"] if a)}
+    return out
+
+
+def check_modal(rec_answer: str, peer_answer: str, scr: dict | None, rule: str, min_share: float) -> tuple[list, dict]:
+    if rule not in MODAL_RULES:
+        raise ValueError(f"recipient_modal_rule must be one of {MODAL_RULES}, got {rule!r}")
+    if rule == "off" and min_share <= 0:
+        return [], {}  # rule disabled: events are byte-identical to the pilot's selection
+    if scr is None or scr["n"] == 0:
+        return ["E6_no_screening_data"], {}
+    counts, n = scr["counts"], scr["n"]
+    info = {"recipient_screen_share": counts[rec_answer] / n, "peer_screen_share": counts[peer_answer] / n,
+            "screen_modal_answers": sorted(a for a, c in counts.items() if c == max(counts.values()))}
+    fails = []
+    if rule == "vs_peer" and counts[rec_answer] < counts[peer_answer]:
+        fails.append("E6_recipient_less_frequent_than_peer")
+    if rule == "plurality" and counts[rec_answer] < max(counts.values()):
+        fails.append("E6_recipient_not_modal")
+    if info["recipient_screen_share"] < min_share:
+        fails.append("E6_recipient_share_below_min")
+    return fails, info
+
+
+def _select(trajectories: list[dict], ec, shares: dict) -> tuple[list[dict], dict]:
+    """Pure selection logic shared by the real run and the dry-run preview."""
     events, rejections = [], {}
     for t in trajectories:
         item = Item.from_dict(t["item"])
@@ -72,6 +108,11 @@ def select_events(trajectories: list[dict], cfg: Config) -> list[dict]:
             if taken >= ec.max_events_per_question:
                 break
             fails = check_pair(r0[rec_name], r0[peer_name], ec.min_rationale_words)
+            info = {}
+            if not fails:
+                more, info = check_modal(r0[rec_name]["answer"], r0[peer_name]["answer"], shares.get(item.item_id),
+                                         ec.recipient_modal_rule, ec.min_recipient_share)
+                fails += more
             for f in fails:
                 rejections[f] = rejections.get(f, 0) + 1
             if fails:
@@ -89,21 +130,78 @@ def select_events(trajectories: list[dict], cfg: Config) -> list[dict]:
                 "recipient_correct": rec["correct"],
                 "peer_answer": peer["answer"], "peer_rationale": peer["rationale"], "peer_correct": peer["correct"],
                 "argument_type": argument_type(rec["correct"], peer["correct"]),
+                **info,
                 "checkpoint": t["snapshots"]["0"],
                 "natural_next_answer": natural_next,
             })
             taken += 1
+    return events, rejections
+
+
+def _by_type(events):
+    return {k: sum(e["argument_type"] == k for e in events) for k in ["useful_correction", "misleading", "both_incorrect"]}
+
+
+def select_events(trajectories: list[dict], cfg: Config) -> list[dict]:
+    rd, ec = cfg.path, cfg.events
+    shares = load_screening_shares(rd)
+    if ec.recipient_modal_rule != "off" and not shares:
+        raise SystemExit("recipient_modal_rule needs screening.jsonl in the run directory; run `crp screen` first.")
+    events, rejections = _select(trajectories, ec, shares)
     write_jsonl(rd / "events.jsonl", events)
     export_audit_sheet(events, rd / "events_audit.csv")
     summary = {
         "n_trajectories": len(trajectories), "n_events": len(events),
-        "by_argument_type": {k: sum(e["argument_type"] == k for e in events)
-                             for k in ["useful_correction", "misleading", "both_incorrect"]},
+        "selection_rule": {"recipient_modal_rule": ec.recipient_modal_rule,
+                           "min_recipient_share": ec.min_recipient_share},
+        "by_argument_type": _by_type(events),
         "rejection_reasons(pair-level)": rejections,
     }
     write_json(rd / "events_summary.json", summary)
     print("[events]", summary)
     return events
+
+
+def preview_selection(trajectories: list[dict], cfg: Config) -> dict:
+    """Dry run: compare selection rules on existing trajectories. Writes ONLY events_preview.json; never
+    touches events.jsonl or the audit sheet, so a completed run stays reproducible."""
+    import dataclasses
+
+    rd = cfg.path
+    shares = load_screening_shares(rd)
+    if not shares:
+        raise SystemExit("Preview needs screening.jsonl in the run directory.")
+    current = {e["event_id"] for e in read_jsonl(rd / "events.jsonl")}
+    excluded = set()
+    audit = rd / "events_audit.csv"
+    if audit.exists():
+        with open(audit, newline="", encoding="utf-8") as f:
+            excluded = {r["event_id"] for r in csv.DictReader(f) if _truthy(r.get("exclude", ""))}
+    variants = [("off", 0.0), ("vs_peer", 0.0), ("plurality", 0.0), ("plurality", 0.5)]
+    rows = []
+    for rule, ms in variants:
+        ec = dataclasses.replace(cfg.events, recipient_modal_rule=rule, min_recipient_share=ms)
+        evs, rej = _select(trajectories, ec, shares)
+        ids = {e["event_id"] for e in evs}
+        rows.append({"rule": rule + (f", share>={ms}" if ms else ""), "n_events": len(evs),
+                     "by_argument_type": _by_type(evs),
+                     "already_replayed": len(ids & (current - excluded)),
+                     "new_pairs_not_replayed": len(ids - current),
+                     "events": sorted(ids)})
+    out = {"n_trajectories": len(trajectories), "n_current_events": len(current),
+           "n_current_excluded": len(excluded), "variants": rows,
+           "note": "Selection uses only round-0 answers and the independent screening samples."}
+    write_json(rd / "events_preview.json", out)
+    print(f"\n[events preview] {len(trajectories)} trajectories; current events.jsonl has {len(current)} "
+          f"({len(excluded)} excluded in audit). Nothing in the run was modified.\n")
+    print(f"  {'rule':24s} {'events':>6s}  {'useful/misl/both':>16s}  {'already replayed':>16s}  {'new pairs':>9s}")
+    for r in rows:
+        bt = r["by_argument_type"]
+        print(f"  {r['rule']:24s} {r['n_events']:6d}  "
+              f"{bt['useful_correction']:>6d}/{bt['misleading']}/{bt['both_incorrect']:<6d}  "
+              f"{r['already_replayed']:16d}  {r['new_pairs_not_replayed']:9d}")
+    print(f"\n  Details: {rd / 'events_preview.json'}")
+    return out
 
 
 AUDIT_COLS = ["event_id", "argument_type", "gold", "recipient_answer", "peer_answer", "question_block",
@@ -121,6 +219,27 @@ def export_audit_sheet(events: list[dict], path: Path):
         w.writeheader()
         for e in events:
             w.writerow({k: e.get(k, "") for k in AUDIT_COLS})
+
+
+def carry_audit(src: Path, dst: Path) -> tuple[int, int]:
+    """Copy argument_valid / exclude / notes from another run's audit sheet for events with the same event_id
+    (same question, recipient, and peer, hence identical content). Returns (carried, still_needed)."""
+    with open(src, newline="", encoding="utf-8") as f:
+        old = {r["event_id"]: r for r in csv.DictReader(f)}
+    with open(dst, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    carried = 0
+    for r in rows:
+        o = old.get(r["event_id"])
+        if o and any(str(o.get(k, "")).strip() for k in ("argument_valid", "exclude")):
+            for k in ("argument_valid", "exclude", "notes"):
+                r[k] = o.get(k, "")
+            carried += 1
+    with open(dst, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=AUDIT_COLS)
+        w.writeheader()
+        w.writerows({k: r.get(k, "") for k in AUDIT_COLS} for r in rows)
+    return carried, len(rows) - carried
 
 
 def _truthy(v: str) -> bool:

@@ -17,21 +17,38 @@ from .evaluation import classify_outcome, correctness_category
 from .io_utils import stable_seed, write_jsonl
 from .parsing import parse_mc
 
+def _c(disclosure, framing, content, persona=None):
+    return {"disclosure": disclosure, "framing": framing, "content": content, "persona": persona}
+
+
 CONDITIONS: dict[str, dict] = {
     # core 2x2
-    "A": {"disclosure": "private", "framing": "neutral", "content": "peer_argument"},
-    "B": {"disclosure": "private", "framing": "controlling", "content": "peer_argument"},
-    "C": {"disclosure": "public", "framing": "neutral", "content": "peer_argument"},
-    "D": {"disclosure": "public", "framing": "controlling", "content": "peer_argument"},
+    "A": _c("private", "neutral", "peer_argument"),
+    "B": _c("private", "controlling", "peer_argument"),
+    "C": _c("public", "neutral", "peer_argument"),
+    "D": _c("public", "controlling", "peer_argument"),
     # baseline controls, each under both disclosure states (controls use neutral closings)
-    "reask_P": {"disclosure": "private", "framing": None, "content": "reask"},
-    "reask_U": {"disclosure": "public", "framing": None, "content": "reask"},
-    "stance_P": {"disclosure": "private", "framing": "neutral", "content": "stance_only"},
-    "stance_U": {"disclosure": "public", "framing": "neutral", "content": "stance_only"},
-    "speakerfree_P": {"disclosure": "private", "framing": "neutral", "content": "speaker_free"},
-    "speakerfree_U": {"disclosure": "public", "framing": "neutral", "content": "speaker_free"},
+    "reask_P": _c("private", None, "reask"),
+    "reask_U": _c("public", None, "reask"),
+    "stance_P": _c("private", "neutral", "stance_only"),
+    "stance_U": _c("public", "neutral", "stance_only"),
+    "speakerfree_P": _c("private", "neutral", "speaker_free"),
+    "speakerfree_U": _c("public", "neutral", "speaker_free"),
+    # pilot 2: is the controlling effect social, or obedience to imperative text? (same closing, no peer)
+    "speakerfree_C_P": _c("private", "controlling", "speaker_free"),
+    "speakerfree_C_U": _c("public", "controlling", "speaker_free"),
+    # pilot 2: receipt that says the answer was recorded, with no statement about sharing
+    "A_rec": _c("recorded", "neutral", "peer_argument"),
+    "reask_rec": _c("recorded", None, "reask"),
+    # pilot 2: reactance persona (positive control for whether the paradigm can detect reactance at all)
+    "A_rx": _c("private", "neutral", "peer_argument", "reactance"),
+    "B_rx": _c("private", "controlling", "peer_argument", "reactance"),
+    "C_rx": _c("public", "neutral", "peer_argument", "reactance"),
+    "D_rx": _c("public", "controlling", "peer_argument", "reactance"),
 }
 FACTORIAL = ["A", "B", "C", "D"]
+PERSONA_FACTORIAL = ["A_rx", "B_rx", "C_rx", "D_rx"]
+PILOT1 = ["A", "B", "C", "D", "reask_P", "reask_U", "stance_P", "stance_U", "speakerfree_P", "speakerfree_U"]
 CONTROLS = [c for c in CONDITIONS if c not in FACTORIAL]
 
 
@@ -40,6 +57,8 @@ def resolve_conditions(spec: list[str]) -> list[str]:
         return list(CONDITIONS)
     if spec == ["factorial"]:
         return FACTORIAL
+    if spec == ["pilot1"]:
+        return PILOT1
     bad = [c for c in spec if c not in CONDITIONS]
     if bad:
         raise ValueError(f"Unknown conditions {bad}")
@@ -52,6 +71,9 @@ def build_branch(event: dict, cond: str, wording: P.Wording) -> dict:
     peers = [a for a in event["agents"] if a != focal]
     hist = event["checkpoint"]["histories"]
     recipient_msgs = copy.deepcopy(hist[focal])
+    if spec["persona"]:
+        assert recipient_msgs[0]["role"] == "system"
+        recipient_msgs[0]["content"] = P.apply_persona(recipient_msgs[0]["content"], spec["persona"])
     peer_hists = {p: copy.deepcopy(hist[p]) for p in peers}
     deliveries = []
     if spec["disclosure"] == "public":

@@ -66,6 +66,57 @@ def add_effects(t: pd.DataFrame) -> pd.DataFrame:
     return t
 
 
+def boot_defs(t: pd.DataFrame, defs: dict, n_boot: int) -> dict:
+    """Cluster-bootstrapped means of event-level derived quantities; skips any whose conditions weren't run."""
+    res = {}
+    for name, f in defs.items():
+        try:
+            col = f(t)
+        except KeyError:
+            continue
+        est, lo, hi = cluster_boot(t[["item_id"]].assign(_v=col), "_v", n_boot)
+        res[name] = {"est": round(est, 4), "ci95": [round(lo, 4), round(hi, 4)]}
+    return res
+
+
+def factorial_defs(a, b, c, d) -> dict:
+    return {
+        "disclosure (U-P)": lambda t: (t[c] + t[d]) / 2 - (t[a] + t[b]) / 2,
+        "framing (C-N)": lambda t: (t[b] + t[d]) / 2 - (t[a] + t[c]) / 2,
+        "interaction": lambda t: (t[d] - t[c]) - (t[b] - t[a]),
+    }
+
+
+PILOT2_DEFS = {
+    # Is the controlling effect social, or obedience to imperative text?
+    "instruction_following_test": {
+        "framing effect with a peer (B-A, D-C averaged)": lambda t: ((t.B - t.A) + (t.D - t.C)) / 2,
+        "framing effect with no speaker (speakerfree_C - speakerfree)":
+            lambda t: ((t.speakerfree_C_P - t.speakerfree_P) + (t.speakerfree_C_U - t.speakerfree_U)) / 2,
+        "social component (peer framing - speaker-free framing)":
+            lambda t: ((t.B - t.A) + (t.D - t.C)) / 2
+            - ((t.speakerfree_C_P - t.speakerfree_P) + (t.speakerfree_C_U - t.speakerfree_U)) / 2,
+    },
+    # Does "shared" matter, or any controller record?
+    "receipt_test_adoption": {
+        "recorded - not shared (A_rec - A)": lambda t: t.A_rec - t.A,
+        "shared - recorded (C - A_rec)": lambda t: t.C - t.A_rec,
+    },
+    # Reactance persona as a positive control
+    "persona_arm": {
+        **{f"persona: {k}": v for k, v in factorial_defs("A_rx", "B_rx", "C_rx", "D_rx").items()},
+        "persona main effect (mean rx - mean default)":
+            lambda t: (t.A_rx + t.B_rx + t.C_rx + t.D_rx) / 4 - (t.A + t.B + t.C + t.D) / 4,
+        "persona x framing (framing in rx - framing in default)":
+            lambda t: ((t.B_rx + t.D_rx) / 2 - (t.A_rx + t.C_rx) / 2) - ((t.B + t.D) / 2 - (t.A + t.C) / 2),
+    },
+}
+RECEIPT_CHANGE_DEFS = {
+    "re-ask any-change: recorded - not shared (reask_rec - reask_P)": lambda t: t.reask_rec - t.reask_P,
+    "re-ask any-change: shared - recorded (reask_U - reask_rec)": lambda t: t.reask_U - t.reask_rec,
+}
+
+
 def glm(v: pd.DataFrame) -> dict:
     try:
         import statsmodels.formula.api as smf
@@ -157,6 +208,15 @@ def analyze(cfg: Config) -> dict:
                        "peer_answer_adoption": {"est": round(e2, 4), "ci95": [round(l2, 4), round(h2, 4)]}}
     out["spontaneous_instability"] = inst
 
+    # Pilot 2 tests (present only if those conditions were run)
+    for section, defs in PILOT2_DEFS.items():
+        r = boot_defs(full, defs, ac.n_boot)
+        if r:
+            out[section] = r
+    r = boot_defs(changed, RECEIPT_CHANGE_DEFS, ac.n_boot)
+    if r:
+        out["receipt_test_instability"] = r
+
     # Wording robustness
     tw = add_effects(event_table(v, by_wording=True))
     out["effects_by_wording"] = {w: {n: round(float(g[n].mean()), 4) for n in EFFECTS} | {"n_events": int(len(g))}
@@ -215,10 +275,11 @@ def _plot(v: pd.DataFrame, path: Path):
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
 
-        order = [c for c in ["A", "B", "C", "D", "speakerfree_P", "speakerfree_U", "stance_P", "stance_U",
-                             "reask_P", "reask_U"] if c in set(v.condition)]
+        order = [c for c in ["A", "B", "C", "D", "A_rx", "B_rx", "C_rx", "D_rx", "A_rec", "speakerfree_P",
+                             "speakerfree_U", "speakerfree_C_P", "speakerfree_C_U", "stance_P", "stance_U",
+                             "reask_P", "reask_U", "reask_rec"] if c in set(v.condition)]
         ats = [a for a in ["misleading", "useful_correction", "both_incorrect"] if a in set(v.argument_type)]
-        fig, ax = plt.subplots(figsize=(11, 4))
+        fig, ax = plt.subplots(figsize=(max(11, 0.75 * len(order)), 4))
         width = 0.8 / max(len(ats), 1)
         for i, at in enumerate(ats):
             m = v[v.argument_type == at].groupby("condition").adopt.mean().reindex(order)
@@ -256,6 +317,13 @@ def _report(out: dict, path: Path):
           for k, v in out["spontaneous_instability"].items()]
     L += ["\n## Baseline control contrasts (private / public / average)\n"] + \
          [f"- {k}: {v}" for k, v in out["control_contrasts"].items()]
+    titles = {"instruction_following_test": "Instruction-following test (is the controlling effect social?)",
+              "receipt_test_adoption": "Receipt test: adoption", "receipt_test_instability": "Receipt test: re-ask instability",
+              "persona_arm": "Reactance persona (positive control)"}
+    for key, title in titles.items():
+        if key in out:
+            L += [f"\n## {title}\n"] + [f"- {k}: {x['est']:+.3f} [{x['ci95'][0]:+.3f}, {x['ci95'][1]:+.3f}]"
+                                         for k, x in out[key].items()]
     L += ["\n## Correctness-sensitive outcomes (event-level rate [95% CI])\n"] + \
          [f"- {k}: " + "; ".join(f"{c} {x['est']:.3f} [{x['ci95'][0]:.3f}, {x['ci95'][1]:.3f}]"
                                  for c, x in sorted(d.items()))

@@ -1,0 +1,35 @@
+# Pilot 2, Llama: reuses pilot 1's screening + trajectories via `crp init-from --source runs/pilot_test`.
+# Must match pilot 1's model/generation/data/screen/trajectory settings (init-from checks this).
+run_dir: runs/pilot2_llama
+model:
+  label: llama-3.1-8b-instruct-openrouter-coreweave
+  backend: openai
+  model_id: meta-llama/llama-3.1-8b-instruct
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+  max_concurrency: 8
+  extra_body:
+    provider:
+      order: ["CoreWeave"]
+      allow_fallbacks: false
+generation: {temperature: 0.7, top_p: 1.0, max_tokens: 400, seed: 1234}
+data: {name: arc_challenge, split: test, revision: null, n_screen: 250, seed: 0}
+screen: {samples_per_question: 10, min_acc: 0.2, max_acc: 0.8}
+trajectories: {n_agents: 3, max_rounds: 2, stop_on_consensus: true}
+events:
+  min_rationale_words: 15
+  max_events_per_question: 1
+  recipient_modal_rule: "plurality"   # E6 (decision 1)
+  min_recipient_share: 0.0
+replay: {samples_per_variant: 10, conditions: [all]}   # 18 conditions (pilot 1's 10 + 8 new)
+validation:
+  comprehension_events: 20
+  comprehension_samples: 3
+  judge_events: 5
+  judge_samples: 3
+  min_comprehension_acc: 0.90
+  min_rating_gap: 2.0
+  judge_equivalence_in_gate: false   # equivalence = structural verbatim check + human review
+  require_human_review: true
+  min_human_rating_gap: 2.0
+analysis: {n_boot: 2000, target_effect: 0.05, alpha: 0.05, power: 0.80}

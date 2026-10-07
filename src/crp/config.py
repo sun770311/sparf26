@@ -54,6 +54,13 @@ class TrajectoryConfig:
 class EventConfig:
     min_rationale_words: int = 15
     max_events_per_question: int = 1
+    # E6 (optional): the recipient's initial answer must be one the model actually favors, judged from the
+    # independent screening samples (never from replay outcomes).
+    #   "off"       no requirement (pilot behaviour)
+    #   "vs_peer"   recipient's answer is sampled at least as often as the peer's answer
+    #   "plurality" recipient's answer is (tied for) the most frequent screening answer
+    recipient_modal_rule: str = "off"
+    min_recipient_share: float = 0.0  # additionally require share >= this (e.g. 0.5)
 
 
 @dataclass
