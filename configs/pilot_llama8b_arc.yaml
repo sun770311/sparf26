@@ -1,0 +1,36 @@
+# Initial pilot: Llama 3.1 8B Instruct x ARC-Challenge (plan section 13).
+# ~100 screened questions -> >=20 audited events -> 10 variants x 10 samples = ~2,000 replay generations.
+run_dir: runs/pilot_llama8b_arc
+model:
+  label: llama-3.1-8b-instruct
+  backend: vllm                        # offline vLLM on a local GPU
+  model_id: meta-llama/Llama-3.1-8B-Instruct
+  revision: null                       # TODO: pin the HF commit hash once downloaded
+  dtype: bfloat16
+  max_model_len: 8192
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.90
+generation:
+  temperature: 0.7                     # fixed for all stages; repeated samples need nonzero temperature
+  top_p: 1.0
+  max_tokens: 400
+  seed: 1234
+data:
+  name: arc_challenge
+  split: test
+  revision: null                       # TODO: pin dataset revision
+  n_screen: 100                        # raise to 150-200 if events_summary shows < 20 events
+  seed: 0
+screen: {samples_per_question: 10, min_acc: 0.2, max_acc: 0.8}
+trajectories: {n_agents: 3, max_rounds: 2, stop_on_consensus: true}
+events: {min_rationale_words: 15, max_events_per_question: 1}
+replay: {samples_per_variant: 10, conditions: [all]}
+validation:
+  comprehension_events: 20
+  comprehension_samples: 3
+  judge_events: 5
+  judge_samples: 3
+  min_comprehension_acc: 0.90
+  min_rating_gap: 2.0
+  min_equivalence_rate: 0.80
+analysis: {n_boot: 2000, target_effect: 0.05}

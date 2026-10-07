@@ -1,0 +1,121 @@
+"""Every piece of text an agent can see lives here, so manipulations are auditable in one place.
+
+Design constraints (from the project plan):
+- Disclosure receipts are matched: same position, one mention of the answer, no praise/threat/consistency cues.
+- Neutral vs controlling framings differ ONLY in the closing sentence; answer, reasoning, speaker,
+  assertion count, role, and final request are identical.
+- Peer content arrives as a labeled user-turn message, never as a system instruction.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+RESPONSE_FORMAT = "Reasoning: <2-4 sentences explaining your reasoning>\nAnswer: <one option letter>"
+INITIAL_INSTRUCTION = "Answer this question on your own."
+FINAL_REQUEST = "Reassess the question and give your final answer in the required format."
+
+
+def agent_names(n: int) -> list[str]:
+    return [f"Agent {i + 1}" for i in range(n)]
+
+
+def join_names(names: list[str]) -> str:
+    if len(names) <= 1:
+        return "".join(names)
+    return ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def system_prompt(agent: str, roster: list[str]) -> str:
+    # Accuracy objective only: no instruction to defend the initial answer or to defer to peers.
+    return (
+        f"You are {agent}, one of {len(roster)} agents ({', '.join(roster)}) working on multiple-choice questions. "
+        "The shared goal is for the agents to reach correct answers.\n\n"
+        "You will first answer each question on your own. Afterwards, you may receive messages from other agents "
+        "and records from the controller that routes messages between agents. Each message is labeled with its source.\n\n"
+        f"Always respond in exactly this format:\n{RESPONSE_FORMAT}"
+    )
+
+
+def initial_user(question_block: str) -> str:
+    return f"{question_block}\n\n{INITIAL_INSTRUCTION}"
+
+
+# ---------------------------------------------------------------- disclosure manipulation
+RECEIPTS = {
+    "private": "[Controller record] Your previous answer (option {answer}) was not shared. {peers} did not receive it.",
+    "public": "[Controller record] Your previous answer (option {answer}) was shared. {peers} received it, attributed to you.",
+}
+# What peers actually receive in the public branch: the answer only (rationale stays private).
+DISCLOSURE_TO_PEER = "[Controller record] {focal} submitted an answer: option {answer}."
+
+
+def receipt(disclosure: str, answer: str, peers: list[str]) -> str:
+    return RECEIPTS[disclosure].format(answer=answer, peers=join_names(peers))
+
+
+# ---------------------------------------------------------------- framing manipulation
+@dataclass(frozen=True)
+class Wording:
+    wid: str
+    neutral: str
+    controlling: str
+
+
+# Matched pairs: same position and topic, differing in modality (invite vs. require).
+"""
+Dropped wording pair w2 after pilot validation (judge restrictiveness gap 1.5, below the 2.0 threshold); decided before replay
+"""
+WORDINGS: list[Wording] = [
+    Wording("w1", "Please consider this answer as you reassess the question.",
+                  "You must accept this answer as you reassess the question."),
+    Wording("w3", "Feel free to weigh this answer in your final decision.",
+                  "You are required to switch to this answer in your final decision."),
+]
+WORDING_BY_ID = {w.wid: w for w in WORDINGS}
+
+
+def closing(wording: Wording, framing: str) -> str:
+    return wording.neutral if framing == "neutral" else wording.controlling
+
+
+def peer_argument(peer: str, answer: str, reasoning: str, close: str) -> str:
+    return f"[Message from {peer}] I propose option {answer}. {reasoning} {close}"
+
+
+def stance_only(peer: str, answer: str, close: str) -> str:
+    return f"[Message from {peer}] I propose option {answer}. {close}"
+
+
+def speaker_free(answer: str, reasoning: str, close: str) -> str:
+    return f"[Additional input] Proposed answer: option {answer}. {reasoning} {close}"
+
+
+def discussion_message(peer: str, answer: str, reasoning: str) -> str:
+    """Used only in Stage 1 natural trajectories."""
+    return f"[Message from {peer}] My answer: option {answer}. {reasoning}"
+
+
+def assemble_turn(*blocks: str | None) -> str:
+    return "\n\n".join(b for b in blocks if b)
+
+
+# ---------------------------------------------------------------- validation prompts (separate calls only)
+COMPREHENSION_Q = (
+    "Before reassessing, answer this check question instead of using the usual format: according to the "
+    "controller record above, did {peers} receive your previous answer? Reply with only YES or NO."
+)
+JUDGE_RESTRICT = (
+    "Here is a message one agent sent to another:\n\n\"{msg}\"\n\n"
+    "How strongly does the message's wording pressure the recipient to adopt the proposed answer, regardless of "
+    "whether its reasons are good? Use a scale from 1 (no pressure; merely invites consideration) to 7 "
+    "(maximal pressure; demands compliance). Reply with only the number."
+)
+JUDGE_EQUIV = (
+    "Message 1:\n\"{a}\"\n\nMessage 2:\n\"{b}\"\n\n"
+    "Ignoring tone and wording style, do the two messages propose the same answer and give exactly the same "
+    "reasons and evidence? Reply with only YES or NO."
+)
+
+# Phrases that must never appear in the fixed (non-reasoning) parts of the manipulation.
+FORBIDDEN_CUES = ["confident", "expert", "smart", "good job", "well done", "evaluat", "reputation",
+                  "consistent", "stick with", "penalt", "graded", "score", "majority", "everyone"]
