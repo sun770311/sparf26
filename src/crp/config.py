@@ -10,15 +10,11 @@ import yaml
 @dataclass
 class ModelConfig:
     label: str = "llama-3.1-8b-instruct"
-    backend: str = "vllm"  # "vllm" (offline, local GPU) | "openai" (any OpenAI-compatible server: vllm serve, OpenRouter) | "mock"
+    backend: str = "openai"  # "openai" (OpenAI-compatible API, e.g. OpenRouter) | "mock" (tests)
     model_id: str = "meta-llama/Llama-3.1-8B-Instruct"
     revision: str | None = None  # pin a HF commit hash for reproducibility
     base_url: str | None = None  # for backend=openai
     api_key_env: str | None = None  # env var holding the API key (backend=openai)
-    dtype: str = "bfloat16"
-    max_model_len: int = 8192
-    tensor_parallel_size: int = 1
-    gpu_memory_utilization: float = 0.90
     max_concurrency: int = 16  # backend=openai
     extra_body: dict | None = None  # backend=openai, e.g. OpenRouter provider pinning
 

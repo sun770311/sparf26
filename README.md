@@ -15,12 +15,11 @@ and the pilot analysis.
 ```bash
 git init && git add . && git commit -m "initial pipeline"   # manifests record the commit hash
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"            # CPU-only: enough for tests and the mock smoke run
-pip install -e ".[gpu]"            # on the GPU node: adds vLLM + transformers
+pip install -e ".[dev]"
+export OPENROUTER_API_KEY=sk-or-...   # add to ~/.zshrc or ~/.bash_profile to persist
 ```
 
-Llama 3.1 is gated: accept the license at `huggingface.co/meta-llama/Llama-3.1-8B-Instruct`, then
-`huggingface-cli login`. One 24 GB+ GPU (A10/L4/A100/H100) runs 8B in bf16.
+Compute is OpenRouter (pinned to one provider via `model.extra_body`); no GPU needed.
 
 **Verify the install without a GPU** (≈5 seconds; results are meaningless, from a scripted mock agent):
 
@@ -30,7 +29,7 @@ crp pilot --config configs/smoke_mock.yaml --strict
 ```
 
 The mock plants known effects; the end-to-end test checks the analysis recovers their sign, which verifies
-the replay → scoring → contrast code path before you spend GPU time.
+the replay → scoring → contrast code path before you spend API credits.
 
 ## 2. Pipeline
 
@@ -60,7 +59,7 @@ produced with the current prompt templates (fingerprint match), and covers every
 src/crp/
   prompts.py      ALL text agents see: system prompt, receipts, framings (3 wording pairs), controls, judge prompts
   data.py         ARC-Challenge loader (label normalization), synthetic data for tests, scoring
-  backends.py     vLLM offline | OpenAI-compatible (vllm serve / OpenRouter) | mock; resumable run_jobs()
+  backends.py     OpenAI-compatible API (OpenRouter) | mock; fingerprinted, resumable run_jobs()
   agents.py       per-agent histories + controller that logs every delivery (no shared transcript)
   screening.py    10 samples/question → keep 20–80% accuracy
   trajectories.py round 0 independent answers → scheduled discussion; snapshot after every round
@@ -147,8 +146,7 @@ events needed for a target effect.
 ## 4. Running the pilot (Oct 8–9)
 
 ```bash
-bash scripts/run_pilot.sh configs/pilot_llama8b_arc.yaml
-# If running on a separate inference server instead: configs/pilot_llama8b_arc_server.yaml
+bash scripts/run_pilot.sh configs/pilot_llama8b_arc_openrouter.yaml
 ```
 
 Then complete the following checklist:
@@ -166,7 +164,7 @@ Then complete the following checklist:
 5. `crp replay --config … --require-audit` then `crp analyze --config …`.
 
 Expected cost: about 1,000 screening + ~600 trajectory + 2,000 replay + ~300 validation generations, so
-roughly 4k generations at ≤ 400 tokens. That's minutes with vLLM on one GPU.
+roughly 4k generations at ≤ 400 tokens. That's well under an hour and around $1 on OpenRouter.
 
 ## 5. What the pilot should answer (for the Oct 9–13 refinement)
 

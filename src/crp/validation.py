@@ -247,7 +247,7 @@ def gate_inputs(cfg: Config, events: list[dict]) -> dict:
     review = cfg.path / "framing_review.csv"
     return {
         "templates": P.manipulation_fingerprint(),
-        "model": _h({"backend": m.backend, "model_id": m.model_id, "revision": m.revision, "dtype": m.dtype,
+        "model": _h({"backend": m.backend, "model_id": m.model_id, "revision": m.revision,
                      "base_url": m.base_url, "extra_body": m.extra_body}),
         "generation": _h(asdict(cfg.generation)),
         "validation_config": _h(asdict(cfg.validation)),

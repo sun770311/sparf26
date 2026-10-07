@@ -1,4 +1,4 @@
-"""Shared inference interface: vLLM (offline), OpenAI-compatible HTTP (vllm serve / OpenRouter), and a mock.
+"""Shared inference interface: OpenAI-compatible HTTP (OpenRouter) and a mock for tests.
 
 All requests are stateless: the full message list is sent each time, so every replay sample
 starts from the saved history ("reset to the saved history for every sample").
@@ -49,37 +49,6 @@ class Backend:
     def render(self, messages: list[dict]) -> str:
         """Exact prompt string the model sees (for audits). Falls back to a readable dump."""
         return "\n".join(f"<{m['role']}>\n{m['content']}" for m in messages)
-
-
-class VLLMBackend(Backend):
-    name = "vllm"
-
-    def __init__(self, mc: ModelConfig):
-        from vllm import LLM
-
-        self.mc = mc
-        self.llm = LLM(model=mc.model_id, revision=mc.revision, dtype=mc.dtype, max_model_len=mc.max_model_len,
-                       tensor_parallel_size=mc.tensor_parallel_size,
-                       gpu_memory_utilization=mc.gpu_memory_utilization, seed=0)
-        self.tok = self.llm.get_tokenizer()
-
-    def identity(self):
-        return {"backend": self.name, "model_id": self.mc.model_id, "revision": self.mc.revision, "dtype": self.mc.dtype}
-
-    def render(self, messages):
-        return self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-
-    def generate(self, reqs, gen):
-        from vllm import SamplingParams
-
-        # Tokenize with the chat template ourselves and pass token ids (avoids a duplicated BOS token).
-        prompts = [{"prompt_token_ids": list(self.tok.apply_chat_template(r.messages, tokenize=True,
-                                                                          add_generation_prompt=True))}
-                   for r in reqs]
-        params = [SamplingParams(temperature=gen.temperature, top_p=gen.top_p, max_tokens=gen.max_tokens,
-                                 seed=r.seed) for r in reqs]
-        outs = self.llm.generate(prompts, params, use_tqdm=True)
-        return [GenResult(r.request_id, o.outputs[0].text, o.outputs[0].finish_reason) for r, o in zip(reqs, outs)]
 
 
 class OpenAICompatBackend(Backend):
@@ -198,7 +167,10 @@ class MockBackend(Backend):
 
 
 def make_backend(mc: ModelConfig) -> Backend:
-    return {"vllm": VLLMBackend, "openai": OpenAICompatBackend, "mock": MockBackend}[mc.backend](mc)
+    backends = {"openai": OpenAICompatBackend, "mock": MockBackend}
+    if mc.backend not in backends:
+        raise SystemExit(f"Unknown backend {mc.backend!r}; use one of {sorted(backends)}")
+    return backends[mc.backend](mc)
 
 
 def cache_key(r: GenRequest, gen: GenConfig, identity: dict) -> str:

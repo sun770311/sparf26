@@ -66,5 +66,5 @@ def run_manifest() -> dict:
         "platform": platform.platform(),
         "git_commit": git,
         "git_dirty": dirty,
-        "packages": {p: _version(p) for p in ["vllm", "torch", "transformers", "datasets", "openai", "pandas", "statsmodels"]},
+        "packages": {p: _version(p) for p in ["datasets", "openai", "pandas", "statsmodels"]},
     }

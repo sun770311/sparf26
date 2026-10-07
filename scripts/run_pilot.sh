@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Pilot: Llama 3.1 8B Instruct x ARC-Challenge. Run from the repo root on a GPU node.
+# Pilot: Llama 3.1 8B Instruct x ARC-Challenge via OpenRouter. Run from the repo root.
 set -euo pipefail
-CFG=${1:-configs/pilot_llama8b_arc.yaml}
+CFG=${1:-configs/pilot_llama8b_arc_openrouter.yaml}
 
 crp screen       --config "$CFG"
 crp trajectories --config "$CFG"
