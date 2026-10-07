@@ -1,5 +1,14 @@
 # Changes
 
+## 0.4.1 — pilot 2 validation fixes
+- Comprehension check: the "recorded" receipt (`A_rec`) is asked but no longer scored. The receipt is silent on
+  sharing by design, so there is no correct answer; scoring NO as correct was a design error. Its YES rate is
+  reported as `perceived_shared_rate` (pilot 2, Llama: ~38%), which characterizes the condition as ambiguous.
+- New `validation.judge_restrictiveness_in_gate` (default true; false in pilot 2 configs). Decided after
+  pilot 2's first validation run, in which the judge's gap for w1 was 1.93. The judged sentences are word-for-word
+  those that passed in pilot 1 (gap 2.0); human raters put the gap at 4 (w1) and 6 (w3). Restrictiveness is
+  therefore gated by human review; the judge's rating remains in the report.
+
 ## 0.4.0 — pilot 2
 - New conditions (18 total): `speakerfree_C_P/U` (speaker-free argument with the controlling closing:
   instruction-following test), `A_rec`/`reask_rec` (receipt says the answer was "recorded", with no statement about

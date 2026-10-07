@@ -85,3 +85,14 @@ def test_pilot2_analysis_sections(tmp_path):
         assert key in out, key
     # the mock plants an extra persona-specific controlling penalty -> persona x framing should be negative
     assert out["persona_arm"]["persona x framing (framing in rx - framing in default)"]["est"] < 0
+
+
+def test_recorded_receipt_not_scored_and_judge_gate_optional(tmp_path):
+    p = _cfg(tmp_path, "v", validation={"judge_restrictiveness_in_gate": False})
+    for st in ["screen", "trajectories", "events", "validate"]:
+        main([st, "--config", str(p)])
+    rep = read_json(tmp_path / "v" / "validation_report.json")
+    comp = rep["comprehension"]
+    assert "A_rec" not in comp["accuracy_by_condition"]
+    assert "A_rec" in comp["perceived_shared_rate(not scored)"]
+    assert "framing" not in rep["gates"] and "framing" in rep        # reported, not gated

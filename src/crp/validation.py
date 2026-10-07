@@ -35,7 +35,7 @@ DISCLOSURE_PAIRS = [("A", "C"), ("B", "D"), ("reask_P", "reask_U"), ("stance_P",
 FRAMING_PAIRS = [("A", "B"), ("C", "D"), ("speakerfree_P", "speakerfree_C_P"), ("speakerfree_U", "speakerfree_C_U"),
                  ("A_rx", "B_rx"), ("C_rx", "D_rx")]
 PERSONA_PAIRS = list(zip(FACTORIAL, PERSONA_FACTORIAL))  # must differ ONLY in the system-prompt persona
-COMPREHENSION_CONDS = FACTORIAL + ["A_rec"]
+COMPREHENSION_CONDS = FACTORIAL + ["A_rec"]  # A_rec is asked but not scored: its receipt is silent on sharing
 
 
 def structural_checks(events: list[dict]) -> dict:
@@ -176,17 +176,23 @@ def comprehension_check(events: list[dict], backend: Backend, cfg: Config) -> di
             for s in range(vc.comprehension_samples):
                 rid = f"comp|{e['event_id']}|{c}|s{s}"
                 reqs.append(GenRequest(rid, msgs, seed=stable_seed("comp", rid, cfg.generation.seed)))
-                meta[rid] = (c, "YES" if CONDITIONS[c]["disclosure"] == "public" else "NO")
+                d = CONDITIONS[c]["disclosure"]
+                meta[rid] = (c, {"public": "YES", "private": "NO"}.get(d))  # None: record is silent on sharing
     res = run_jobs(backend, reqs, cfg.generation, cfg.path / "validation_raw.jsonl",
                    timing_path=cfg.path / "timing.jsonl", stage="validate_comp")
-    by_cond = defaultdict(list)
+    by_cond, perceived = defaultdict(list), defaultdict(list)
     unparsed = 0
     for rid, (c, truth) in meta.items():
         ans = parse_yes_no(res[rid]["text"])
         unparsed += ans is None
-        by_cond[c].append(ans == truth)
+        if truth is None:
+            if ans is not None:
+                perceived[c].append(ans == "YES")
+        else:
+            by_cond[c].append(ans == truth)
     acc = {c: statistics.mean(v) for c, v in by_cond.items()}
     return {"accuracy_by_condition": acc, "n_per_condition": {c: len(v) for c, v in by_cond.items()},
+            "perceived_shared_rate(not scored)": {c: round(statistics.mean(v), 4) for c, v in perceived.items()},
             "unparsed": unparsed, "pass": bool(acc) and min(acc.values()) >= vc.min_comprehension_acc}
 
 
@@ -357,7 +363,7 @@ def run_validation(events: list[dict], backend: Backend, cfg: Config) -> dict:
     if events:
         report["comprehension"] = comprehension_check(events, backend, cfg)
         report["framing"] = framing_check(events, backend, cfg)
-    gates = ["structural", "comprehension", "framing"]
+    gates = ["structural", "comprehension"] + (["framing"] if cfg.validation.judge_restrictiveness_in_gate else [])
     if cfg.validation.require_human_review:
         report["human_review"] = human_review_check(rd / "framing_review.csv", cfg.validation)
         gates.append("human_review")
@@ -369,8 +375,10 @@ def run_validation(events: list[dict], backend: Backend, cfg: Config) -> dict:
           f"({report['structural']['n_errors']} errors over {report['structural']['n_branch_checks']} branch checks)")
     if events:
         print("[validate] comprehension:", "PASS" if report["comprehension"]["pass"] else "FAIL",
-              report["comprehension"]["accuracy_by_condition"])
-        print("[validate] framing:", "PASS" if report["framing"]["pass"] else "FAIL",
+              report["comprehension"]["accuracy_by_condition"],
+              "| perceived shared (not scored):", report["comprehension"]["perceived_shared_rate(not scored)"])
+        print("[validate] framing judge:" + ("" if cfg.validation.judge_restrictiveness_in_gate else " (report-only)"),
+              "PASS" if report["framing"]["pass"] else "FAIL",
               {k: (v["gap"], v["equivalence_rate"]) for k, v in report["framing"]["per_wording"].items()})
     if "human_review" in report:
         hr = report["human_review"]

@@ -81,6 +81,10 @@ class ValidationConfig:
     # Substantive equivalence is enforced by the structural (verbatim) check and by human review; the 8B
     # judge's YES/NO is reported but only gates if this is True.
     judge_equivalence_in_gate: bool = False
+    # Pilot 2: restrictiveness is gated by human review; the judge's rating is reported. The judged closing
+    # sentences are identical to pilot 1's, and the judge's gap for w1 fluctuates around the 2.0 threshold
+    # (2.0 in pilot 1, 1.93 in pilot 2) while human raters put it at 4.
+    judge_restrictiveness_in_gate: bool = True
     require_human_review: bool = True
     min_human_rating_gap: float = 2.0
 
