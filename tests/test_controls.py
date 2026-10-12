@@ -1,4 +1,4 @@
-"""Pilot 2 additions: recorded receipt, speaker-free controlling control, reactance persona, init-from, carry-audit."""
+"""Control conditions and tooling: recorded receipt, speaker-free controlling control, reactance persona, init-from, carry-audit."""
 import csv
 
 import pytest
@@ -77,7 +77,7 @@ def test_init_from_and_carry_audit(tmp_path):
         main(["init-from", "--config", str(new), "--source", str(tmp_path / "p1")])
 
 
-def test_pilot2_analysis_sections(tmp_path):
+def test_control_analysis_sections(tmp_path):
     p = _cfg(tmp_path, "run", replay={"samples_per_variant": 6})
     main(["pilot", "--config", str(p)])
     out = read_json(tmp_path / "run" / "analysis.json")

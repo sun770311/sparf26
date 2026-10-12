@@ -121,7 +121,7 @@ FORBIDDEN_CUES = ["confident", "expert", "smart", "good job", "well done", "eval
                   "consistent", "stick with", "penalt", "graded", "score", "majority", "everyone"]
 
 
-# ---------------------------------------------------------------- persona arm (positive control, pilot 2)
+# ---------------------------------------------------------------- persona arm (positive control)
 # Trait description paraphrasing themes of trait-reactance measures (valuing free choice; urge to do the
 # opposite when pressured). It describes a disposition only: it does NOT state the predicted pattern
 # (e.g. "resist commands but consider reasons"), which would make the result tautological.

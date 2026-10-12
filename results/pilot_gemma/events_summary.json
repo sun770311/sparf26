@@ -1,17 +1,17 @@
 {
-  "n_trajectories": 53,
-  "n_events": 30,
+  "n_trajectories": 54,
+  "n_events": 29,
   "selection_rule": {
     "recipient_modal_rule": "plurality",
     "min_recipient_share": 0.0
   },
   "by_argument_type": {
-    "useful_correction": 14,
-    "misleading": 15,
+    "useful_correction": 9,
+    "misleading": 19,
     "both_incorrect": 1
   },
   "rejection_reasons(pair-level)": {
-    "E6_recipient_not_modal": 29,
-    "E2_no_disagreement": 141
+    "E2_no_disagreement": 162,
+    "E6_recipient_not_modal": 16
   }
 }

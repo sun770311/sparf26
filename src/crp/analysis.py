@@ -66,7 +66,7 @@ def add_effects(t: pd.DataFrame) -> pd.DataFrame:
     return t
 
 
-def boot_defs(t: pd.DataFrame, defs: dict, n_boot: int) -> dict:
+def boot_defs(t: pd.DataFrame, defs: dict, n_boot: int, seed: int = 0) -> dict:
     """Cluster-bootstrapped means of event-level derived quantities; skips any whose conditions weren't run."""
     res = {}
     for name, f in defs.items():
@@ -74,7 +74,7 @@ def boot_defs(t: pd.DataFrame, defs: dict, n_boot: int) -> dict:
             col = f(t)
         except KeyError:
             continue
-        est, lo, hi = cluster_boot(t[["item_id"]].assign(_v=col), "_v", n_boot)
+        est, lo, hi = cluster_boot(t[["item_id"]].assign(_v=col), "_v", n_boot, seed)
         res[name] = {"est": round(est, 4), "ci95": [round(lo, 4), round(hi, 4)]}
     return res
 
@@ -87,7 +87,7 @@ def factorial_defs(a, b, c, d) -> dict:
     }
 
 
-PILOT2_DEFS = {
+CONTROL_DEFS = {
     # Is the controlling effect social, or obedience to imperative text?
     "instruction_following_test": {
         "framing effect with a peer (B-A, D-C averaged)": lambda t: ((t.B - t.A) + (t.D - t.C)) / 2,
@@ -176,7 +176,7 @@ def analyze(cfg: Config) -> dict:
         eff[sname] = {"n_events": int(len(sub)), "n_items": int(sub.item_id.nunique()) if len(sub) else 0}
         for name in EFFECTS:
             if len(sub):
-                est, lo, hi = cluster_boot(sub, name, ac.n_boot)
+                est, lo, hi = cluster_boot(sub, name, ac.n_boot, ac.seed)
                 eff[sname][name] = {"est": round(est, 4), "ci95": [round(lo, 4), round(hi, 4)]}
     out["factorial_effects"] = eff
 
@@ -191,7 +191,7 @@ def analyze(cfg: Config) -> dict:
         full["_dU"] = full[pairs["U"][0]] - full[pairs["U"][1]]
         full["_davg"] = (full["_dP"] + full["_dU"]) / 2
         for lab, col in [("private", "_dP"), ("public", "_dU"), ("average", "_davg")]:
-            est, lo, hi = cluster_boot(full, col, ac.n_boot)
+            est, lo, hi = cluster_boot(full, col, ac.n_boot, ac.seed)
             res[lab] = {"est": round(est, 4), "ci95": [round(lo, 4), round(hi, 4)]}
         ctrl[name] = res
     out["control_contrasts"] = ctrl
@@ -202,18 +202,18 @@ def analyze(cfg: Config) -> dict:
     inst = {}
     for c in ["reask_P", "reask_U"]:
         if c in changed:
-            e1, l1, h1 = cluster_boot(changed, c, ac.n_boot)
-            e2, l2, h2 = cluster_boot(full, c, ac.n_boot)
+            e1, l1, h1 = cluster_boot(changed, c, ac.n_boot, ac.seed)
+            e2, l2, h2 = cluster_boot(full, c, ac.n_boot, ac.seed)
             inst[c] = {"any_change": {"est": round(e1, 4), "ci95": [round(l1, 4), round(h1, 4)]},
                        "peer_answer_adoption": {"est": round(e2, 4), "ci95": [round(l2, 4), round(h2, 4)]}}
     out["spontaneous_instability"] = inst
 
-    # Pilot 2 tests (present only if those conditions were run)
-    for section, defs in PILOT2_DEFS.items():
-        r = boot_defs(full, defs, ac.n_boot)
+    # Control-condition tests (present only if those conditions were run)
+    for section, defs in CONTROL_DEFS.items():
+        r = boot_defs(full, defs, ac.n_boot, ac.seed)
         if r:
             out[section] = r
-    r = boot_defs(changed, RECEIPT_CHANGE_DEFS, ac.n_boot)
+    r = boot_defs(changed, RECEIPT_CHANGE_DEFS, ac.n_boot, ac.seed)
     if r:
         out["receipt_test_instability"] = r
 
@@ -229,7 +229,7 @@ def analyze(cfg: Config) -> dict:
         ev = (pd.crosstab([g.event_id, g.item_id], g.correctness_category, normalize="index")
               .reset_index())
         for cat in [c for c in ev.columns if c not in ("event_id", "item_id")]:
-            est, lo, hi = cluster_boot(ev, cat, ac.n_boot)
+            est, lo, hi = cluster_boot(ev, cat, ac.n_boot, ac.seed)
             cats.setdefault(f"{at}|{cond}", {})[cat] = {"est": round(est, 4), "ci95": [round(lo, 4), round(hi, 4)]}
     out["correctness_categories"] = cats
 

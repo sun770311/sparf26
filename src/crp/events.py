@@ -8,9 +8,8 @@ Eligibility (pilot = round-0 events, before the recipient's answer was disclosed
   E5 coherent private/public versions are possible: the peer rationale does not reference other agents
      or prior interaction (it was produced independently, so it must not presuppose disclosure)
   E6 (optional, events.recipient_modal_rule) the recipient's answer is one the model favors in the
-     independent screening samples. Pilot diagnostic: when the recipient held its minority answer, plain
-     re-asking changed it 89% of the time (regression to the model's preferred answer) and those events
-     carried no factorial signal.
+     independent screening samples. This avoids selecting unusual initial answers, which re-asking alone
+     tends to change back to the model's preferred answer.
 Selection is blind to what the recipient does next: only round-0 information is used, pair order is
 randomized with a per-item seed, and the first eligible pair(s) are taken.
 """
@@ -75,7 +74,7 @@ def check_modal(rec_answer: str, peer_answer: str, scr: dict | None, rule: str, 
     if rule not in MODAL_RULES:
         raise ValueError(f"recipient_modal_rule must be one of {MODAL_RULES}, got {rule!r}")
     if rule == "off" and min_share <= 0:
-        return [], {}  # rule disabled: events are byte-identical to the pilot's selection
+        return [], {}  # rule disabled: selection uses E1-E5 only
     if scr is None or scr["n"] == 0:
         return ["E6_no_screening_data"], {}
     counts, n = scr["counts"], scr["n"]

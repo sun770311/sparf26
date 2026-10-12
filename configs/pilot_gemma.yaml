@@ -1,7 +1,6 @@
-# Pilot 2, second model: a full run (own screening, trajectories, events), since events depend on the model's
-# own answers. Gemma 3 12B via DeepInfra (bf16). Substitutes for the plan's Gemma 4 12B, which OpenRouter doesn't
-# serve; Gemma 4 31B's bf16 providers were unavailable (Oct 2026).
-run_dir: runs/pilot2_gemma
+# pilot_gemma: Gemma 3 12B via DeepInfra (bf16), full run (own screening, trajectories, events), since events depend
+# on the model's own answers. Same seeds and question pool as pilot_llama.
+run_dir: runs/pilot_gemma
 model:
   label: gemma-3-12b-it-deepinfra-bf16
   backend: openai
@@ -14,8 +13,8 @@ model:
       order: ["DeepInfra"]
       allow_fallbacks: false
       quantizations: ["bf16"]
-generation: {temperature: 0.7, top_p: 1.0, max_tokens: 400, seed: 1234}
-data: {name: arc_challenge, split: test, revision: null, n_screen: 5000, seed: 0} # use full test set
+generation: {temperature: 0.7, top_p: 1.0, max_tokens: 400, seed: 20261011}
+data: {name: arc_challenge, split: test, revision: null, n_screen: 5000, seed: 20261011}   # n_screen > split size: full test split
 screen: {samples_per_question: 10, min_acc: 0.2, max_acc: 0.8}
 trajectories: {n_agents: 3, max_rounds: 2, stop_on_consensus: true}
 events:
@@ -35,4 +34,4 @@ validation:
   judge_restrictiveness_in_gate: false # restrictiveness gated by human review (see README, Validation gate)
   require_human_review: true
   min_human_rating_gap: 2.0
-analysis: {n_boot: 2000, target_effect: 0.05, alpha: 0.05, power: 0.80}
+analysis: {n_boot: 2000, target_effect: 0.05, alpha: 0.05, power: 0.80, seed: 20261011}

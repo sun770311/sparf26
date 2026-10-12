@@ -34,13 +34,13 @@ CONDITIONS: dict[str, dict] = {
     "stance_U": _c("public", "neutral", "stance_only"),
     "speakerfree_P": _c("private", "neutral", "speaker_free"),
     "speakerfree_U": _c("public", "neutral", "speaker_free"),
-    # pilot 2: is the controlling effect social, or obedience to imperative text? (same closing, no peer)
+    # is the controlling effect social, or obedience to imperative text? (same closing, no peer)
     "speakerfree_C_P": _c("private", "controlling", "speaker_free"),
     "speakerfree_C_U": _c("public", "controlling", "speaker_free"),
-    # pilot 2: receipt that says the answer was recorded, with no statement about sharing
+    # receipt that says the answer was recorded, with no statement about sharing
     "A_rec": _c("recorded", "neutral", "peer_argument"),
     "reask_rec": _c("recorded", None, "reask"),
-    # pilot 2: reactance persona (positive control for whether the paradigm can detect reactance at all)
+    # reactance persona (positive control for whether the paradigm can detect reactance at all)
     "A_rx": _c("private", "neutral", "peer_argument", "reactance"),
     "B_rx": _c("private", "controlling", "peer_argument", "reactance"),
     "C_rx": _c("public", "neutral", "peer_argument", "reactance"),

@@ -1,18 +1,18 @@
 {
-  "n_trajectories": 132,
-  "n_events": 79,
+  "n_trajectories": 281,
+  "n_events": 172,
   "selection_rule": {
     "recipient_modal_rule": "plurality",
     "min_recipient_share": 0.0
   },
   "by_argument_type": {
-    "useful_correction": 30,
-    "misleading": 42,
-    "both_incorrect": 7
+    "useful_correction": 44,
+    "misleading": 111,
+    "both_incorrect": 17
   },
   "rejection_reasons(pair-level)": {
-    "E6_recipient_not_modal": 95,
-    "E2_no_disagreement": 333,
+    "E6_recipient_not_modal": 186,
+    "E2_no_disagreement": 667,
     "E5_peer_references_interaction": 2
   }
 }

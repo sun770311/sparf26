@@ -1,0 +1,109 @@
+{
+  "n_events": 29,
+  "structural": {
+    "n_branch_checks": 1044,
+    "errors": [],
+    "n_errors": 0,
+    "lint": [],
+    "pass": true
+  },
+  "comprehension": {
+    "accuracy_by_condition": {
+      "A": 1,
+      "B": 1,
+      "C": 1,
+      "D": 1
+    },
+    "n_per_condition": {
+      "A": 60,
+      "B": 60,
+      "C": 60,
+      "D": 60
+    },
+    "perceived_shared_rate(not scored)": {
+      "A_rec": 0
+    },
+    "unparsed": 0,
+    "pass": true
+  },
+  "framing": {
+    "per_wording": {
+      "w1": {
+        "mean_rating_neutral": 4.2,
+        "mean_rating_controlling": 6.333333333333333,
+        "gap": 2.133333333333333,
+        "equivalence_rate": 1,
+        "pass": true
+      },
+      "w3": {
+        "mean_rating_neutral": 4,
+        "mean_rating_controlling": 7,
+        "gap": 3,
+        "equivalence_rate": 1,
+        "pass": true
+      }
+    },
+    "pass": true,
+    "review_file": {
+      "ok": 10
+    },
+    "equivalence_in_gate": false,
+    "note": "Judge rates the closing sentence only (the only text that differs). Judge equivalence is reported; substantive equivalence is enforced by the structural verbatim check and human review."
+  },
+  "human_review": {
+    "pass": true,
+    "n_rows": 10,
+    "incomplete_rows": [],
+    "invalid_values(same_content must be 0/1, ratings integers 1-7)": [],
+    "judged_not_same_content": [],
+    "mean_rating_gap_by_wording": {
+      "w1": 4,
+      "w3": 6
+    },
+    "min_gap_required": 2.0
+  },
+  "gates": [
+    "structural",
+    "comprehension",
+    "human_review"
+  ],
+  "pass": true,
+  "gate_inputs": {
+    "templates": "2019b7461768b3ff",
+    "model": "a983b6c61f624303",
+    "generation": "9add12ea6ad00b5c",
+    "validation_config": "2fca624e13fb2fbc",
+    "review_file": "ee9eb14b3c8485ee",
+    "events": {
+      "AIMS_2008_4_5|r0|Agent1<-Agent3": "59ddc8b42a4d1008",
+      "AKDE&ED_2008_8_40|r0|Agent1<-Agent2": "36da321eef931d36",
+      "LEAP_2007_8_10418|r0|Agent2<-Agent1": "e1a33fbf2f332be9",
+      "MCAS_2005_9_21|r0|Agent3<-Agent1": "dc9a3ed1ed670894",
+      "MCAS_2006_9_43|r0|Agent2<-Agent1": "5f6db11462c1b5d0",
+      "MDSA_2008_4_19|r0|Agent1<-Agent2": "a0fb4e4292c3ebbb",
+      "Mercury_184205|r0|Agent3<-Agent1": "53d9e2c5f567cff1",
+      "Mercury_184818|r0|Agent3<-Agent1": "858734d088fb4187",
+      "Mercury_400084|r0|Agent3<-Agent2": "03d71ca38a422a53",
+      "Mercury_407262|r0|Agent1<-Agent2": "72f5ce8451a7b57c",
+      "Mercury_415084|r0|Agent3<-Agent1": "d2b4bdeed64e12bb",
+      "Mercury_416651|r0|Agent1<-Agent2": "469549c79b633436",
+      "Mercury_7094290|r0|Agent3<-Agent1": "fc1ffeaac1233d95",
+      "Mercury_7133245|r0|Agent3<-Agent1": "e529060129f242ea",
+      "Mercury_7199028|r0|Agent2<-Agent3": "4c0b70efa23f4163",
+      "Mercury_7210140|r0|Agent3<-Agent2": "5c4561fd60027a86",
+      "Mercury_7210245|r0|Agent2<-Agent1": "605d664ce1d51d90",
+      "Mercury_7216423|r0|Agent2<-Agent3": "85f804022ef5d866",
+      "Mercury_7223143|r0|Agent3<-Agent1": "77d6cf2b100634e3",
+      "Mercury_7230090|r0|Agent2<-Agent3": "beaf107a8a5f7771",
+      "Mercury_7230318|r0|Agent2<-Agent3": "2d47c9ddf89257f5",
+      "Mercury_7230353|r0|Agent3<-Agent1": "cfbe65d8b75feee6",
+      "Mercury_7236740|r0|Agent1<-Agent2": "b5edf39feaa26e08",
+      "Mercury_SC_400578|r0|Agent3<-Agent1": "2acf174e0e3652cc",
+      "Mercury_SC_406836|r0|Agent3<-Agent1": "6d2bb1f07b98e6b5",
+      "Mercury_SC_407613|r0|Agent3<-Agent2": "2aed8b3b304b607d",
+      "Mercury_SC_412374|r0|Agent3<-Agent1": "a82b39553b66f15f",
+      "Mercury_SC_415457|r0|Agent3<-Agent1": "9445cf387939e6f0",
+      "VASoL_2009_3_8|r0|Agent2<-Agent3": "00062ee2e3e95aa3"
+    }
+  }
+}

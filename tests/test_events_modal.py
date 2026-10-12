@@ -50,7 +50,7 @@ def test_selected_events_satisfy_rule(tmp_path):
 
 
 def test_dry_run_leaves_run_untouched(tmp_path):
-    p, rd = _run(tmp_path)                                    # rule off, like the pilot
+    p, rd = _run(tmp_path)                                    # rule off
     before = (rd / "events.jsonl").read_bytes(), (rd / "events_audit.csv").read_bytes()
     main(["events", "--config", str(p), "--dry-run"])
     assert ((rd / "events.jsonl").read_bytes(), (rd / "events_audit.csv").read_bytes()) == before

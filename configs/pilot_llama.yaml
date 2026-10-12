@@ -1,7 +1,6 @@
-# Pilot 3, Llama: a fresh run under pilot 2's rules (same model, provider, generation settings, thresholds, E6, and
-# 18 conditions). Nothing is reused from pilots 1 or 2: new data seed (an independent draw of 500 questions, which
-# may overlap the earlier 250 by chance) and new generation seed (so overlapping questions get new samples).
-run_dir: runs/pilot3_llama
+# pilot_llama: Llama 3.1 8B via CoreWeave (bf16), full run (own screening, trajectories, events). Same seeds and
+# question pool as pilot_gemma.
+run_dir: runs/pilot_llama
 model:
   label: llama-3.1-8b-instruct-openrouter-coreweave
   backend: openai
@@ -15,7 +14,7 @@ model:
       allow_fallbacks: false
       quantizations: ["bf16"]
 generation: {temperature: 0.7, top_p: 1.0, max_tokens: 400, seed: 20261011}
-data: {name: arc_challenge, split: test, revision: null, n_screen: 500, seed: 20261011}
+data: {name: arc_challenge, split: test, revision: null, n_screen: 5000, seed: 20261011}   # n_screen > split size: full test split
 screen: {samples_per_question: 10, min_acc: 0.2, max_acc: 0.8}
 trajectories: {n_agents: 3, max_rounds: 2, stop_on_consensus: true}
 events:
@@ -35,4 +34,4 @@ validation:
   judge_restrictiveness_in_gate: false
   require_human_review: true
   min_human_rating_gap: 2.0
-analysis: {n_boot: 2000, target_effect: 0.05, alpha: 0.05, power: 0.80}
+analysis: {n_boot: 2000, target_effect: 0.05, alpha: 0.05, power: 0.80, seed: 20261011}

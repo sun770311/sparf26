@@ -56,7 +56,7 @@ class EventConfig:
     max_events_per_question: int = 1
     # E6 (optional): the recipient's initial answer must be one the model actually favors, judged from the
     # independent screening samples (never from replay outcomes).
-    #   "off"       no requirement (pilot behaviour)
+    #   "off"       no requirement
     #   "vs_peer"   recipient's answer is sampled at least as often as the peer's answer
     #   "plurality" recipient's answer is (tied for) the most frequent screening answer
     recipient_modal_rule: str = "off"
@@ -92,6 +92,7 @@ class AnalysisConfig:
     target_effect: float = 0.05  # smallest effect of interest (probability scale) for sample-size planning
     alpha: float = 0.05
     power: float = 0.80
+    seed: int = 0  # bootstrap resampling seed
 
 
 @dataclass

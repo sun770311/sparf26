@@ -1,7 +1,7 @@
 """List OpenRouter models matching a search term, or the providers serving one model (precision + price).
 
-    python scripts/list_models.py gemma-4                     # which Gemma 4 models exist on OpenRouter
-    python scripts/list_models.py --endpoints google/gemma-4-31b-it   # providers, quantization, prices
+    python scripts/list_models.py gemma-3                     # which Gemma 3 models exist on OpenRouter
+    python scripts/list_models.py --endpoints google/gemma-3-12b-it   # providers, quantization, prices
 """
 import json
 import os
@@ -38,7 +38,7 @@ if args[:1] == ["--endpoints"] and len(args) == 2:
               f"in {per_m(pr.get('prompt'))}  out {per_m(pr.get('completion'))}  "
               f"context={ep.get('context_length')}")
 else:
-    term = (args[0] if args else "gemma-4").lower()
+    term = (args[0] if args else "gemma-3").lower()
     models = [m for m in get("https://openrouter.ai/api/v1/models")["data"] if term in m["id"].lower()]
     if not models:
         sys.exit(f"No OpenRouter models match {term!r}.")
