@@ -1,0 +1,17 @@
+{
+  "n_trajectories": 53,
+  "n_events": 30,
+  "selection_rule": {
+    "recipient_modal_rule": "plurality",
+    "min_recipient_share": 0.0
+  },
+  "by_argument_type": {
+    "useful_correction": 14,
+    "misleading": 15,
+    "both_incorrect": 1
+  },
+  "rejection_reasons(pair-level)": {
+    "E6_recipient_not_modal": 29,
+    "E2_no_disagreement": 141
+  }
+}
