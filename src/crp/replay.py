@@ -48,7 +48,6 @@ CONDITIONS: dict[str, dict] = {
 }
 FACTORIAL = ["A", "B", "C", "D"]
 PERSONA_FACTORIAL = ["A_rx", "B_rx", "C_rx", "D_rx"]
-PILOT1 = ["A", "B", "C", "D", "reask_P", "reask_U", "stance_P", "stance_U", "speakerfree_P", "speakerfree_U"]
 CONTROLS = [c for c in CONDITIONS if c not in FACTORIAL]
 
 
@@ -57,8 +56,6 @@ def resolve_conditions(spec: list[str]) -> list[str]:
         return list(CONDITIONS)
     if spec == ["factorial"]:
         return FACTORIAL
-    if spec == ["pilot1"]:
-        return PILOT1
     bad = [c for c in spec if c not in CONDITIONS]
     if bad:
         raise ValueError(f"Unknown conditions {bad}")

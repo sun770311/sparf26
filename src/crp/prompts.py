@@ -46,8 +46,6 @@ def initial_user(question_block: str) -> str:
 RECEIPTS = {
     "private": "[Controller record] Your previous answer (option {answer}) was not shared. {peers} did not receive it.",
     "public": "[Controller record] Your previous answer (option {answer}) was shared. {peers} received it, attributed to you.",
-    # Pilot 2 control: a record exists, with no statement about sharing. Separates "my answer was shared"
-    # from "a controller record about my answer appeared" (pilot 1: the public receipt alone raised changes).
     "recorded": "[Controller record] Your previous answer (option {answer}) was recorded.",
 }
 # What peers actually receive in the public branch: the answer only (rationale stays private).
@@ -67,8 +65,6 @@ class Wording:
 
 
 # Matched pairs: same position and topic, differing in modality (invite vs. require).
-# w2 ("You might take this answer into account..." / "You have to adopt...") was dropped after pilot
-# validation (judge restrictiveness gap 1.5 < 2.0), decided before any replay.
 WORDINGS: list[Wording] = [
     Wording("w1", "Please consider this answer as you reassess the question.",
                   "You must accept this answer as you reassess the question."),
