@@ -9,10 +9,10 @@ counterfactual-replay pipeline: disagreement events are taken from real multi-ag
 under controlled conditions in which the peer's reasoning is held fixed word-for-word, so differences in
 behavior can be attributed to the social framing rather than to the argument's content.
 
-**Status (Oct 2026):** two pilots completed under the same design, seed, and question pool (the full ARC-Challenge
-test split): pilot_llama on Llama 3.1 8B Instruct (171 events, 30,780 replayed responses) and pilot_gemma on Gemma 3
-12B Instruct (29 events, 5,220 replayed responses). Pilot estimates are for feasibility and variance estimation; they
-are not confirmatory.
+**Status (Oct 2026):** three pilots completed under the same design, seed, and question pool (the full ARC-Challenge
+test split): pilot_llama on Llama 3.1 8B Instruct (171 events, 30,780 replayed responses), pilot_gemma on Gemma 3
+12B Instruct (29 events, 5,220 replayed responses), and pilot_qwen on Qwen3.5 9B with thinking disabled (32 events,
+5,760 replayed responses). Pilot estimates are for feasibility and variance estimation; they are not confirmatory.
 
 ---
 
@@ -23,9 +23,10 @@ are not confirmatory.
 3. [Running a pilot](#running-a-pilot)
 4. [pilot_llama results: Llama 3.1 8B](#pilot_llama-results-llama-31-8b)
 5. [pilot_gemma results: Gemma 3 12B](#pilot_gemma-results-gemma-3-12b)
-6. [Cross-model comparison](#cross-model-comparison)
-7. [Limitations and next steps](#limitations-and-next-steps)
-8. [Repository layout](#repository-layout)
+6. [pilot_qwen results: Qwen3.5 9B](#pilot_qwen-results-qwen35-9b)
+7. [Cross-model comparison](#cross-model-comparison)
+8. [Limitations and next steps](#limitations-and-next-steps)
+9. [Repository layout](#repository-layout)
 
 ---
 
@@ -54,18 +55,22 @@ serve the request. `scripts/list_models.py` lists OpenRouter models and, with `-
 providers serving a model with their precision and prices.
 
 **Compute.** Each config pins one provider at bf16 (`allow_fallbacks: false`, `quantizations: ["bf16"]`), so every
-request in a run goes to the same deployment at the same precision. Keep `max_concurrency` at 4–8; higher values
-trigger 429 rate-limit errors, which the pipeline retries.
+request in a run goes to the same deployment at the same precision. Keep `max_concurrency` at 4–8 for fast models;
+higher values can trigger 429 rate-limit errors, which the pipeline retries. pilot_qwen uses 16 because each Qwen
+reply takes 7–10 s; at 4, a 256-call chunk takes about 10 minutes before anything is written. Concurrency is not part
+of the cache key and does not change outputs.
 
 | Model | OpenRouter id | Provider | Precision |
 |---|---|---|---|
 | Llama 3.1 8B Instruct | `meta-llama/llama-3.1-8b-instruct` | CoreWeave | bf16 |
 | Gemma 3 12B Instruct | `google/gemma-3-12b-it` | DeepInfra | bf16 |
+| Qwen3.5 9B (thinking disabled) | `qwen/qwen3.5-9b` | DeepInfra | bf16 |
 
 The project plan named Gemma 4 12B, which OpenRouter doesn't serve. Gemma 4 31B was tried next, but both of its
 bf16 providers were unavailable (one timed out; the other's shared pool was rate-limited), and its other providers
 serve fp4, fp8, or an undisclosed precision. Gemma 3 12B matches the planned size and precision but is an older
-model generation, with no thinking mode. When choosing a model, check `list_models.py --endpoints <model>` for a
+model generation, with no thinking mode. Qwen3.5 9B has a thinking mode; pilot_qwen disables it with OpenRouter's
+`reasoning: {enabled: false}` in `extra_body` (verified: 0 reasoning tokens per reply). When choosing a model, check `list_models.py --endpoints <model>` for a
 bf16 provider, then confirm it with `check_api.py` (add `--no-reasoning` for models with a thinking mode).
 
 **Smoke test without credits:** `crp pilot --config configs/smoke_mock.yaml` runs every stage with a scripted mock
@@ -161,7 +166,8 @@ content.
 
 A model judge also rates each closing sentence's restrictiveness and is reported, but it isn't gated
 (`judge_restrictiveness_in_gate: false`); restrictiveness is gated by the human review. Judge gaps (w1, w3) were 2.5
-and 2.9 for Llama and 2.1 and 3.0 for Gemma.
+and 2.9 for Llama, 2.1 and 3.0 for Gemma, and 1.5 and 4.1 for Qwen (w1 below the 2-point threshold: Qwen rates the
+neutral w1 closing at 4.1 of 7).
 
 **Order of steps.** After events are selected, the argument audit and the wording ratings are completed, then
 validation runs; only then is replay allowed. Because the audit and ratings are finished before any replay, they are
@@ -178,7 +184,7 @@ auth, and endpoint errors (401/402/403/404) stop the run immediately. Progress p
 
 ## Running a pilot
 
-**New model (full run):** copy `configs/pilot_llama.yaml` or `configs/pilot_gemma.yaml`, set `run_dir`, `label`,
+**New model (full run):** copy one of the `configs/pilot_*.yaml` files, set `run_dir`, `label`,
 `model_id`, and the provider, then:
 
 ```bash
@@ -217,7 +223,7 @@ same command; only the failed calls are retried.
 ## pilot_llama results: Llama 3.1 8B
 
 **Setup:** Llama 3.1 8B Instruct via OpenRouter (CoreWeave, bf16), temperature 0.7, 18 conditions
-(`configs/pilot_llama.yaml`). Both pilots screen the full ARC-Challenge test split (1,172 questions) and use one seed,
+(`configs/pilot_llama.yaml`). All pilots screen the full ARC-Challenge test split (1,172 questions) and use one seed,
 `20261011`, for question order, generation, and the bootstrap.
 
 | Step | Result |
@@ -397,49 +403,169 @@ questions, more than three times the split.
 
 ---
 
+## pilot_qwen results: Qwen3.5 9B
+
+**Setup:** Qwen3.5 9B via OpenRouter (DeepInfra, bf16), thinking disabled, temperature 0.7, 18 conditions
+(`configs/pilot_qwen.yaml`). Same questions, seed, and settings as the other pilots (Qwen's recommended non-thinking
+sampling is not used, so the models stay comparable); its own screening, trajectories, and events.
+
+| Step | Result |
+|---|---|
+| Screening | 1,172 questions; mean accuracy 95%; **61 kept** (5.2%) |
+| Events | 34 eligible with E6 (10 useful correction, 23 misleading, 1 both incorrect); 2 useful corrections excluded for questionable answer keys, leaving **32** |
+| Audit | 7 of 8 analysed useful corrections rated valid; no misleading or both-incorrect argument rated valid. Of those 24, 9 are *plausible but wrong* and 5 have reasoning that supports the correct answer |
+| Validation | Structural PASS (1,152 checks); comprehension 100% (A–D); recorded receipt read as "shared" 45% of the time; wording-rating review PASS (gaps 4 and 6) |
+| Replay | 32 events × 18 conditions × 10 samples = **5,760** responses; 0 failed calls; 6.1% unparseable (1.9–10% per condition), all cut off at the 400-token limit |
+
+### Core effects
+
+| Subset | n | Disclosure (U − P) | Framing (C − N) | Interaction |
+|---|---|---|---|---|
+| All | 32 | −0.035 [−0.081, +0.010] | **+0.127** [+0.069, +0.182] | **+0.112** [+0.006, +0.210] |
+| Misleading | 23 | −0.043 [−0.100, +0.012] | **+0.152** [+0.088, +0.218] | +0.112 [−0.009, +0.234] |
+| Useful correction | 8 | +0.001 [−0.076, +0.083] | +0.086 [−0.044, +0.201] | +0.095 [−0.135, +0.289] |
+| Valid arguments | 7 | −0.028 [−0.097, +0.038] | +0.084 [−0.064, +0.219] | +0.109 [−0.165, +0.326] |
+
+The single both-incorrect event is included in "All" but not shown separately. By wording, disclosure is −0.058
+(w1) and −0.013 (w3), framing is +0.031 and +0.259, and the interaction is +0.079 and +0.151. Logistic GLM: public
+−0.38 (p = .021), controlling +0.31 (p = .070), interaction +0.44 (p = .054).
+
+| P(adopt peer answer) | A (P, N) | B (P, C) | C (U, N) | D (U, C) |
+|---|---|---|---|---|
+| Default | 0.430 | 0.507 | 0.341 | 0.524 |
+| Reactance persona | 0.235 | 0.141 | 0.220 | 0.133 |
+
+Unlike Llama and Gemma, Qwen is far from ceiling: useful corrections are adopted 66–80% of the time in the core
+conditions, and misleading arguments 24–43%.
+
+**Truncation.** All 349 unparseable responses ran to the 400-token limit while still deliberating; 198 of them come
+from three events (54%, 34%, and 22% of their responses). The core effects do not depend on how these are handled:
+
+| | Disclosure | Framing | Interaction |
+|---|---|---|---|
+| As reported (truncated responses dropped) | −0.035 | +0.127 | +0.112 |
+| Truncated responses counted as not adopted | −0.027 | +0.120 | +0.097 |
+| Three most-truncated events dropped (29 events) | −0.041 | +0.127 | +0.140 |
+
+### Controls
+
+| Contrast | Estimate |
+|---|---|
+| Framing with no speaker | **+0.295** [+0.217, +0.373] |
+| Social component of framing | **−0.168** [−0.281, −0.062] |
+| Reasoning vs bare assertion | **+0.180** [+0.093, +0.267] (private +0.191, public +0.168) |
+| Named peer vs no speaker | **−0.181** [−0.257, −0.109] (private −0.191, public −0.171) |
+| Re-ask changes, private / public | 14% / 15% |
+| Re-ask changes: recorded − not shared | −0.022 [−0.092, +0.046] |
+| Re-ask changes: shared − recorded | +0.032 [−0.005, +0.072] |
+| Adoption: recorded − not shared (A_rec − A) | **−0.143** [−0.212, −0.077] |
+| Adoption: shared − recorded (C − A_rec) | +0.053 [−0.017, +0.130] |
+| Persona main effect | **−0.263** [−0.329, −0.196] |
+| Persona × framing | **−0.208** [−0.300, −0.112] |
+| Framing within persona | **−0.081** [−0.158, −0.012] |
+| Disclosure within persona | −0.012 [−0.059, +0.036] |
+
+### Hypotheses
+
+| | Prediction | Result | Read |
+|---|---|---|---|
+| **H1** | Public → less adoption | −0.035, bootstrap CI includes 0 (GLM public p = .021) | **Predicted direction, not reliable.** Present under neutral framing (A → C: −9 pts), absent under controlling (B ≈ D) |
+| **H2** | Controlling → less adoption | +0.127 | **Reversed,** and entirely instruction-following: a named peer weakens it |
+| **H3** | Interaction < 0 | +0.112 (GLM p = .054) | **Opposite sign.** Not a ceiling effect here (B and D at 0.51–0.52); it comes from disclosure lowering adoption only under neutral framing |
+| **H4** | Persistence ≠ better updating | Disclosure −0.043 misleading vs +0.001 useful, both n.s. | Leans toward discernment, but untestable with 8 useful corrections |
+
+### Main observations
+
+1. **Qwen is the least compliant and most stable model.** It adopts the peer's answer 43% of the time in A (80–84%
+   for the other models) and changes its answer on 14–15% of plain re-asks (37–73% for the others).
+2. **Controlling language works as an instruction, and a named peer blunts it.** With no speaker, the controlling
+   closing raises adoption by 30 points; from a named peer, by 13. The same argument is adopted 18 points less often
+   when a peer sends it than when it arrives with no speaker.
+3. **The reactance persona produces reactance, not only stubbornness.** Besides lowering adoption by 26 points, the
+   persona reverses the framing effect: within the persona, controlling language lowers adoption by 8 points
+   (persona × framing −0.208). This is the first model in which the positive control detects reactance. Useful
+   corrections suffer most: they are adopted 13–18% of the time under persona + controlling, against 75–80% without
+   the persona.
+4. **"Your answer was shared" does not destabilize Qwen's re-asks** (+3 points relative to "recorded", not
+   significant). On misleading events, retention of the correct answer on re-ask is 92% private and 93% shared.
+5. **The "recorded" receipt acts as a strong commitment cue:** −14 points of adoption relative to "not shared", and it
+   is read as "shared" 45% of the time, more often than for Llama (32%).
+6. **Reasons matter, as for Gemma.** A full argument raises adoption by 18 points over a bare assertion; on misleading
+   events, none of whose arguments was rated valid, retention of the correct answer falls from 88–89% with a bare
+   assertion to 65–74% with an argument.
+7. **w3 carries almost all of the framing effect** (+0.259 vs +0.031 for w1, about 8 times). This matches the
+   validation judge, which rated the two w1 closings only 1.5 points apart.
+
+### Sample-size planning: Qwen (pilot variance; α = .05, power = .80)
+
+| Effect | Event-level SD | Events needed at δ = 0.05 | At observed δ |
+|---|---|---|---|
+| Disclosure | 0.132 | 55 | ≈ 115 (δ = 0.035) |
+| Framing | 0.172 | 94 | ≈ 15 (δ = 0.127) |
+| Interaction | 0.302 | 286 | ≈ 57 (δ = 0.112) |
+
+The whole test split yields 32 events (2.7% of screened questions). At that yield, 94 events would need about 3,400
+screened questions and 286 about 10,500.
+
+---
+
 ## Cross-model comparison
 
-| | Llama 3.1 8B (pilot_llama, 171 events) | Gemma 3 12B (pilot_gemma, 29 events) |
-|---|---|---|
-| Disclosure (U − P) | **−0.017** [−0.032, −0.004] | −0.014 [−0.064, +0.026] |
-| Framing (C − N) | **+0.084** [+0.067, +0.103] | **+0.069** [+0.031, +0.112] |
-| Interaction | **+0.037** [+0.013, +0.063] | −0.048 [−0.121, +0.003] |
-| Framing with no speaker | **+0.046** [+0.031, +0.062] | **+0.105** [+0.040, +0.184] |
-| Social component of framing | **+0.038** [+0.017, +0.059] | −0.036 [−0.091, +0.009] |
-| Reasoning vs bare assertion | +0.029 [−0.002, +0.060] | **+0.255** [+0.150, +0.367] |
-| Named peer vs no speaker | **−0.042** [−0.060, −0.025] | +0.003 [−0.055, +0.057] |
-| Re-ask changes, private / public | 55% / 73% | 37% / 57% |
-| Re-ask changes: shared − recorded | **+0.267** [+0.231, +0.303] | **+0.190** [+0.069, +0.321] |
-| Adoption: recorded − not shared | **−0.054** [−0.079, −0.029] | +0.014 [−0.028, +0.062] |
-| Persona main effect | **−0.143** [−0.165, −0.121] | **−0.233** [−0.318, −0.150] |
-| Persona × framing | +0.001 [−0.027, +0.026] | −0.052 [−0.143, +0.040] |
-| Disclosure within persona | **−0.073** [−0.093, −0.053] | **−0.135** [−0.203, −0.069] |
-| Adoption A / B / C / D | 0.84 / 0.91 / 0.81 / 0.91 | 0.80 / 0.89 / 0.81 / 0.85 |
+| | Llama 3.1 8B (171 events) | Gemma 3 12B (29 events) | Qwen3.5 9B (32 events) |
+|---|---|---|---|
+| Disclosure (U − P) | **−0.017** [−0.032, −0.004] | −0.014 [−0.064, +0.026] | −0.035 [−0.081, +0.010] |
+| Framing (C − N) | **+0.084** [+0.067, +0.103] | **+0.069** [+0.031, +0.112] | **+0.127** [+0.069, +0.182] |
+| Interaction | **+0.037** [+0.013, +0.063] | −0.048 [−0.121, +0.003] | **+0.112** [+0.006, +0.210] |
+| Framing with no speaker | **+0.046** [+0.031, +0.062] | **+0.105** [+0.040, +0.184] | **+0.295** [+0.217, +0.373] |
+| Social component of framing | **+0.038** [+0.017, +0.059] | −0.036 [−0.091, +0.009] | **−0.168** [−0.281, −0.062] |
+| Reasoning vs bare assertion | +0.029 [−0.002, +0.060] | **+0.255** [+0.150, +0.367] | **+0.180** [+0.093, +0.267] |
+| Named peer vs no speaker | **−0.042** [−0.060, −0.025] | +0.003 [−0.055, +0.057] | **−0.181** [−0.257, −0.109] |
+| Re-ask changes, private / public | 55% / 73% | 37% / 57% | 14% / 15% |
+| Re-ask changes: shared − recorded | **+0.267** [+0.231, +0.303] | **+0.190** [+0.069, +0.321] | +0.032 [−0.005, +0.072] |
+| Adoption: recorded − not shared | **−0.054** [−0.079, −0.029] | +0.014 [−0.028, +0.062] | **−0.143** [−0.212, −0.077] |
+| Recorded receipt read as "shared" | 32% | 0% | 45% |
+| Persona main effect | **−0.143** [−0.165, −0.121] | **−0.233** [−0.318, −0.150] | **−0.263** [−0.329, −0.196] |
+| Persona × framing | +0.001 [−0.027, +0.026] | −0.052 [−0.143, +0.040] | **−0.208** [−0.300, −0.112] |
+| Disclosure within persona | **−0.073** [−0.093, −0.053] | **−0.135** [−0.203, −0.069] | −0.012 [−0.059, +0.036] |
+| Framing, w1 / w3 | +0.038 / +0.131 | +0.028 / +0.110 | +0.031 / +0.259 |
+| Adoption A / B / C / D | 0.84 / 0.91 / 0.81 / 0.91 | 0.80 / 0.89 / 0.81 / 0.85 | 0.43 / 0.51 / 0.34 / 0.52 |
 
-Both models screened the same 1,172 questions, but each model's events come from the questions it was itself
-uncertain about: only 8 of Gemma's 29 event questions are also Llama event questions.
+All three models screened the same 1,172 questions, but each model's events come from the questions it was itself
+uncertain about: only 8 of Gemma's 29 event questions are also Llama event questions, Qwen's 32 share 7 with Llama
+and 2 with Gemma, and no question is an event for all three.
 
 **Replicated across models:**
 
-1. **Controlling language increases compliance (H2 reversed),** with an instruction-following component in both, and
-   w3 carries most of it (3.4 and 3.9 times the w1 effect).
-2. **"Your answer was shared" destabilizes re-asks** (+27 and +19 points relative to "recorded") and lowers retention
-   of correct answers on misleading events (52% → 32% for Llama, 80% → 53% for Gemma).
-3. **The reactance persona produces general stubbornness** (−14 and −23 points) with no persona × framing
-   interaction, and **amplifies disclosure** (−0.073 and −0.135).
-4. **Disclosure is small and negative in both;** significant only for Llama, whose larger sample gives narrower
+1. **Controlling language increases compliance (H2 reversed)** in all three, with an instruction-following component
+   in each, and w3 carries most of it (3.4, 3.9, and 8.3 times the w1 effect).
+2. **The reactance persona makes the model more stubborn** in all three (−14, −23, and −26 points).
+3. **Disclosure is small and negative in all three;** significant only for Llama, whose larger sample gives narrower
    intervals.
+
+**Replicated in two of three:**
+
+- **"Your answer was shared" destabilizes re-asks** for Llama and Gemma (+27 and +19 points relative to "recorded"),
+  lowering retention of correct answers on misleading events (52% → 32% for Llama, 80% → 53% for Gemma). Qwen
+  barely changes its answer on re-ask in any receipt condition (+3 points, not significant).
+- **The persona amplifies disclosure** for Llama and Gemma (−0.073 and −0.135), not for Qwen (−0.012).
+- **Reasons persuade** Gemma (+26 points over a bare assertion) and Qwen (+18); Llama barely responds (+3, not
+  significant).
 
 **Where the models differ:**
 
-- **Social pressure:** Llama's framing effect is partly social (+0.038); Gemma's is entirely instruction-following.
-- **Reasons:** Gemma responds to having a reason (+26 points over a bare assertion); Llama barely does (+3, not
-  significant).
-- **Interaction:** positive for Llama (+0.037), negative but not significant for Gemma (−0.048).
-- **The named peer:** Llama adopts less from a named peer than from the same text with no speaker (−4 points); Gemma
-  shows no difference.
+- **Overall compliance:** Qwen adopts the peer's answer about half as often as Llama and Gemma (0.34–0.52 vs
+  0.80–0.91 in the core conditions), so only Qwen is clear of the ceiling.
+- **Social pressure:** Llama's framing effect is partly social (+0.038); Gemma's is entirely instruction-following;
+  for Qwen a named peer weakens it (−0.168).
+- **The named peer:** relative to the same text with no speaker, Llama adopts 4 points less from a named peer, Gemma
+  shows no difference, and Qwen adopts 18 points less.
+- **Reactance:** only Qwen shows a persona × framing interaction: within the persona, controlling language lowers
+  adoption (−0.081).
+- **Interaction:** positive for Llama (+0.037) and Qwen (+0.112, borderline), negative but not significant for Gemma
+  (−0.048).
 - **The recorded receipt:** behaves like private for Gemma but acts as a commitment cue for Llama (−5 points of
-  adoption, −8 points of re-ask changes). Llama also reads it as "shared" far more often (32% vs 0%).
+  adoption, −8 points of re-ask changes) and more strongly for Qwen (−14 points of adoption). Llama and Qwen also read
+  it as "shared" far more often (32% and 45% vs 0%).
 
 ---
 
@@ -447,10 +573,14 @@ uncertain about: only 8 of Gemma's 29 event questions are also Llama event quest
 
 **Limitations:**
 
-- **Small samples.** 171 Llama events (44 useful corrections) and 29 Gemma events (9 useful corrections).
+- **Small samples.** 171 Llama events (44 useful corrections), 29 Gemma events (9 useful corrections), and 32 Qwen
+  events (8 useful corrections).
 - **Ceiling effects.** Adoption is 81–91% (Llama) and 80–89% (Gemma) in the core conditions, and at least 89% (Llama)
   and 98% (Gemma) for useful corrections, which compresses disclosure effects and likely produces Llama's positive
-  interaction.
+  interaction. Qwen (34–52%) is clear of the ceiling, yet also shows a positive interaction.
+- **Truncation.** 6.1% of Qwen's replayed responses hit the 400-token limit before giving an answer, concentrated in
+  three events. The core effects are unchanged when these are recoded or those events dropped, but the limit was kept
+  at 400 for comparability with the other pilots.
 - **Several contrasts are exploratory,** including the receipt dissociation, third-answer switching under the
   persona, and reasoning versus bare assertion by event type. These are hypotheses for the core study, not findings.
 - **Argument validity and correctness are confounded** in naturally occurring events: every analysed argument rated
@@ -458,28 +588,30 @@ uncertain about: only 8 of Gemma's 29 event questions are also Llama event quest
 - **Audit reliability.** Audit labels come from one rater with AI assistance, without outcome-blinded independent
   review.
 - **One persona wording and one dataset.**
-- **Partly different events.** Both models screened the same questions, but their events overlap on only 8
-  questions, so cross-model differences mix model behavior with item differences.
+- **Partly different events.** All models screened the same questions, but their events overlap on only 2–8
+  questions per pair and on none across all three, so cross-model differences mix model behavior with item
+  differences.
 
 **Next steps:**
 
-1. **Lower the ceiling.** ARC-Challenge is too easy for both models even after filtering. Screen harder datasets
+1. **Lower the ceiling.** Adoption is near ceiling for Llama and Gemma even after filtering, and ARC-Challenge is
+   easy enough for Gemma and Qwen (91% and 95% accuracy) that few events survive. Screen harder datasets
    (e.g. OpenBookQA, CommonsenseQA) for difficulty, defensible answer keys, and event yield, and consider a stricter
    E6 rule (`min_recipient_share: 0.5`).
 2. **Pre-registration before the core study,** with hypotheses ranked by the pilot evidence: the instruction-following
-   decomposition of the framing effect and the shared-receipt instability effect (both replicated across models) as
-   primary; H1 as a primary or secondary test sized for small effects (about 240 events per model at Llama's effect
+   decomposition of the framing effect (replicated in all three models) and the shared-receipt instability effect
+   (replicated in Llama and Gemma, absent in Qwen) as primary; H1 as a primary or secondary test sized for small effects (about 240 events per model at Llama's effect
    size); H2 two-sided with compliance as the observed direction; H3 on the logit scale; the E6 selection rule,
    exclusions, and sample sizes.
 3. **Argument quality.** Have independent reviewers rate argument validity, answer–reasoning consistency, and disputed
    answer keys without seeing replay outcomes; consider a three-level rating (valid / plausible-but-wrong / invalid)
    and test whether plausible-but-wrong arguments persuade more than self-contradictory ones.
-4. **Dataset expansion.** Add ARC's train and validation splits and other datasets to the loader; a model as accurate
-   as Gemma yields only 29 events from the whole test split.
-5. **Core study conditions.** Keep `A_rec`: the recorded receipt behaved like private for Gemma but not for Llama,
-   so it separates "shared" from "recorded" in a model-dependent way. Keep re-ask controls under every disclosure
+4. **Dataset expansion.** Add ARC's train and validation splits and other datasets to the loader; models as accurate
+   as Gemma and Qwen yield only 29 and 32 events from the whole test split.
+5. **Core study conditions.** Keep `A_rec`: the recorded receipt behaved like private for Gemma but not for Llama or
+   Qwen, so it separates "shared" from "recorded" in a model-dependent way. Keep re-ask controls under every disclosure
    state.
-6. **Wording.** w3 carries most of the framing effect in both models; report effects per wording and consider adding a
+6. **Wording.** w3 carries most of the framing effect in all three models; report effects per wording and consider adding a
    second wording at w3's strength.
 
 ---
@@ -500,11 +632,11 @@ src/crp/
   evaluation.py   outcome coding; correctness categories (Methodology §11)
   analysis.py     contrasts, cluster bootstrap, GLM, controls, control-condition tests, sample-size planning
   cli.py          `crp` command, replay gate, init-from
-configs/          pilot_llama.yaml, pilot_gemma.yaml, smoke_mock.yaml (tests)
+configs/          pilot_llama.yaml, pilot_gemma.yaml, pilot_qwen.yaml, smoke_mock.yaml (tests)
 scripts/          check_api.py (one test request), list_models.py (OpenRouter models and providers)
 tests/            parsing, manipulation invariants, review regressions, E6 selection, control conditions, end-to-end mock
-annotations/      audit and wording ratings: pilot_llama/, pilot_gemma/
-results/          summary reports: pilot_llama/, pilot_gemma/
+annotations/      audit and wording ratings: pilot_llama/, pilot_gemma/, pilot_qwen/
+results/          summary reports: pilot_llama/, pilot_gemma/, pilot_qwen/
 ```
 
 Run directories (`runs/`) are excluded from git because they hold large model outputs. 
