@@ -218,6 +218,18 @@ same command; only the failed calls are retried.
 Screening and trajectories were reused from pilot 1 (250 questions screened, 59 kept); events were re-selected with
 E6.
 
+**About pilot 1.** An earlier pilot on Llama 3.1 8B used a previous version of the design: no E6 selection rule,
+the original receipt wording, and 10 conditions instead of 18. Its results, annotations, and config are not
+included, because its design was superseded: about half of its events came from recipients holding their own
+minority answer, which made those events uninformative, and its findings motivated the changes now built into
+pilot 2 (E6, the instruction-following and receipt controls, the reactance persona, the revised receipts, and the
+dropped w2 wording pair). Pilot 2 Llama reuses pilot 1's screening and trajectories and 1,500 of its 5,760 replay responses (the 15 carried-over events under the 10 original conditions, whose prompts
+were unchanged), and its run directory holds copies of all of them. Had pilot 1 never existed, pilot 2 would have
+requested exactly the same data (same questions, prompts, and seeds), so the reuse is legitimate. But E6 was chosen
+after examining these same events, so pilot 2 Llama partly re-measures the pattern that motivated the rule and is
+not independent confirmation; pilot 2 Gemma, whose events were never examined before the design was fixed, provides
+that check.
+
 | Step | Result |
 |---|---|
 | Events | 33 eligible with E6 (10 useful correction, 20 misleading, 3 both incorrect); 1 excluded in audit → **32** |
