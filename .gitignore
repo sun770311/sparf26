@@ -3,3 +3,8 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .DS_Store
+
+# Exclude the first pilot; retain pilot 2 artifacts.
+results/pilot1_llama/
+annotations/pilot1_llama/
+configs/archive/pilot1_llama.yaml

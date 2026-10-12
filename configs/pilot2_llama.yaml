@@ -1,5 +1,5 @@
-# Pilot 2, Llama: reuses pilot 1's screening + trajectories via `crp init-from --source runs/pilot_test`.
-# Must match pilot 1's model/generation/data/screen/trajectory settings (init-from checks this).
+# Pilot 2, Llama: screening and trajectories are already copied into runs/pilot2_llama.
+# Fresh runs can generate them directly; init-from is optional for matching existing runs.
 run_dir: runs/pilot2_llama
 model:
   label: llama-3.1-8b-instruct-openrouter-coreweave
@@ -22,7 +22,7 @@ events:
   max_events_per_question: 1
   recipient_modal_rule: "plurality"   # E6 (decision 1)
   min_recipient_share: 0.0
-replay: {samples_per_variant: 10, conditions: [all]}   # 18 conditions (pilot 1's 10 + 8 new)
+replay: {samples_per_variant: 10, conditions: [all]}   # 18 conditions
 validation:
   comprehension_events: 20
   comprehension_samples: 3

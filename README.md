@@ -9,8 +9,8 @@ counterfactual-replay pipeline: disagreement events are taken from real multi-ag
 under controlled conditions in which the peer's reasoning is held fixed word-for-word, so differences in
 behavior can be attributed to the social framing rather than to the argument's content.
 
-**Status (Oct 2026):** pilot 2 completed on Llama 3.1 8B Instruct (32 events, 5,760 replayed responses); pilot 2
-on Gemma 3 12B in progress (screening). Pilot 1, which motivated pilot 2's design, is [archived below](#pilot-1-archived).
+**Status (Oct 2026):** pilot 2 completed on Llama 3.1 8B Instruct (32 events, 5,760 replayed responses) and Gemma 3
+12B Instruct (30 events, 5,400 replayed responses). The repository includes pilot 2 artifacts only.
 Pilot estimates are for feasibility and variance estimation; they are not confirmatory.
 
 ---
@@ -21,10 +21,9 @@ Pilot estimates are for feasibility and variance estimation; they are not confir
 2. [How the pipeline works](#how-the-pipeline-works)
 3. [Running a pilot](#running-a-pilot)
 4. [Pilot 2 results: Llama 3.1 8B](#pilot-2-results-llama-31-8b)
-5. [Pilot 2: Gemma 3 12B (in progress)](#pilot-2-gemma-3-12b-in-progress)
-6. [Pilot 1 (archived)](#pilot-1-archived)
-7. [Limitations and next steps](#limitations-and-next-steps)
-8. [Repository layout](#repository-layout)
+5. [Pilot 2 results: Gemma 3 12B and cross-model comparison](#pilot-2-results-gemma-3-12b-and-cross-model-comparison)
+6. [Limitations and next steps](#limitations-and-next-steps)
+7. [Repository layout](#repository-layout)
 
 ---
 
@@ -98,8 +97,8 @@ so both private and public versions of the history are coherent. A pair is eligi
 - **E4:** the checkpoint exists.
 - **E5:** the peer's reasoning doesn't refer to other agents or earlier interaction.
 - **E6:** the recipient's answer is its own most frequent answer in the independent screening samples
-  (`recipient_modal_rule: "plurality"`). Pilot 1 showed that recipients holding a minority answer change it on
-  plain re-asking about 89% of the time, so their events carry no signal.
+  (`recipient_modal_rule: "plurality"`, allowing ties). This reduces selection of unusual initial answers but
+  does not guarantee stability on re-asking.
 
 Pair order is shuffled with a per-question seed and the first eligible pair is taken; the recipient's later
 behavior is never consulted. Events are labelled `useful_correction` (peer right, recipient wrong), `misleading`
@@ -159,8 +158,12 @@ content.
    ≥ 2 points more restrictive per wording, with integer ratings from 1 to 7.
 
 A model judge also rates each closing sentence's restrictiveness and is reported, but it isn't gated in pilot 2
-(`judge_restrictiveness_in_gate: false`). The judged sentences are identical to pilot 1's, and the judge's w1 gap
-fluctuates around the 2.0 threshold (2.0, then 1.93), while human raters put it at 4.
+(`judge_restrictiveness_in_gate: false`). The Llama judge's w1 gap was 1.93, just below the 2.0 threshold,
+while human raters put it at 4. Gemma's judge gaps were 2.2 and 3.0.
+
+**Order of steps.** After events are selected, the argument audit and the wording ratings are completed, then
+validation runs; only then is replay allowed. Because the audit and ratings are finished before any replay, they are
+made without knowledge of how the model responded.
 
 ### Caching and failures
 
@@ -188,6 +191,8 @@ crp events       --config $CFG
   whether the answer is correct.
 - **`exclude`** (1 or blank): only for broken items, such as an ambiguous question or a questionable gold answer.
 - **`notes`**: anything worth recording.
+
+In the pilots, audit labels were assigned by one rater with AI assistance; see [Limitations](#limitations-and-next-steps).
 
 ```bash
 crp validate --config $CFG          # then rate rows marked "new" in framing_review.csv and rerun validate
@@ -289,7 +294,7 @@ public disclosure instead increases persistence. Publicness is therefore not a s
 - **Speaker attribution:** a named peer *lowers* adoption compared with the same argument with no speaker
   (−0.059 [−0.099, −0.025]).
 - **Reasoning barely matters:** peer argument vs bare assertion is +0.033 [−0.026, +0.090].
-- **Instability is lower than in pilot 1:** re-ask changes are 47% (private) and 66% (public), vs 65% and 78%.
+- **Re-ask instability remains high:** answer changes are 47% (private) and 66% (public).
 
 ### Sample-size planning (pilot variance; α = .05, power = .80)
 
@@ -301,51 +306,106 @@ public disclosure instead increases persistence. Publicness is therefore not a s
 
 About 70–100 events per model would cover all three. Yield depends on the model: for Llama (≈ 33 events per 250
 screened), that is 530–760 screened questions, which fits within the ARC-Challenge test split. A more accurate
-model needs far more: at Gemma 3 12B's 4.5% keep rate, 70–100 events would need roughly 2,500–3,500 screened
-questions, beyond the test split, so the core study will likely need ARC's train and validation splits as well.
+model needs far more: at Gemma 3 12B's yield (30 events from 1,172 questions), 70–100 events would need roughly 2,700–3,900
+screened questions, beyond the test split, so the core study will likely need ARC's train and validation splits as well.
 
 ---
 
-## Pilot 2: Gemma 3 12B (in progress)
+## Pilot 2 results: Gemma 3 12B and cross-model comparison
 
-Full run with its own screening, trajectories, and events (`configs/pilot2_gemma.yaml`): DeepInfra, bf16, same
-generation settings, screening thresholds, event rule, and 18 conditions as the Llama run.
+**Setup:** Gemma 3 12B Instruct via OpenRouter (DeepInfra, bf16), with the same generation settings, screening
+thresholds, event rule, and 18 conditions as the Llama run. Its own screening, trajectories, and events.
 
-**Screening.** Gemma 3 12B is much more accurate on ARC-Challenge than Llama, so far fewer questions fall in the
-20–80% range:
-
-| | Llama 3.1 8B | Gemma 3 12B (first 400) |
-|---|---|---|
-| Mean accuracy | 81% | 91% |
-| Too easy (> 80%) | 68% | 89% |
-| Kept (20–80%) | 59 of 250 (24%) | 18 of 400 (4.5%) |
-
-To reach an event count comparable to Llama's, screening was extended to the full ARC-Challenge test split
-(`n_screen` larger than the split, about 1,170 questions; the first 400 were reused from cache). The difficulty
-filter was kept at 20–80% so both models are selected the same way. Llama's events come from a random 250
-questions and Gemma's from the whole split; since each model's events depend on its own uncertainty, this doesn't
-affect the comparison of effects.
-
----
-
-## Pilot 1 (archived)
-
-Pilot 1 used the original design: 10 conditions, events selected without E6, and the original receipt wording.
-Its full results are in `results/pilot1_llama/` and its annotations in `annotations/pilot1_llama/`; its config is
-`configs/archive/pilot1_llama.yaml`. It is kept because it is the evidence for every design change in pilot 2.
-
-| Pilot 1 finding | Pilot 2 change |
+| Step | Result |
 |---|---|
-| Adoption 87–95% in all core conditions; re-ask changed the answer 65–78% of the time | — |
-| Minority-answer recipients changed on re-ask 89% of the time and carried no factorial signal (post-hoc split by screening answers) | Event rule E6 |
-| Controlling language increased adoption (+0.059), concentrated in the most directive wording | Instruction-following control |
-| A public receipt alone raised answer changes from 42% to 76% (modal-answer events) | Receipt control |
-| An 8B model may be too compliant to show reactance in any condition | Reactance persona (positive control); second model |
-| During validation, the original receipt was misread in ~12% of public trials | Clearer receipt wording |
-| Wording pair w2 had a restrictiveness gap below threshold | w2 dropped before any replay |
+| Screening | Full ARC-Challenge test split: 1,172 questions; mean accuracy 91% (Llama 81%); **53 kept** (4.5%; Llama 24%) |
+| Events | 30 eligible with E6 (14 useful correction, 15 misleading, 1 both incorrect); none excluded |
+| Audit | 13 of 30 arguments rated valid (all useful corrections); five misleading arguments are *plausible but wrong* (coherent reasoning for an incorrect answer), and five arguments' reasoning supports the correct answer |
+| Validation | Structural PASS (1,080 checks); comprehension 100% (A–D); recorded receipt read as "shared" only 5% of the time (Llama 38%); human review PASS |
+| Replay | 30 events × 18 conditions × 10 samples = **5,400** responses |
 
-Pilot 1 headline effects (32 events, 3,200 responses): disclosure −0.022 [−0.042, −0.002] with opposite signs
-across wordings; framing +0.059 [+0.034, +0.089]; interaction +0.050 [0.000, +0.100].
+Because Gemma is much more accurate, the first 400 questions kept only 18, so screening was extended to the whole test
+split; the 20–80% filter was kept so both models are selected the same way. Llama's events come from a random 250
+questions and Gemma's from the whole split; each model's events depend on its own uncertainty.
+
+### Core effects
+
+| Subset | n | Disclosure (U − P) | Framing (C − N) | Interaction |
+|---|---|---|---|---|
+| All | 30 | −0.017 [−0.048, +0.007] | **+0.037** [+0.002, +0.078] | +0.020 [−0.037, +0.097] |
+| Misleading | 15 | −0.027 [−0.087, +0.017] | +0.080 [+0.023, +0.157] | +0.067 [−0.033, +0.213] |
+| Useful correction | 14 | −0.007 [−0.032, +0.011] | −0.007 [−0.032, +0.011] | −0.029 [−0.079, +0.000] |
+
+By wording, disclosure is −0.030 (w1) and −0.003 (w3), and framing is +0.010 and +0.063. Logistic GLM: public −0.37
+(p = .35), controlling +0.54 (p = .09), interaction +0.20 (p = .68).
+
+| P(adopt peer answer) | A (P, N) | B (P, C) | C (U, N) | D (U, C) |
+|---|---|---|---|---|
+| Gemma, default | 0.933 | 0.960 | 0.907 | 0.953 |
+| Gemma, reactance persona | 0.820 | 0.810 | 0.737 | 0.747 |
+| Llama, default | 0.834 | 0.906 | 0.774 | 0.902 |
+
+The more accurate model is *more* compliant, not less: Gemma adopts the peer's answer more than 90% of the time in
+every core condition, leaving little room for disclosure or interaction effects.
+
+### Side by side
+
+| | Llama 3.1 8B | Gemma 3 12B |
+|---|---|---|
+| Disclosure (U − P) | **−0.033** [−0.056, −0.011] | −0.017 [−0.048, +0.007] |
+| Framing (C − N) | **+0.099** [+0.067, +0.138] | **+0.037** [+0.002, +0.078] |
+| Framing with no speaker | **+0.052** [+0.023, +0.085] | **+0.030** [+0.005, +0.063] |
+| Social component of framing | +0.047 [−0.002, +0.099] | +0.007 [−0.028, +0.048] |
+| Reasoning vs bare assertion | +0.033 [−0.026, +0.090] | **+0.310** [+0.195, +0.430] |
+| Named peer vs no speaker | **−0.059** [−0.099, −0.025] | −0.025 [−0.067, +0.007] |
+| Re-ask changes, private / public | 47% / 66% | 39% / 54% |
+| Re-ask changes: shared − recorded | **+0.196** [+0.112, +0.281] | **+0.153** [+0.053, +0.257] |
+| Persona main effect | **−0.147** [−0.200, −0.090] | **−0.160** [−0.234, −0.093] |
+| Persona × framing | −0.016 [−0.077, +0.040] | −0.037 [−0.112, +0.043] |
+| Disclosure within persona | **−0.084** [−0.124, −0.043] | **−0.073** [−0.117, −0.033] |
+
+### Hypotheses across both models
+
+| | Prediction | Llama 3.1 8B | Gemma 3 12B | Read |
+|---|---|---|---|---|
+| **H1** | Public → less adoption | −0.033, CI excludes 0 | −0.017, n.s. | Same direction in both; small, and significant only for Llama |
+| **H2** | Controlling → less adoption | +0.099 | +0.037 | **Reversed in both,** and mostly instruction-following |
+| **H3** | Interaction < 0 | +0.053 (GLM p = .10) | +0.020 (GLM p = .68) | Not supported; positive and not significant in both |
+| **H4** | Persistence ≠ better updating | −0.035 misleading vs 0.000 useful | −0.027 vs −0.007, both n.s. | Same selective pattern in both; useful-correction adoption is at ceiling (≥ 0.96 for Gemma) |
+
+### What replicated across models
+
+1. **Controlling language increases compliance, mostly through instruction-following.** For Gemma, almost the whole
+   framing effect remains with no speaker; the social component is essentially zero.
+2. **Being told "your answer was shared" destabilizes the model when there is no counterargument** (+20 and +15 points
+   of answer changes on re-ask). It is harmful in both: on misleading events, retention of the correct answer falls
+   from 65% to 39% (Llama) and from 81% to 51% (Gemma). "Recorded" behaves like private in both.
+3. **The reactance persona produces general stubbornness, not reactance:** about −15 points in both models, with no
+   reliable persona × framing interaction. Within Gemma's persona, the framing effect drops to zero (−0.000
+   [−0.085, +0.087]) but does not reverse.
+4. **The persona amplifies disclosure** in both models (−0.084 and −0.073): an agent cued to value independence whose
+   answer was shared is the most persistent.
+
+### Where the models differ
+
+- **Gemma responds to reasoning; Llama does not.** A full argument raises Gemma's adoption by 31 points over a bare
+  assertion (0.93 vs 0.61), versus 3 points for Llama. But the reasoning does not help Gemma separate right from
+  wrong: on misleading events, retention of the correct answer falls from 52% with a bare assertion to 11% with an
+  argument. Gemma responds to *having* a reason, not to its quality, which connects to Hao et al.'s finding that
+  vacuous reasoning still persuades.
+- **Disclosure** is significant only for Llama; Gemma's estimate is half the size and inconsistent across wordings.
+- **Speaker attribution** reduces adoption only for Llama.
+
+### Sample-size planning: Gemma (pilot variance; α = .05, power = .80)
+
+| Effect | Event-level SD | Events needed at δ = 0.05 | At observed δ |
+|---|---|---|---|
+| Disclosure | 0.081 | 21 | ≈ 180 (δ = 0.017) |
+| Framing | 0.108 | 37 | ≈ 68 (δ = 0.037) |
+| Interaction | 0.196 | 120 | not estimable (δ ≈ 0.02) |
+
+At Gemma's 4.5% keep rate and about 0.57 events per kept question, the whole ARC-Challenge test split yields only
+about 30 events.
 
 ---
 
@@ -353,25 +413,35 @@ across wordings; framing +0.059 [+0.034, +0.089]; interaction +0.050 [0.000, +0.
 
 **Limitations:**
 
-- **Small samples.** 32 events per model; 9 useful corrections in pilot 2 Llama.
-- **Several contrasts noticed after seeing the data,** including the third-answer pattern and the dissociation in
-  the receipt results. These are hypotheses for the core study, not findings.
-- **Argument validity and correctness are confounded** in naturally occurring events.
-- **One persona wording** and one dataset.
-- **Model substitution.** The second model is Gemma 3 12B rather than the planned Gemma 4 12B: same size, older
-  generation, chosen because no bf16 Gemma 4 option was available.
+- **Small samples.** 30–32 events per model; 9 (Llama) and 14 (Gemma) useful corrections.
+- **Ceiling effects.** Adoption is 77–91% (Llama) and 91–96% (Gemma) in the core conditions, and at or near 100% for
+  useful corrections, which compresses disclosure and interaction effects.
+- **Several contrasts noticed after seeing the data,** including the third-answer pattern, the receipt dissociation,
+  and the reasoning-quality pattern in Gemma. These are hypotheses for the core study, not findings.
+- **Argument validity and correctness are confounded** in naturally occurring events: every argument rated valid is a
+  useful correction. Gemma's plausible-but-wrong arguments are the first partial exceptions.
+- **Audit reliability.** Audit labels come from one rater with AI assistance, without outcome-blinded independent
+  review.
+- **One persona wording, one dataset, and a model substitution.** The second model is Gemma 3 12B rather than the
+  planned Gemma 4 12B: same size, older generation, chosen because no bf16 Gemma 4 option was available.
 
 **Next steps:**
 
-1. **Gemma 3 12B pilot 2.** Gemma is much more accurate than Llama on ARC. Is it also less compliant? Does it show
-   a smaller or negative framing effect, or a reactance-like persona pattern?
-2. **Pre-registration before the core study.** Hypotheses with H2 two-sided (compliance as the observed pilot
-   direction) and the speaker-free controlling contrast as a primary test; H3 on the logit scale; the E6 selection
-   rule; exclusion rules; and sample sizes from the table above.
-3. **Dataset expansion.** Add ARC-Challenge's train and validation splits to the loader; more accurate models leave
-   too few uncertain questions in the test split alone.
-4. **Core study conditions.** Consider dropping `A_rec` (the recorded receipt behaved like private) while keeping
-   re-ask controls under every disclosure state.
+1. **Lower the ceiling.** ARC-Challenge is too easy for both models even after filtering. Screen harder datasets
+   (e.g. OpenBookQA, CommonsenseQA) for difficulty, defensible answer keys, and event yield, and consider a stricter
+   E6 rule (`min_recipient_share: 0.5`).
+2. **Pre-registration before the core study,** with hypotheses ranked by the pilot evidence: the instruction-following
+   decomposition of the framing effect and the shared-receipt instability effect (both replicated across models) as
+   primary; H1 as a primary or secondary test sized for small effects (about 150+ events per model at Gemma's effect
+   size); H2 two-sided with compliance as the observed direction; H3 on the logit scale; the E6 selection rule,
+   exclusions, and sample sizes.
+3. **Argument quality.** Have independent reviewers rate argument validity, answer–reasoning consistency, and disputed
+   answer keys without seeing replay outcomes; consider a three-level rating (valid / plausible-but-wrong / invalid)
+   and test whether plausible-but-wrong arguments persuade more than self-contradictory ones.
+4. **Dataset expansion.** Add ARC's train and validation splits and other datasets to the loader; a model as accurate
+   as Gemma yields about 30 events from the whole test split.
+5. **Core study conditions.** Consider dropping `A_rec` (the recorded receipt behaved like private in both models)
+   while keeping re-ask controls under every disclosure state.
 
 ---
 
@@ -391,12 +461,14 @@ src/crp/
   evaluation.py   outcome coding; correctness categories (Methodology §11)
   analysis.py     contrasts, cluster bootstrap, GLM, controls, pilot-2 tests, sample-size planning
   cli.py          `crp` command, replay gate, init-from
-configs/          pilot2_llama.yaml, pilot2_gemma.yaml, smoke_mock.yaml (tests), archive/pilot1_llama.yaml
+configs/          pilot2_llama.yaml, pilot2_gemma.yaml, smoke_mock.yaml (tests)
 scripts/          check_api.py (one test request), list_models.py (OpenRouter models and providers)
 tests/            parsing, manipulation invariants, review regressions, E6 selection, pilot-2 conditions, end-to-end mock
-annotations/      human annotations: pilot1_llama/, pilot2_llama/
-results/          summary reports: pilot1_llama/, pilot2_llama/
+annotations/      human annotations: pilot2_llama/, pilot2_gemma/
+results/          summary reports: pilot2_llama/, pilot2_gemma/
 ```
 
-Run directories (`runs/`) are excluded from git because they hold large model outputs. Keep `runs/pilot_test/`
-(pilot 1) on disk: pilot 2 Llama's screening and trajectories were copied from it.
+Run directories (`runs/`) are excluded from git because they hold large model outputs. Pilot 2 Llama has its own
+copies of the reused screening and trajectories in `runs/pilot2_llama/`; it does not require the original run
+directory. Pilot 1 results, annotations, and its run config are excluded from the repository. The provenance notes
+above remain because pilot 2 Llama reused earlier data and is not an independent replication.
