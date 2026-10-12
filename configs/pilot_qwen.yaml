@@ -1,0 +1,39 @@
+# pilot_qwen: Qwen3.5 9B via DeepInfra (bf16), thinking mode off, full run (own screening, trajectories, events).
+# Same seeds, sampling settings, and question pool as pilot_llama and pilot_gemma (Qwen's recommended non-thinking
+# sampling is not used, so the three models stay comparable).
+run_dir: runs/pilot_qwen
+model:
+  label: qwen3.5-9b-deepinfra-bf16-nothink
+  backend: openai
+  model_id: qwen/qwen3.5-9b
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+  max_concurrency: 16   # Qwen replies take ~7-10 s each; does not affect outputs (not part of the cache key)
+  extra_body:
+    provider:
+      order: ["DeepInfra"]
+      allow_fallbacks: false
+      quantizations: ["bf16"]
+    reasoning: {enabled: false}   # non-thinking mode; otherwise thinking consumes the 400-token budget
+generation: {temperature: 0.7, top_p: 1.0, max_tokens: 400, seed: 20261011}
+data: {name: arc_challenge, split: test, revision: null, n_screen: 5000, seed: 20261011}   # n_screen > split size: full test split
+screen: {samples_per_question: 10, min_acc: 0.2, max_acc: 0.8}
+trajectories: {n_agents: 3, max_rounds: 2, stop_on_consensus: true}
+events:
+  min_rationale_words: 15
+  max_events_per_question: 1
+  recipient_modal_rule: "plurality"   # E6
+  min_recipient_share: 0.0
+replay: {samples_per_variant: 10, conditions: [all]}   # 18 conditions
+validation:
+  comprehension_events: 20
+  comprehension_samples: 3
+  judge_events: 5
+  judge_samples: 3
+  min_comprehension_acc: 0.90
+  min_rating_gap: 2.0
+  judge_equivalence_in_gate: false     # equivalence = structural verbatim check + human review
+  judge_restrictiveness_in_gate: false # restrictiveness gated by human review (see README, Validation gate)
+  require_human_review: true
+  min_human_rating_gap: 2.0
+analysis: {n_boot: 2000, target_effect: 0.05, alpha: 0.05, power: 0.80, seed: 20261011}
