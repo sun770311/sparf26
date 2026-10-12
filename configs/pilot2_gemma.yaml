@@ -32,7 +32,7 @@ validation:
   min_comprehension_acc: 0.90
   min_rating_gap: 2.0
   judge_equivalence_in_gate: false     # equivalence = structural verbatim check + human review
-  judge_restrictiveness_in_gate: false # restrictiveness gated by human review (CHANGES 0.4.1)
+  judge_restrictiveness_in_gate: false # restrictiveness gated by human review (see README, Validation gate)
   require_human_review: true
   min_human_rating_gap: 2.0
 analysis: {n_boot: 2000, target_effect: 0.05, alpha: 0.05, power: 0.80}

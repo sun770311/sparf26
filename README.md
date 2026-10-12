@@ -396,7 +396,6 @@ scripts/          check_api.py (one test request), list_models.py (OpenRouter mo
 tests/            parsing, manipulation invariants, review regressions, E6 selection, pilot-2 conditions, end-to-end mock
 annotations/      human annotations: pilot1_llama/, pilot2_llama/
 results/          summary reports: pilot1_llama/, pilot2_llama/
-CHANGES.md        change log, including fixes from two external code reviews
 ```
 
 Run directories (`runs/`) are excluded from git because they hold large model outputs. Keep `runs/pilot_test/`
