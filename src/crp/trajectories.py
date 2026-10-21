@@ -12,15 +12,18 @@ from .agents import Controller
 from .backends import Backend, GenRequest, run_jobs
 from .config import Config
 from .data import Item, format_question, is_correct
-from .io_utils import stable_seed, write_json, write_jsonl
-from .parsing import parse_mc
+from .io_utils import read_jsonl, stable_seed, write_json, write_jsonl
+from .parsing import parse_response
 
 
 def run_trajectories(items: list[Item], backend: Backend, cfg: Config) -> list[dict]:
     rd, tc = cfg.path, cfg.trajectories
-    ctrls = {it.item_id: Controller(it.item_id, tc.n_agents) for it in items}
+    if cfg.data.name == "hotpotqa" and tc.max_rounds != 0:
+        raise ValueError("HotpotQA pilot currently supports independent round 0 only; set max_rounds: 0")
+    ctrls = {it.item_id: Controller(it.item_id, tc.n_agents, it.dataset == "hotpotqa") for it in items}
     by_id = {it.item_id: it for it in items}
     traj = {it.item_id: {"item": it.to_dict(), "rounds": [], "snapshots": {}} for it in items}
+    screening = {r["item_id"]: r for r in read_jsonl(rd / "screening.jsonl")}
 
     def run_round(rnd: int, active: list[str]):
         reqs = []
@@ -30,15 +33,30 @@ def run_trajectories(items: list[Item], backend: Backend, cfg: Config) -> list[d
                                        seed=stable_seed("traj", iid, rnd, a, cfg.generation.seed)))
         res = run_jobs(backend, reqs, cfg.generation, rd / "trajectories_raw.jsonl",
                        timing_path=rd / "timing.jsonl", stage=f"traj_r{rnd}")
+        parsed = {iid: {a: parse_response(res[f"traj|{iid}|r{rnd}|{a}"]["text"], by_id[iid],
+            res[f"traj|{iid}|r{rnd}|{a}"]["finish_reason"]) for a in ctrls[iid].agents} for iid in active}
+        mappings = {}
+        if cfg.data.name == "hotpotqa":
+            from .hotpot import resolve_answers
+
+            answers = {iid: [*screening[iid]["raw_answers"], *[p.answer for p in parsed[iid].values()],
+                *[v.get("raw_answer") for r in traj[iid]["rounds"] for v in r["agents"].values()]] for iid in active}
+            mappings = resolve_answers([by_id[iid] for iid in active], answers, backend, cfg, f"traj_r{rnd}")
         for iid in active:
             it, ctrl = by_id[iid], ctrls[iid]
             agents = {}
             for a in ctrl.agents:
                 row = res[f"traj|{iid}|r{rnd}|{a}"]
                 ctrl.record_response(rnd, a, row["text"])
-                p = parse_mc(row["text"], it.labels, row["finish_reason"])
-                agents[a] = {**p.to_dict(), "raw": row["text"], "finish_reason": row["finish_reason"],
-                             "correct": is_correct(it, p.answer)}
+                p = parsed[iid][a]
+                if it.dataset == "hotpotqa":
+                    from .hotpot import apply_resolution
+
+                    scored = apply_resolution(it, p, mappings[iid])
+                    traj[iid]["answer_map"] = mappings[iid]
+                else:
+                    scored = {**p.to_dict(), "correct": is_correct(it, p.answer)}
+                agents[a] = {**scored, "raw": row["text"], "finish_reason": row["finish_reason"]}
             traj[iid]["rounds"].append({"round": rnd, "agents": agents})
             traj[iid]["snapshots"][str(rnd)] = ctrl.snapshot()  # saved after every turn
 
@@ -93,7 +111,8 @@ def summarize(rows: list[dict]) -> dict:
                         to_right += (not p["correct"]) and v["correct"]
     return {
         "n_items": len(rows),
-        "round0_accuracy": sum(v["correct"] for a in r0 for v in a.values()) / max(n_agents, 1),
+        "round0_accuracy": sum(v["correct"] is True for a in r0 for v in a.values()) / max(n_agents, 1),
+        "round0_ambiguous": sum(v["status"] == "ambiguous" for a in r0 for v in a.values()),
         "round0_parse_ok_rate": sum(v["status"] == "ok" for a in r0 for v in a.values()) / max(n_agents, 1),
         "items_with_round0_disagreement": disagree,
         "observational_flip_rate": flips / max(n_pairs, 1),

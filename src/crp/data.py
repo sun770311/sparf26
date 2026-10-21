@@ -32,6 +32,11 @@ class Item:
 
 
 def format_question(item: Item) -> str:
+    if item.dataset == "hotpotqa":
+        context = "\n\n".join(
+            f"Paragraph: {title}\n" + "\n".join(f"[{i}] {s}" for i, s in enumerate(sentences))
+            for title, sentences in item.meta["context"])
+        return f"Question: {item.question}\n\nContext (sentence indices start at 0):\n{context}"
     opts = "\n".join(f"{label}. {text}" for label, text in item.choices)
     return f"Question: {item.question}\n\nOptions:\n{opts}"
 
@@ -45,6 +50,10 @@ def load_items(cfg: DataConfig) -> tuple[list[Item], dict]:
         items, manifest = _load_arc(cfg)
     elif cfg.name == "synthetic":
         items, manifest = _synthetic(cfg)
+    elif cfg.name == "hotpotqa":
+        from .hotpot import load_hotpot
+
+        return load_hotpot(cfg)
     elif cfg.name in {"gsm8k", "fever", "drop"}:
         raise NotImplementedError(
             f"{cfg.name} is planned for the core study (Nov). It needs its own answer normalization and, "

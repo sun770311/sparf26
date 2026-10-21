@@ -1,0 +1,47 @@
+# First run: crp feasibility --config configs/pilot_hotpot_llama.yaml
+# Uses the existing Llama deployment. Replay retains the existing human validation gate.
+run_dir: runs/pilot_hotpot_llama
+model:
+  label: llama-3.1-8b-instruct-openrouter-coreweave
+  backend: openai
+  model_id: meta-llama/llama-3.1-8b-instruct
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+  max_concurrency: 8
+  extra_body:
+    provider:
+      order: ["CoreWeave"]
+      allow_fallbacks: false
+      quantizations: ["bf16"]
+generation: {temperature: 0.7, top_p: 1.0, max_tokens: 600, seed: 20261019}
+data:
+  name: hotpotqa
+  split: validation
+  path: data/hotpot_dev_distractor_v1.json
+  curated_dir: data/hotpot_curated/v1  # frozen shared questions and judge decisions
+  n_screen: 7405  # upper bound covering the full development set
+  per_subset: 200  # eligible items across the six judge-classified groups
+  seed: 20261019
+screen: {samples_per_question: 10, min_acc: 0.2, max_acc: 0.8}
+trajectories: {n_agents: 3, max_rounds: 0, stop_on_consensus: true}
+events:
+  min_rationale_words: 15
+  max_events_per_question: 1
+  recipient_modal_rule: plurality
+  min_recipient_share: 0.0
+# Same 18 conditions and existing persona/wordings; changing only the dataset task.
+replay: {samples_per_variant: 10, conditions: [all]}
+answer_judge:
+  model_file: hotpot_judge.yaml  # fixed independently of the tested Llama model
+validation:
+  comprehension_events: 20
+  comprehension_samples: 3
+  judge_events: 5
+  judge_samples: 3
+  min_comprehension_acc: 0.90
+  min_rating_gap: 2.0
+  judge_equivalence_in_gate: false
+  judge_restrictiveness_in_gate: false
+  require_human_review: true
+  min_human_rating_gap: 2.0
+analysis: {n_boot: 2000, target_effect: 0.05, alpha: 0.05, power: 0.80, seed: 20261019}

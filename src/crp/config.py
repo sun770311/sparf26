@@ -34,6 +34,20 @@ class DataConfig:
     revision: str | None = None
     n_screen: int = 100
     seed: int = 0
+    path: str | None = None  # official HotpotQA distractor JSON (downloaded separately)
+    per_subset: int | None = 100  # HotpotQA: balanced sample; null selects all eligible items
+    curated_dir: str | None = None  # frozen shared curation; bypasses curation model calls
+
+
+@dataclass
+class AnswerJudgeConfig:
+    model: dict | None = None  # HotpotQA requires an explicit, independent judge
+    model_file: str | None = None  # shared configuration, relative to the pilot YAML
+    max_tokens: int = 4096
+    temperature: float = 0.0
+    top_p: float = 1.0
+    seed: int = 20261019
+    chunk_size: int = 16
 
 
 @dataclass
@@ -107,6 +121,7 @@ class Config:
     replay: ReplayConfig = field(default_factory=ReplayConfig)
     validation: ValidationConfig = field(default_factory=ValidationConfig)
     analysis: AnalysisConfig = field(default_factory=AnalysisConfig)
+    answer_judge: AnswerJudgeConfig = field(default_factory=AnswerJudgeConfig)
 
     @classmethod
     def from_dict(cls, d: dict) -> "Config":
@@ -121,12 +136,24 @@ class Config:
             replay=ReplayConfig(**d.get("replay", {})),
             validation=ValidationConfig(**d.get("validation", {})),
             analysis=AnalysisConfig(**d.get("analysis", {})),
+            answer_judge=AnswerJudgeConfig(**d.get("answer_judge", {})),
         )
 
     @classmethod
     def load(cls, path: str | Path) -> "Config":
         with open(path) as f:
-            return cls.from_dict(yaml.safe_load(f))
+            d = yaml.safe_load(f)
+        judge = d.get("answer_judge", {})
+        if judge.get("model_file"):
+            if set(judge) != {"model_file"}:
+                raise ValueError("Shared answer_judge.model_file cannot be combined with per-pilot judge overrides")
+            judge_path = (Path(path).resolve().parent / judge["model_file"]).resolve()
+            with judge_path.open() as f:
+                shared = yaml.safe_load(f)
+            if not isinstance(shared, dict) or not shared.get("model"):
+                raise ValueError("Shared judge configuration must define a model")
+            d["answer_judge"] = {**shared, "model_file": str(judge_path)}
+        return cls.from_dict(d)
 
     def to_dict(self) -> dict:
         return asdict(self)

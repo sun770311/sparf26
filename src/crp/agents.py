@@ -21,11 +21,11 @@ class Delivery:
 
 
 class Controller:
-    def __init__(self, item_id: str, n_agents: int):
+    def __init__(self, item_id: str, n_agents: int, open_answer: bool = False):
         self.item_id = item_id
         self.agents = P.agent_names(n_agents)
         self.histories: dict[str, list[dict]] = {
-            a: [{"role": "system", "content": P.system_prompt(a, self.agents)}] for a in self.agents
+            a: [{"role": "system", "content": P.system_prompt(a, self.agents, open_answer)}] for a in self.agents
         }
         self.log: list[Delivery] = []
 

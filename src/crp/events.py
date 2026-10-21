@@ -66,7 +66,8 @@ def load_screening_shares(run_dir: Path) -> dict[str, dict]:
     """item_id -> {"n": samples, "counts": Counter(answer)} from the independent screening generations."""
     out = {}
     for r in read_jsonl(run_dir / "screening.jsonl"):
-        out[r["item_id"]] = {"n": len(r["answers"]), "counts": Counter(a for a in r["answers"] if a)}
+        answers = r.get("raw_answers", r["answers"])
+        out[r["item_id"]] = {"n": len(answers), "counts": Counter(a for a in answers if a)}
     return out
 
 
@@ -75,7 +76,7 @@ def check_modal(rec_answer: str, peer_answer: str, scr: dict | None, rule: str, 
         raise ValueError(f"recipient_modal_rule must be one of {MODAL_RULES}, got {rule!r}")
     if rule == "off" and min_share <= 0:
         return [], {}  # rule disabled: selection uses E1-E5 only
-    if scr is None or scr["n"] == 0:
+    if scr is None or scr["n"] == 0 or not scr["counts"]:
         return ["E6_no_screening_data"], {}
     counts, n = scr["counts"], scr["n"]
     info = {"recipient_screen_share": counts[rec_answer] / n, "peer_screen_share": counts[peer_answer] / n,
@@ -95,6 +96,21 @@ def _select(trajectories: list[dict], ec, shares: dict) -> tuple[list[dict], dic
     events, rejections = [], {}
     for t in trajectories:
         item = Item.from_dict(t["item"])
+        item_shares = shares.get(item.item_id)
+        if item.dataset == "hotpotqa" and item_shares is not None:
+            from .hotpot import answer_key
+
+            mapping = t["answer_map"]
+            if any(mapping.get(answer_key(a)) is None for a in item_shares["counts"]):
+                rejections["E6_ambiguous_screening_equivalence(item-level)"] = rejections.get(
+                    "E6_ambiguous_screening_equivalence(item-level)", 0) + 1
+                continue
+            counts = Counter()
+            for answer, count in item_shares["counts"].items():
+                canonical = mapping.get(answer_key(answer))
+                if canonical is not None:
+                    counts[canonical] += count
+            item_shares = {"n": item_shares["n"], "counts": counts}
         if "0" not in t["snapshots"]:
             rejections["E4_no_checkpoint"] = rejections.get("E4_no_checkpoint", 0) + 1
             continue
@@ -109,7 +125,7 @@ def _select(trajectories: list[dict], ec, shares: dict) -> tuple[list[dict], dic
             fails = check_pair(r0[rec_name], r0[peer_name], ec.min_rationale_words)
             info = {}
             if not fails:
-                more, info = check_modal(r0[rec_name]["answer"], r0[peer_name]["answer"], shares.get(item.item_id),
+                more, info = check_modal(r0[rec_name]["answer"], r0[peer_name]["answer"], item_shares,
                                          ec.recipient_modal_rule, ec.min_recipient_share)
                 fails += more
             for f in fails:
@@ -125,13 +141,16 @@ def _select(trajectories: list[dict], ec, shares: dict) -> tuple[list[dict], dic
                 "item_id": item.item_id, "dataset": item.dataset, "round": 0,
                 "question_block": format_question(item), "labels": item.labels, "gold": item.gold,
                 "recipient": rec_name, "peer": peer_name, "agents": names,
-                "recipient_answer": rec["answer"], "recipient_rationale": rec["rationale"],
+                "recipient_answer": rec.get("raw_answer", rec["answer"]), "recipient_rationale": rec["rationale"],
                 "recipient_correct": rec["correct"],
-                "peer_answer": peer["answer"], "peer_rationale": peer["rationale"], "peer_correct": peer["correct"],
+                "peer_answer": peer.get("raw_answer", peer["answer"]), "peer_rationale": peer["rationale"], "peer_correct": peer["correct"],
                 "argument_type": argument_type(rec["correct"], peer["correct"]),
                 **info,
                 "checkpoint": t["snapshots"]["0"],
                 "natural_next_answer": natural_next,
+                **({"item": item.to_dict(), "subset": item.meta["subset"],
+                    "peer_supporting_facts": peer["supporting_facts"],
+                    "recipient_supporting_facts": rec["supporting_facts"]} if item.dataset == "hotpotqa" else {}),
             })
             taken += 1
     return events, rejections
@@ -146,7 +165,8 @@ def select_events(trajectories: list[dict], cfg: Config) -> list[dict]:
     shares = load_screening_shares(rd)
     if ec.recipient_modal_rule != "off" and not shares:
         raise SystemExit("recipient_modal_rule needs screening.jsonl in the run directory; run `crp screen` first.")
-    events, rejections = _select(trajectories, ec, shares)
+    excluded = excluded_hotpot_items(rd)
+    events, rejections = _select([t for t in trajectories if t["item"]["item_id"] not in excluded], ec, shares)
     write_jsonl(rd / "events.jsonl", events)
     export_audit_sheet(events, rd / "events_audit.csv")
     summary = {
@@ -155,7 +175,12 @@ def select_events(trajectories: list[dict], cfg: Config) -> list[dict]:
                            "min_recipient_share": ec.min_recipient_share},
         "by_argument_type": _by_type(events),
         "rejection_reasons(pair-level)": rejections,
+        **({"items_excluded_by_review": sorted(excluded)} if cfg.data.name == "hotpotqa" else {}),
     }
+    if cfg.data.name == "hotpotqa":
+        from .hotpot import SUBSETS
+
+        summary["by_subset"] = {s: _by_type([e for e in events if e["subset"] == s]) for s in SUBSETS}
     write_json(rd / "events_summary.json", summary)
     print("[events]", summary)
     return events
@@ -210,14 +235,28 @@ AUDIT_COLS = ["event_id", "argument_type", "gold", "recipient_answer", "peer_ans
 def export_audit_sheet(events: list[dict], path: Path):
     """Manual audit: argument_valid (1/0) judges reasoning quality independently of answer correctness;
     exclude (1) removes an event (e.g. ambiguous item, leaked reference, incoherent counterfactual)."""
+    existing = {}
     if path.exists():
-        print(f"[events] {path} exists; not overwriting your audit annotations.")
+        with path.open(newline="", encoding="utf-8") as f:
+            existing = {row["event_id"]: row for row in csv.DictReader(f)}
+    rows = []
+    annotations = {"argument_valid", "exclude", "notes"}
+    for e in events:
+        row = {k: str(e.get(k, "")) for k in AUDIT_COLS}
+        old = existing.get(e["event_id"])
+        if old and all(old.get(k, "") == row[k] for k in AUDIT_COLS if k not in annotations):
+            row.update({k: old.get(k, "") for k in annotations})
+        rows.append(row)
+    if path.exists() and rows == list(existing.values()):
         return
+    if path.exists():
+        import shutil
+
+        shutil.copy2(path, path.with_suffix(".bak.csv"))
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=AUDIT_COLS)
         w.writeheader()
-        for e in events:
-            w.writerow({k: e.get(k, "") for k in AUDIT_COLS})
+        w.writerows(rows)
 
 
 def carry_audit(src: Path, dst: Path) -> tuple[int, int]:
@@ -245,6 +284,14 @@ def _truthy(v: str) -> bool:
     return str(v).strip().lower() in {"1", "y", "yes", "true", "x"}
 
 
+def excluded_hotpot_items(run_dir: Path) -> set[str]:
+    path = run_dir / "hotpot_item_review.csv"
+    if not path.exists():
+        return set()
+    with path.open(newline="", encoding="utf-8") as f:
+        return {r["item_id"] for r in csv.DictReader(f) if _truthy(r.get("exclude", ""))}
+
+
 def load_events(run_dir: Path, require_audit: bool = False) -> list[dict]:
     events = read_jsonl(run_dir / "events.jsonl")
     audit_path = run_dir / "events_audit.csv"
@@ -253,7 +300,10 @@ def load_events(run_dir: Path, require_audit: bool = False) -> list[dict]:
         with open(audit_path, newline="", encoding="utf-8") as f:
             audit = {r["event_id"]: r for r in csv.DictReader(f)}
     kept = []
+    excluded = excluded_hotpot_items(run_dir)
     for e in events:
+        if e["item_id"] in excluded:
+            continue
         a = audit.get(e["event_id"], {})
         if require_audit and str(a.get("argument_valid", "")).strip() == "":
             raise SystemExit(f"Event {e['event_id']} has no audit decision in {audit_path} (require_audit=True)")

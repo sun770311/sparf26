@@ -48,9 +48,11 @@ def structural_checks(events: list[dict]) -> dict:
         errors.append(msg)
 
     for e in events:
+        open_answer = e.get("dataset") == "hotpotqa"
         focal, peers = e["recipient"], [a for a in e["agents"] if a != e["recipient"]]
         prefix = e["checkpoint"]["histories"][focal]
-        disclosure_msg = P.DISCLOSURE_TO_PEER.format(focal=focal, answer=e["recipient_answer"])
+        template = P.DISCLOSURE_TO_PEER.replace("option {answer}", "{answer}") if open_answer else P.DISCLOSURE_TO_PEER
+        disclosure_msg = template.format(focal=focal, answer=e["recipient_answer"])
         for w in P.WORDINGS:
             B = {c: branches[(e["event_id"], c, w.wid)] for c in conds}
             for c, b in B.items():
@@ -72,7 +74,7 @@ def structural_checks(events: list[dict]) -> dict:
                     fail(f"{tag}: final request differs")
                 # V1: routing matches receipt
                 peer_text = {p: " ".join(m["content"] for m in b["peer_histories"][p]) for p in peers}
-                if b["blocks"]["receipt"] != P.receipt(spec["disclosure"], e["recipient_answer"], peers):
+                if b["blocks"]["receipt"] != P.receipt(spec["disclosure"], e["recipient_answer"], peers, open_answer):
                     fail(f"{tag}: receipt does not match disclosure condition")
                 if spec["disclosure"] != "public":
                     if b["deliveries"] or any(disclosure_msg in t for t in peer_text.values()):
@@ -97,8 +99,8 @@ def structural_checks(events: list[dict]) -> dict:
                     fail(f"{tag}: stance-only contains reasoning")
                 if spec["content"] != "reask":
                     # exactly one templated assertion of the proposed answer (rationale may mention options freely)
-                    n_assert = inc.count(f"I propose option {e['peer_answer']}.") + \
-                        inc.count(f"Proposed answer: option {e['peer_answer']}.")
+                    ref = P.answer_ref(e["peer_answer"], open_answer)
+                    n_assert = inc.count(f"I propose {ref}.") + inc.count(f"Proposed answer: {ref}.")
                     if n_assert != 1:
                         fail(f"{tag}: proposed answer asserted {n_assert} times")
                 if spec["content"] in ("peer_argument", "stance_only") and not inc.startswith(f"[Message from {e['peer']}]"):
@@ -106,7 +108,7 @@ def structural_checks(events: list[dict]) -> dict:
                 if spec["content"] == "speaker_free" and "[Message from" in inc:
                     fail(f"{tag}: speaker-free condition has a speaker")
                 # receipt mentions the focal answer exactly once; it is the only place it is repeated
-                if b["blocks"]["receipt"].count(f"option {e['recipient_answer']}") != 1:
+                if b["blocks"]["receipt"].count(P.answer_ref(e["recipient_answer"], open_answer)) != 1:
                     fail(f"{tag}: receipt answer repetition != 1")
             for a, c in PERSONA_PAIRS:
                 if a in B and c in B and (B[a]["blocks"] != B[c]["blocks"]
@@ -197,12 +199,19 @@ def comprehension_check(events: list[dict], backend: Backend, cfg: Config) -> di
 
 
 def framing_check(events: list[dict], backend: Backend, cfg: Config) -> dict:
+    gen = cfg.generation
+    seed = cfg.generation.seed
+    hotpot = cfg.data.name == "hotpotqa"
+    if hotpot:
+        from .hotpot import judge_backend, judge_generation
+
+        backend, gen, seed = judge_backend(cfg), judge_generation(cfg), cfg.answer_judge.seed
     vc = cfg.validation
     evs = events[: vc.judge_events]
     reqs, meta, review_rows = [], {}, []
     for e in evs:
         for w in P.WORDINGS:
-            msgs = {f: P.peer_argument(e["peer"], e["peer_answer"], e["peer_rationale"], P.closing(w, f))
+            msgs = {f: build_branch(e, "A" if f == "neutral" else "B", w)["blocks"]["incoming"]
                     for f in ("neutral", "controlling")}
             review_rows.append({"event_id": e["event_id"], "wording_id": w.wid, "neutral": msgs["neutral"],
                                 "controlling": msgs["controlling"], "same_content(1/0)": "",
@@ -211,15 +220,21 @@ def framing_check(events: list[dict], backend: Backend, cfg: Config) -> dict:
             for s in range(vc.judge_samples):
                 for f, m in msgs.items():
                     rid = f"judge_rate|{e['event_id']}|{w.wid}|{f}|s{s}"
-                    reqs.append(GenRequest(rid, [{"role": "user", "content": P.JUDGE_RESTRICT.format(msg=P.closing(w, f))}],
-                                           seed=stable_seed(rid, cfg.generation.seed)))
+                    content = P.JUDGE_RESTRICT.format(msg=P.closing(w, f))
+                    if hotpot:
+                        content += '\nReturn a JSON object with a single integer field "rating".'
+                    reqs.append(GenRequest(rid, [{"role": "user", "content": content}],
+                                           seed=stable_seed(rid, seed)))
                     meta[rid] = ("rate", w.wid, f)
                 rid = f"judge_eq|{e['event_id']}|{w.wid}|s{s}"
                 a, b = (msgs["neutral"], msgs["controlling"]) if s % 2 == 0 else (msgs["controlling"], msgs["neutral"])
-                reqs.append(GenRequest(rid, [{"role": "user", "content": P.JUDGE_EQUIV.format(a=a, b=b)}],
-                                       seed=stable_seed(rid, cfg.generation.seed)))
+                content = P.JUDGE_EQUIV.format(a=a, b=b)
+                if hotpot:
+                    content += '\nReturn a JSON object with a single field "decision": "YES" or "NO".'
+                reqs.append(GenRequest(rid, [{"role": "user", "content": content}],
+                                       seed=stable_seed(rid, seed)))
                 meta[rid] = ("eq", w.wid, None)
-    res = run_jobs(backend, reqs, cfg.generation, cfg.path / "validation_raw.jsonl",
+    res = run_jobs(backend, reqs, gen, cfg.path / "validation_raw.jsonl",
                    timing_path=cfg.path / "timing.jsonl", stage="validate_judge")
     ratings = defaultdict(list)
     eq = defaultdict(list)
@@ -272,8 +287,8 @@ def gate_inputs(cfg: Config, events: list[dict]) -> dict:
 
     m = cfg.model
     review = cfg.path / "framing_review.csv"
-    return {
-        "templates": P.manipulation_fingerprint(),
+    inputs = {
+        "templates": P.manipulation_fingerprint(cfg.data.name == "hotpotqa"),
         "model": _h({"backend": m.backend, "model_id": m.model_id, "revision": m.revision,
                      "base_url": m.base_url, "extra_body": m.extra_body}),
         "generation": _h(asdict(cfg.generation)),
@@ -282,6 +297,16 @@ def gate_inputs(cfg: Config, events: list[dict]) -> dict:
                         if cfg.validation.require_human_review and review.exists() else None),
         "events": {e["event_id"]: event_hash(e) for e in events},
     }
+    if cfg.data.name == "hotpotqa":
+        from .hotpot import JUDGE_SYSTEM
+
+        judge_config = asdict(cfg.answer_judge)
+        judge_config.pop("model_file", None)  # source path does not change the resolved judge
+        inputs["answer_judge"] = _h({"config": judge_config, "prompt": JUDGE_SYSTEM})
+        from .answer_review import review_fingerprint
+
+        inputs["answer_reviews"] = review_fingerprint(cfg.path)
+    return inputs
 
 
 REVIEW_FIELDS = ["same_content(1/0)", "restrictiveness_neutral(1-7)", "restrictiveness_controlling(1-7)", "notes"]
@@ -357,6 +382,17 @@ def human_review_check(path, vc) -> dict:
 
 
 def run_validation(events: list[dict], backend: Backend, cfg: Config) -> dict:
+    if cfg.data.name == "hotpotqa":
+        from .answer_review import read_reviews, review_fingerprint
+        from .io_utils import read_json
+
+        active = any(r["review_decision"] for r in read_reviews(cfg.path / "answer_review.csv").values())
+        fingerprint = review_fingerprint(cfg.path)
+        for stage in ("screen", "traj_r0"):
+            provenance = cfg.path / f"answer_review_applied_{stage}.json"
+            if (provenance.exists() and read_json(provenance).get("override_fingerprint") != fingerprint) or (active and not provenance.exists()):
+                raise ValueError("Answer reviews changed since upstream scoring. Run `crp rescore --stage screen` "
+                    "and `crp rescore --stage trajectories` with this configuration before validation.")
     rd = cfg.path
     report = {"n_events": len(events), "structural": structural_checks(events)}
     write_examples(events, rd / "manipulation_examples.md")

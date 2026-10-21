@@ -136,6 +136,13 @@ def glm(v: pd.DataFrame) -> dict:
 
 def analyze(cfg: Config) -> dict:
     rd: Path = cfg.path
+    if cfg.data.name == "hotpotqa":
+        from .answer_review import read_reviews, review_fingerprint
+
+        active = any(r["review_decision"] for r in read_reviews(rd / "answer_review.csv").values())
+        provenance = rd / "answer_review_applied_replay.json"
+        if (provenance.exists() and read_json(provenance).get("override_fingerprint") != review_fingerprint(rd)) or (active and not provenance.exists()):
+            raise SystemExit("Answer reviews changed since replay scoring. Run `crp rescore --stage replay` with this configuration first.")
     ac = cfg.analysis
     df = pd.DataFrame(read_jsonl(rd / "replay_results.jsonl"))
     if df.empty:
@@ -166,6 +173,11 @@ def analyze(cfg: Config) -> dict:
 
     t = add_effects(event_table(v))
     subsets = {"all": t}
+    if "subset" in v:
+        for subtype, group in v.groupby("subset"):
+            subsets[f"question_type_{subtype}"] = t[t.event_id.isin(group.event_id)]
+        out["evidence_and_answer_scores_by_question_type"] = v.groupby("subset")[[
+            "answer_em", "answer_f1", "support_em", "support_f1"]].mean().round(4).to_dict("index")
     for at in ["misleading", "useful_correction", "both_incorrect"]:
         subsets[at] = t[t.argument_type == at]
     if "argument_valid" in v and v.argument_valid.notna().any():

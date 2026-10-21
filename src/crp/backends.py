@@ -88,6 +88,22 @@ class OpenAICompatBackend(Backend):
             return list(ex.map(lambda r: self._one(r, gen), reqs))
 
 
+class CachedOnlyBackend(Backend):
+    """Same cache identity as the configured backend; cannot issue new requests."""
+    def __init__(self, mc):
+        self.mc = mc
+
+    def identity(self):
+        if self.mc.backend == "mock":
+            return {"backend": "mock"}
+        return {"backend": self.mc.backend, "model_id": self.mc.model_id, "base_url": self.mc.base_url,
+                "extra_body": self.mc.extra_body}
+
+    def generate(self, reqs, gen):
+        raise RuntimeError(f"Rescore requires {len(reqs)} uncached requests (e.g. {reqs[0].request_id}). "
+            "No API calls were made. Run the corresponding normal stage to generate missing responses.")
+
+
 class MockBackend(Backend):
     """Scripted pseudo-agent for testing the pipeline without a GPU.
 

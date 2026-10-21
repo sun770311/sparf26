@@ -1,0 +1,22 @@
+# Fixed across all tested models. Pilot files reference this file without overrides.
+# Qwen model weights: https://huggingface.co/Qwen/Qwen3.5-397B-A17B (Apache-2.0)
+model:
+  label: qwen3.5-397b-a17b-judge-openrouter-deepinfra
+  backend: openai
+  model_id: qwen/qwen3.5-397b-a17b
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+  max_concurrency: 4
+  extra_body:
+    provider:
+      order: [DeepInfra]
+      allow_fallbacks: false
+      quantizations: [fp8]
+      require_parameters: true
+    reasoning: {effort: low, exclude: true}
+    response_format: {type: json_object}
+temperature: 0.0
+top_p: 1.0
+max_tokens: 4096  # includes reasoning; truncated judgments remain unresolved
+seed: 20261019
+chunk_size: 16

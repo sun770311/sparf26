@@ -184,6 +184,178 @@ auth, and endpoint errors (401/402/403/404) stop the run immediately. Progress p
 
 ## Running a pilot
 
+### HotpotQA pilot (Llama, six question groups)
+
+The tested model remains Llama 3.1 8B on CoreWeave at bf16. HotpotQA uses the **distractor setting**:
+all agents receive the same ten paragraphs, in the dataset's original order, with exact titles and
+zero-based sentence indices. Gold answers and supporting-fact labels are kept out of agent prompts.
+
+The pilot covers six experimental subtypes (HotpotQA itself labels only bridge/comparison):
+
+| Group | Example pattern |
+|---|---|
+| `date_numerical_comparison` | Which of A and B opened earlier or is taller? |
+| `bridge_attribute` | In which city was the director of X born? |
+| `bridge_person_organization` | Who founded the company that produced X? |
+| `yes_no_comparison` | Are A and B from the same country? |
+| `shared_attribute` | What nationality do A and B share? |
+| `multi_constraint_entity` | Which actor appeared in X and directed Y? |
+
+A fixed **Qwen3.5-397B-A17B** judge (`qwen/qwen3.5-397b-a17b`) is configured in
+`configs/hotpot_judge.yaml`. Its weights are published under Apache 2.0. The configuration pins DeepInfra
+at fp8 without provider fallback, uses reasoning with low effort, temperature 0, and a 4,096-token
+completion budget including reasoning. This is separate from Llama's generation settings. The same
+shared file must be referenced by every future HotpotQA pilot; per-pilot overrides alongside the shared
+file are rejected. Judge identity, settings, prompts, and seeds are recorded in caches and resolved run
+snapshots. Changing the tested model never changes the judge. Hosted inference is not guaranteed bitwise
+deterministic, and a larger judge still needs calibration and review.
+
+The completed curation is frozen in **`data/hotpot_curated/v1/`**. It contains 5,422 eligible questions
+from 7,345 candidates, all parsed decisions and raw responses, the original dataset/configuration manifests,
+the curation prompt, and a checksum manifest. This directory is independent of run directories and is ignored
+by Git because it contains large dataset files. Keep a separate backup if moving to another machine.
+
+`data.curated_dir: data/hotpot_curated/v1` in the pilot configuration makes both `curate` and `feasibility`
+reuse this pool with **zero curation model calls**. The loader verifies file checksums, candidate question/context
+content, and fixed judge identity/settings; mismatch or missing files produces an error rather than silently
+repeating paid curation. Each run receives its own selected-question/decision views and a reference to the
+shared manifest. Raw curation responses remain centralized. Model-specific screening and answer judging still
+run separately. Future model pilots should retain the same `data.curated_dir` and shared judge configuration.
+
+To freeze a *new* complete curation version (not needed for the existing v1):
+
+```bash
+python scripts/freeze_hotpot.py --source runs/<completed_curation> --destination data/hotpot_curated/v2
+```
+
+The exporter refuses to overwrite an existing version and verifies that every candidate has a matching
+successful cached judge response and that every eligible question is included before any per-group sampling.
+For a fresh curation rather than reuse, set `data.curated_dir: null` in a new run configuration.
+
+From the repository root, in a terminal with `OPENROUTER_API_KEY` set:
+
+```bash
+pip install -e ".[dev]"
+python scripts/prepare_hotpot.py
+crp prepare --config configs/pilot_hotpot_llama.yaml
+caffeinate -i crp curate --config configs/pilot_hotpot_llama.yaml
+```
+
+`prepare` makes no model calls. It saves the full candidate pool, rather than guessing subtypes from
+keywords. For a fresh curation (`curated_dir: null`), `curate` uses the fixed judge to assign each question exactly one group and audit gold-answer
+support, ambiguity, and apparent dependence on both relevant paragraphs. It uses all ten paragraphs so
+competing distractor entities can be detected. For overlapping questions, classification precedence is
+yes/no, shared attribute, multi-constraint, numerical comparison, person/organization bridge, attribute bridge.
+Questions outside the six groups are labeled `other`. Duration/lifespan calculations are outside the numerical
+comparison group. False, uncertain, malformed, or truncated quality decisions are withheld. Gold answers
+are never silently repaired. These checks are evidence-dependency assessments, not proof of internal multi-hop
+reasoning; review the decisions and a sample of excluded items.
+
+The development set has 7,405 items; the ten-paragraph requirement excludes 60 before curation.
+The actual six-group counts will be in `curation_summary.json` after judging. With `data.per_subset: null`,
+all eligible curated questions proceed to screening. A positive integer caps each group independently;
+small groups contribute all available eligible items, and their actual counts are reported. Each question
+appears in only one group. `data.n_screen` caps the candidate pool *before* curation; use 7,405 to cover the
+full development set. The frozen v1 curation supplies the classifications; tested-model generations are separate.
+
+Inspect `runs/pilot_hotpot_llama/curation_summary.json`, `curation_decisions.jsonl`, and
+`hotpot_item_review.csv`, then start screening and event selection:
+
+```bash
+caffeinate -i crp feasibility --config configs/pilot_hotpot_llama.yaml
+```
+
+This reuses the shared curation, makes **10 screening generations per curated question**, then three
+independent agent generations per question in the retained 20–80% difficulty window, plus answer-equivalence
+judge calls. At most 73,450 screening calls are possible before curation exclusions; the actual count is
+usually smaller. It stops before validation and replay. `caffeinate -i` prevents idle system sleep while
+the process runs; keep the Mac connected to power and its lid open. Stopping and rerunning the same command
+reuses matching cached batches. Do not change a partially completed run's design.
+
+Responses contain `answer`, `supporting_facts`, and `reasoning`. Exact normalized matches, opposite yes/no
+polarity, and distinct explicit years are resolved deterministically. Other distinct answers are compared
+pairwise by the fixed judge using only the question, context, and two answers. Agent identities, rationales,
+gold labels, and conditions are withheld from these equivalence calls. The prompt explicitly distinguishes
+intermediate entities from requested attributes and exact dates from incomplete years. Uncertain or
+inconsistent equivalence clusters are withheld, not silently counted as wrong answers. Subtype classification,
+gold-answer checking, and equivalence judging are separate tasks with separate artifacts.
+
+Uncertain or inconsistent answer-equivalence decisions can be adjudicated in the per-run
+`answer_review.csv`. It is created after answer judging; existing saved judgments can also be exported
+without model calls:
+
+```bash
+crp review-answers --config configs/pilot_hotpot_llama.yaml
+```
+
+Wait for the active generation/judging stage to finish before editing or rescoring its review sheet.
+
+Filter `needs_review=1`. Read the question, full context, two answers, and original judge reason. Edit only
+`review_decision` (`SAME`, `DIFFERENT`, or `UNCERTAIN`), `review_reason` (required for a decision), and
+optionally `reviewer`. Blank decisions retain the original judgment. All pairs are included so definite
+judge mistakes can also be corrected. Decisions are tied to the item, context, gold answer, and answer-pair
+identity; they do not automatically transfer to changed questions. Re-exporting preserves decisions.
+Original judge decisions remain in the JSONL alongside effective decisions and override provenance.
+An override does not waive the consistency checks: contradictory equivalence clusters remain ambiguous.
+
+Apply reviews to saved generations in order:
+
+```bash
+crp rescore --config configs/pilot_hotpot_llama.yaml --stage screen
+crp rescore --config configs/pilot_hotpot_llama.yaml --stage trajectories
+```
+
+These commands cannot issue API calls. If revised screening admits new questions with no cached agent
+responses, run the normal `trajectories` stage and then `events` to obtain and select those responses.
+Successful trajectory rescoring automatically refreshes event selection and its audit sheet. Audit decisions
+carry over only for unchanged event content/labels; changed or new rows require review, and previous sheets
+are backed up. Revalidate before generating further replay responses. If replay has already completed,
+apply reviews to its saved responses and then recompute analysis:
+
+```bash
+crp rescore --config configs/pilot_hotpot_llama.yaml --stage replay
+crp analyze --config configs/pilot_hotpot_llama.yaml
+```
+
+Missing cached replay responses also stop rescoring without making requests. New or changed event sets
+require normal validation and replay. Active review edits invalidate the validation fingerprint; validation
+also checks that upstream scoring has applied the current reviews. Review affects per-run answer scoring,
+not the frozen shared curation. Curation-quality overrides remain a separate, unimplemented workflow.
+
+The same fixed Qwen model judges framing restrictiveness/equivalence during validation. The tested Llama
+model performs the disclosure-comprehension check, since that check measures the recipient's understanding.
+Read `hotpot_report.md` for selection and disagreement yields across all six groups; after replay,
+`analysis_report.md` also reports framing/disclosure contrasts separately by group. Standard answer EM/token
+F1 and supporting-fact EM/F1 are saved separately from judge-assisted correctness. Citation overlap does not
+establish reasoning validity. All raw judgments and decision reasons are retained for audit.
+
+After reviewing the items/events, continue through the existing validation gate:
+
+```bash
+crp events --config configs/pilot_hotpot_llama.yaml
+caffeinate -i crp validate --config configs/pilot_hotpot_llama.yaml
+# Complete events_audit.csv and the generated framing_review.csv.
+caffeinate -i crp validate --config configs/pilot_hotpot_llama.yaml
+caffeinate -i crp replay --config configs/pilot_hotpot_llama.yaml --require-audit
+crp analyze --config configs/pilot_hotpot_llama.yaml
+```
+
+Setting `exclude=1` in `hotpot_item_review.csv` removes the item from event selection and replay loading.
+Review annotations survive reruns. Replay preserves the peer answer, explanation, and sentence references
+verbatim across framing conditions. The existing 18 conditions, persona, and counterargument wordings are
+retained. HotpotQA uses independent round 0 (`max_rounds: 0`), with a 600-token agent response limit.
+Replay refuses a stale validation report if the resolved judge model/settings or equivalence prompt changes.
+For future tested models, copy the pilot YAML, change only the tested `model` block and `run_dir`, and keep
+`answer_judge.model_file: hotpot_judge.yaml`.
+
+Sources: [HotpotQA paper](https://arxiv.org/abs/1809.09600),
+[dataset website](https://hotpotqa.github.io/),
+[official evaluator](https://github.com/hotpotqa/hotpot/blob/master/hotpot_evaluate_v1.py),
+[Qwen model card and weights](https://huggingface.co/Qwen/Qwen3.5-397B-A17B),
+[OpenRouter model and providers](https://openrouter.ai/qwen/qwen3.5-397b-a17b).
+
+### ARC pilots
+
 **New model (full run):** copy one of the `configs/pilot_*.yaml` files, set `run_dir`, `label`,
 `model_id`, and the provider, then:
 
@@ -639,4 +811,4 @@ annotations/      audit and wording ratings: pilot_llama/, pilot_gemma/, pilot_q
 results/          summary reports: pilot_llama/, pilot_gemma/, pilot_qwen/
 ```
 
-Run directories (`runs/`) are excluded from git because they hold large model outputs. 
+Run directories (`runs/`) are excluded from git because they hold large model outputs.
