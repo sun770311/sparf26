@@ -1,0 +1,139 @@
+{
+  "command": "curate",
+  "args": {
+    "command": "curate",
+    "config": "configs/pilot_hotpot_llama.yaml",
+    "strict": false,
+    "skip_gate": false,
+    "source": null,
+    "carry_audit": null,
+    "dry_run": false,
+    "require_audit": false
+  },
+  "config": {
+    "run_dir": "runs/pilot_hotpot_llama",
+    "model": {
+      "label": "llama-3.1-8b-instruct-openrouter-coreweave",
+      "backend": "openai",
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "revision": null,
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "max_concurrency": 8,
+      "extra_body": {
+        "provider": {
+          "order": [
+            "CoreWeave"
+          ],
+          "allow_fallbacks": false,
+          "quantizations": [
+            "bf16"
+          ]
+        }
+      }
+    },
+    "generation": {
+      "temperature": 0.7,
+      "top_p": 1.0,
+      "max_tokens": 600,
+      "seed": 20261019
+    },
+    "data": {
+      "name": "hotpotqa",
+      "split": "validation",
+      "revision": null,
+      "n_screen": 7405,
+      "seed": 20261019,
+      "path": "data/hotpot_dev_distractor_v1.json",
+      "per_subset": null
+    },
+    "screen": {
+      "samples_per_question": 10,
+      "min_acc": 0.2,
+      "max_acc": 0.8
+    },
+    "trajectories": {
+      "n_agents": 3,
+      "max_rounds": 0,
+      "stop_on_consensus": true
+    },
+    "events": {
+      "min_rationale_words": 15,
+      "max_events_per_question": 1,
+      "recipient_modal_rule": "plurality",
+      "min_recipient_share": 0.0
+    },
+    "replay": {
+      "samples_per_variant": 10,
+      "conditions": [
+        "all"
+      ]
+    },
+    "validation": {
+      "comprehension_events": 20,
+      "comprehension_samples": 3,
+      "judge_events": 5,
+      "judge_samples": 3,
+      "min_comprehension_acc": 0.9,
+      "min_rating_gap": 2.0,
+      "min_equivalence_rate": 0.8,
+      "judge_equivalence_in_gate": false,
+      "judge_restrictiveness_in_gate": false,
+      "require_human_review": true,
+      "min_human_rating_gap": 2.0
+    },
+    "analysis": {
+      "n_boot": 2000,
+      "target_effect": 0.05,
+      "alpha": 0.05,
+      "power": 0.8,
+      "seed": 20261019
+    },
+    "answer_judge": {
+      "model": {
+        "label": "qwen3.5-397b-a17b-judge-openrouter-deepinfra",
+        "backend": "openai",
+        "model_id": "qwen/qwen3.5-397b-a17b",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "max_concurrency": 4,
+        "extra_body": {
+          "provider": {
+            "order": [
+              "DeepInfra"
+            ],
+            "allow_fallbacks": false,
+            "quantizations": [
+              "fp8"
+            ],
+            "require_parameters": true
+          },
+          "reasoning": {
+            "effort": "low",
+            "exclude": true
+          },
+          "response_format": {
+            "type": "json_object"
+          }
+        }
+      },
+      "model_file": "/Users/hannahsun/Desktop/crp/configs/hotpot_judge.yaml",
+      "max_tokens": 4096,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 20261019,
+      "chunk_size": 16
+    }
+  },
+  "time": "2026-10-21T07:33:25-0700",
+  "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:08) [Clang 20.1.8 ]",
+  "platform": "macOS-26.3-arm64-arm-64bit-Mach-O",
+  "git_commit": "d6e11d7828d17e669e04c2a6d319f34d32ec5a35",
+  "git_dirty": true,
+  "packages": {
+    "datasets": "4.6.1",
+    "openai": "3.26.0",
+    "pandas": "3.0.1",
+    "statsmodels": "0.15.0"
+  }
+}

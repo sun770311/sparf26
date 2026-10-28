@@ -1,0 +1,7 @@
+{
+  "source_url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/main/distractor/validation-00000-of-00001.parquet",
+  "source_sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+  "normalized_sha256": "0c6722fabb720c43a11f2248e3d58bff7ccf7a9b2112a02c251c4f72b3b170b5",
+  "n_questions": 7405,
+  "license": "CC BY-SA 4.0"
+}

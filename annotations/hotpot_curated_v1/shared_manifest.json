@@ -1,0 +1,59 @@
+{
+  "format_version": 1,
+  "source_run": "/Users/hannahsun/Desktop/crp/runs/pilot_hotpot_llama",
+  "n_candidates": 7345,
+  "n_eligible": 5422,
+  "judge": {
+    "backend": "openai",
+    "model_id": "qwen/qwen3.5-397b-a17b",
+    "base_url": "https://openrouter.ai/api/v1",
+    "extra_body": {
+      "provider": {
+        "order": [
+          "DeepInfra"
+        ],
+        "allow_fallbacks": false,
+        "quantizations": [
+          "fp8"
+        ],
+        "require_parameters": true
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "judge_generation": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 4096,
+    "seed": 20261019
+  },
+  "n_available_by_subset": {
+    "date_numerical_comparison": 474,
+    "bridge_attribute": 2118,
+    "bridge_person_organization": 830,
+    "yes_no_comparison": 364,
+    "shared_attribute": 297,
+    "multi_constraint_entity": 1339
+  },
+  "files": {
+    "candidate_items.jsonl": "7a8fb7137d03084bfacdbeb80dcd4ce4da1a32292795d1d0b6486a08840495ea",
+    "manifest_curate_20261020-180450.json": "5fa853601b93aa7a503fae8edde093ff079097c43789733db44ddfaa79c61f3c",
+    "manifest_curate_20261020-210046.json": "2b6741b51a719e40079ca62b39db68510a459dd2e0c32a697f1686cf18a7351f",
+    "curated_items.jsonl": "2fd7bbed6ec5bcc0045a7aee1690ecf4e377d20a44b41a092b678fb36735f6cb",
+    "curation_raw.jsonl": "4318e1d5beceda851298f4feabbd4ac7931894bdc6951c65c7cbc2e453f25105",
+    "manifest_curate_20261021-073325.json": "203d7462f0b2815851db5ef3ea9aae0f05f58cd24cc7af2ff447e46b12a7fd73",
+    "config.yaml": "4704830849dd19097039c634c24ee8eb32c7687e5f247b5a4426a466db995f4d",
+    "manifest_curate_20261020-102225.json": "19dfe9ddd052da9c5d5af3f8562aaf7baedb78c6a8e4f49211dcded2da162712",
+    "curation_summary.json": "0f4ad8c266061dce5641b1d1deaef7cd32e68347f4dd7dfdc34b1192aeee239b",
+    "curation_decisions.jsonl": "c3cad54481e01eff74df3dc1780e28412c3afbc716e28ed57afa5ebbe598701b",
+    "manifest_curate_20261019-225314.json": "f8099b7cf322b9aa0d60de9a26118d115b3ade09b87d8e17567aba9776291de4",
+    "curation_prompt.txt": "b240fe58daf38bae3007adc46330a1bec699d567cbf20d86b0f434ba79f80ece",
+    "dataset_manifest.json": "41e161af9175a2df1bc22dba25ea47419e35cacf6dbc14438c8475a48b106cee"
+  }
+}

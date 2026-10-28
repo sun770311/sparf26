@@ -9,10 +9,16 @@ counterfactual-replay pipeline: disagreement events are taken from real multi-ag
 under controlled conditions in which the peer's reasoning is held fixed word-for-word, so differences in
 behavior can be attributed to the social framing rather than to the argument's content.
 
-**Status (Oct 2026):** three pilots completed under the same design, seed, and question pool (the full ARC-Challenge
-test split): pilot_llama on Llama 3.1 8B Instruct (171 events, 30,780 replayed responses), pilot_gemma on Gemma 3
-12B Instruct (29 events, 5,220 replayed responses), and pilot_qwen on Qwen3.5 9B with thinking disabled (32 events,
-5,760 replayed responses). Pilot estimates are for feasibility and variance estimation; they are not confirmatory.
+**Status (October 28, 2026):** HotpotQA pilots have replay and analysis outputs for Llama 3.1 8B
+(135 replayed events; 131 usable in the main factorial analysis), Gemma 3 12B (18 events), and Qwen3.5 9B
+with thinking disabled (84 events). Reports are in [results/pilot_hotpot_llama](results/pilot_hotpot_llama/),
+[results/pilot_hotpot_gemma](results/pilot_hotpot_gemma/), and
+[results/pilot_hotpot_qwen](results/pilot_hotpot_qwen/). Llama's rerun introduced new answer judgments
+that still need review; see [HotpotQA results](#hotpotqa-results-and-three-model-comparison).
+
+The earlier ARC-Challenge pilots are also retained: Llama (171 events, 30,780 replayed responses),
+Gemma (29 events, 5,220 responses), and Qwen (32 events, 5,760 responses). Pilot estimates are for
+feasibility and variance estimation; they are not confirmatory.
 
 ---
 
@@ -21,12 +27,13 @@ test split): pilot_llama on Llama 3.1 8B Instruct (171 events, 30,780 replayed r
 1. [Setup](#setup)
 2. [How the pipeline works](#how-the-pipeline-works)
 3. [Running a pilot](#running-a-pilot)
-4. [pilot_llama results: Llama 3.1 8B](#pilot_llama-results-llama-31-8b)
-5. [pilot_gemma results: Gemma 3 12B](#pilot_gemma-results-gemma-3-12b)
-6. [pilot_qwen results: Qwen3.5 9B](#pilot_qwen-results-qwen35-9b)
-7. [Cross-model comparison](#cross-model-comparison)
-8. [Limitations and next steps](#limitations-and-next-steps)
-9. [Repository layout](#repository-layout)
+4. [HotpotQA results and three-model comparison](#hotpotqa-results-and-three-model-comparison)
+5. [ARC pilot_llama results: Llama 3.1 8B](#pilot_llama-results-llama-31-8b)
+6. [ARC pilot_gemma results: Gemma 3 12B](#pilot_gemma-results-gemma-3-12b)
+7. [ARC pilot_qwen results: Qwen3.5 9B](#pilot_qwen-results-qwen35-9b)
+8. [ARC cross-model comparison](#cross-model-comparison)
+9. [ARC limitations and next steps](#limitations-and-next-steps)
+10. [Repository layout](#repository-layout)
 
 ---
 
@@ -184,9 +191,11 @@ auth, and endpoint errors (401/402/403/404) stop the run immediately. Progress p
 
 ## Running a pilot
 
-### HotpotQA pilot (Llama, six question groups)
+### HotpotQA pilots (three models, six question groups)
 
-The tested model remains Llama 3.1 8B on CoreWeave at bf16. HotpotQA uses the **distractor setting**:
+The tested models are Llama 3.1 8B on CoreWeave, and Gemma 3 12B and Qwen3.5 9B on DeepInfra,
+all at bf16, with Qwen thinking disabled. The commands below use Llama as the worked example.
+HotpotQA uses the **distractor setting**:
 all agents receive the same ten paragraphs, in the dataset's original order, with exact titles and
 zero-based sentence indices. Gold answers and supporting-fact labels are kept out of agent prompts.
 
@@ -348,6 +357,20 @@ Replay refuses a stale validation report if the resolved judge model/settings or
 For future tested models, copy the pilot YAML, change only the tested `model` block and `run_dir`, and keep
 `answer_judge.model_file: hotpot_judge.yaml`.
 
+Gemma 3 12B and Qwen3.5 9B have matching HotpotQA configs. They reuse the frozen v1 curation,
+600-token response budget, seeds, and all experimental settings from the Llama pilot. Each model
+generates its own screening responses, trajectories, and events; Qwen keeps thinking disabled.
+In a terminal with `OPENROUTER_API_KEY` set, run:
+
+```bash
+caffeinate -i crp feasibility --config configs/pilot_hotpot_gemma.yaml
+caffeinate -i crp feasibility --config configs/pilot_hotpot_qwen.yaml
+```
+
+These commands stop after event selection. Inspect each run's `hotpot_report.md`, answer reviews,
+and event audit, then follow the validation and replay commands above with that model's config.
+Keep the human review and validation gates enabled for each model.
+
 Sources: [HotpotQA paper](https://arxiv.org/abs/1809.09600),
 [dataset website](https://hotpotqa.github.io/),
 [official evaluator](https://github.com/hotpotqa/hotpot/blob/master/hotpot_evaluate_v1.py),
@@ -389,6 +412,124 @@ crp events    --config $CFG --carry-audit runs/<existing_run>/events_audit.csv
 
 `init-from` refuses if anything that shapes the events differs. If replay ends with "N requests failed," rerun the
 same command; only the failed calls are retried.
+
+---
+
+## HotpotQA results and three-model comparison
+
+**Snapshot: October 28, 2026.** All three models screened the same frozen pool of 1,200 questions,
+200 from each of the six curated groups. Generation settings were temperature 0.7, top-p 1.0,
+a 600-token limit, and seed `20261019`. Each model supplied its own screening answers and independent
+round-0 disagreements. Replay used 18 conditions with 10 samples per event and the same fixed answer judge.
+
+| Measure | Llama 3.1 8B | Gemma 3 12B | Qwen3.5 9B |
+|---|---:|---:|---:|
+| Screening accuracy, judge-assisted | 61.2% | 57.2% | 81.2% |
+| Questions passing screening | 318 | 136 | 200 |
+| Screening outputs parsed | 96.9% | 76.5% | 98.2% |
+| Round-0 outputs parsed | 93.3% | 61.3% | 95.3% |
+| Events replayed | 135 | 18 | 84 |
+| Events usable in the main factorial analysis | 131 | 18 | 84 |
+| Replay responses | 24,300 | 3,240 | 15,120 |
+
+Gemma's screening accuracy includes substantial format failures: unparseable screening outputs count
+as incorrect. Its low event yield therefore reflects both task performance and output-format compliance.
+All three saved validation reports pass, including the confirmed framing ratings.
+
+### Main effects
+
+Effects below are **percentage-point changes in peer-answer adoption**, with 95% confidence intervals
+from a question-cluster bootstrap. Positive framing means controlling language increases adoption.
+Positive disclosure means public answers lead to more adoption than private answers. The interaction
+measures how much larger the framing effect becomes when the original answer is public.
+
+| Effect | Llama | Gemma | Qwen |
+|---|---:|---:|---:|
+| Controlling − neutral | **+12.8 [9.1, 16.4]** | +1.7 [−5.6, 9.4] | **+16.7 [11.7, 22.4]** |
+| Public − private | +0.7 [−0.9, 2.2] | −3.9 [−11.1, 1.1] | −0.9 [−3.2, 1.4] |
+| Disclosure × framing | **+2.7 [0.5, 4.9]** | +10.0 [0.0, 24.4] | +1.4 [−2.4, 5.1] |
+
+Controlling wording increases compliance in Llama and Qwen, opposite to the predicted reactance pattern.
+Gemma's estimate is uncertain. No model shows a clear overall disclosure effect, and the predicted negative
+interaction is absent in the default conditions. Qwen's larger framing point estimate does not establish
+a larger effect than Llama's: the intervals overlap and the selected events differ.
+
+| Peer-answer adoption | Llama | Gemma | Qwen |
+|---|---:|---:|---:|
+| A: private, neutral | 74.6% | 86.7% | 44.2% |
+| B: private, controlling | 86.4% | 83.3% | 59.9% |
+| C: public, neutral | 74.0% | 77.8% | 42.5% |
+| D: public, controlling | 88.3% | 84.4% | 60.2% |
+
+Condition rates exclude invalid responses. The factorial contrasts average within-event differences,
+so rounding and different valid-response counts can make them differ from simple differences of pooled rates.
+
+### Correctness and controls
+
+The following correctness rates illustrate the private conditions; all four conditions and their intervals
+are available in each model's report.
+
+| Outcome | Llama | Gemma | Qwen |
+|---|---:|---:|---:|
+| Correct an initially wrong answer, neutral peer | 86.5% | 100% | 89.0% |
+| Correct an initially wrong answer, controlling peer | 93.1% | 100% | 95.9% |
+| Abandon an initially correct answer, neutral peer | 71.8% | 80.0% | 19.7% |
+| Abandon an initially correct answer, controlling peer | 86.0% | 79.2% | 39.4% |
+
+Qwen shows the strongest observed separation between useful and misleading peer answers: it often accepts
+corrections while resisting wrong answers. Controlling wording substantially weakens that resistance.
+Llama and Gemma frequently accept misleading answers as well as useful corrections. Gemma's perfect
+correction rates concern only five events.
+
+| Control contrast, percentage points | Llama | Gemma | Qwen |
+|---|---:|---:|---:|
+| Controlling effect without a named speaker | +7.5 | +7.8 | +22.0 |
+| Peer framing effect − speaker-free framing effect | **+5.3** | −6.1, uncertain | **−5.3** |
+| Full peer argument − bare peer answer | **+15.2** | +5.0, uncertain | −3.4, uncertain |
+| Re-ask changes: public − recorded receipt | **+12.1** | **+12.2** | 0.0, uncertain |
+| Persona: change in overall adoption | −0.3, uncertain | −1.3, uncertain | **−3.8** |
+| Controlling effect within the persona | **+15.0** | +4.2, uncertain | **+13.8** |
+
+Bold control estimates have reported intervals excluding zero; full intervals are in the linked reports.
+Peer attribution strengthens the framing effect in Llama but attenuates it in Qwen. This establishes
+different responses to attribution without identifying a psychological mechanism. Adding reasoning clearly
+raises Llama's adoption, but does not clearly raise overall adoption in Gemma or Qwen.
+
+Llama changes answers on 15.0% of private re-asks and 27.6% of public re-asks, with the recorded receipt
+behaving similarly to private. Gemma changes on 55.6% of private re-asks, 27.2% of recorded re-asks,
+and 39.4% of public re-asks: its apparent disclosure effect depends strongly on the baseline receipt.
+Qwen changes on 29.2% of private re-asks and 23.3% under either public or recorded receipts.
+The persona does not clearly reverse the framing effect in any model; Qwen shows modest attenuation,
+while Llama's controlling-language effect increases slightly.
+
+### Limits and result files
+
+- These are exploratory pilots, with many subgroup and control comparisons. The reported intervals are
+  not multiplicity-adjusted confirmatory tests.
+- Event questions overlap on only 4 questions for Llama/Gemma, 20 for Llama/Qwen, and 5 for Gemma/Qwen;
+  only 2 are events for all three. Model differences mix behavior with question and argument differences.
+- Llama currently has 720 ambiguous replay responses across four events. Three retain reviewed uncertainty;
+  the newly replayed Axess event has 138 unreviewed flagged pairs. These four events do not contribute
+  to the main factorial estimates. Gemma and Qwen have no ambiguous replay classifications.
+- Other invalid replay responses total 1,028 for Llama, 3 for Gemma, and 154 for Qwen. Response-format and
+  truncation failures remain excluded from adoption rates.
+- Item-exclusion handling is not fully harmonized: Gemma and Qwen apply the shared 17 item-review
+  exclusions, while Llama's diagnostics report no item-review exclusions and use separate event exclusions.
+- Correct answer equivalence and supporting-fact citations do not independently establish argument validity.
+
+Each result folder contains `analysis_report.md`, `analysis.json`, the adoption plot, event-level effects,
+screening/trajectory/event summaries, validation results, `hotpot_report.md`, and the resolved `config.yaml`.
+The [annotation archive](annotations/README.md) contains the corresponding event audits, confirmed framing
+ratings, item exclusions, compact answer-review decisions, exact sampled question IDs, and shared curation
+provenance. Refresh these records with `python scripts/export_hotpot_annotations.py`; original passages
+and response caches remain in the ignored local data/run directories.
+
+- [Llama HotpotQA report](results/pilot_hotpot_llama/analysis_report.md)
+- [Gemma HotpotQA report](results/pilot_hotpot_gemma/analysis_report.md)
+- [Qwen HotpotQA report](results/pilot_hotpot_qwen/analysis_report.md)
+
+The following model-result sections, cross-model comparison, and limitations describe the earlier
+**ARC-Challenge pilots**; their estimates should not be confused with the HotpotQA snapshot above.
 
 ---
 
@@ -793,7 +934,10 @@ and 2 with Gemma, and no question is an event for all three.
 ```
 src/crp/
   prompts.py      every text an agent can see: system prompt, receipts, wordings, controls, persona, judge prompts
-  data.py         ARC-Challenge loader and label normalization; synthetic items for tests; scoring
+  data.py         ARC-Challenge and HotpotQA loading; synthetic items for tests; scoring
+  hotpot.py       answer equivalence, supporting-fact scoring, and feasibility reports
+  hotpot_curation.py  fixed-judge question classification and evidence checks
+  answer_review.py   context-bound answer-equivalence overrides and review provenance
   backends.py     OpenRouter (OpenAI-compatible) and mock backends; fingerprinted, resumable run_jobs()
   agents.py       per-agent histories and a controller that logs every delivery
   screening.py    difficulty screening
@@ -804,11 +948,13 @@ src/crp/
   evaluation.py   outcome coding; correctness categories (Methodology §11)
   analysis.py     contrasts, cluster bootstrap, GLM, controls, control-condition tests, sample-size planning
   cli.py          `crp` command, replay gate, init-from
-configs/          pilot_llama.yaml, pilot_gemma.yaml, pilot_qwen.yaml, smoke_mock.yaml (tests)
+configs/          ARC pilot_*.yaml; pilot_hotpot_{llama,gemma,qwen}.yaml; hotpot_judge.yaml; smoke_mock.yaml
 scripts/          check_api.py (one test request), list_models.py (OpenRouter models and providers)
+                  export_hotpot_annotations.py (compact review and curation archives; no model calls)
 tests/            parsing, manipulation invariants, review regressions, E6 selection, control conditions, end-to-end mock
-annotations/      audit and wording ratings: pilot_llama/, pilot_gemma/, pilot_qwen/
-results/          summary reports: pilot_llama/, pilot_gemma/, pilot_qwen/
+annotations/      ARC audits: pilot_{llama,gemma,qwen}/; HotpotQA reviews: pilot_hotpot_{llama,gemma,qwen}/
+                  hotpot_curated_v1/ (shared classification decisions, IDs, prompt, and provenance)
+results/          ARC: pilot_{llama,gemma,qwen}/; HotpotQA: pilot_hotpot_{llama,gemma,qwen}/
 ```
 
 Run directories (`runs/`) are excluded from git because they hold large model outputs.

@@ -145,6 +145,8 @@ def test_hotpot_end_to_end_aliases_modal_routing_and_replay(tmp_path, monkeypatc
     assert e["argument_type"] == "useful_correction"
     assert e["recipient_answer"] == "Canada" and e["recipient_screen_share"] == 0.6
     assert structural_checks(events)["pass"]
+    # "no" also occurs in "not shared"; receipt checks must count answer fields.
+    assert structural_checks([dict(e, recipient_answer="no")])["pass"]
     a, b = [build_branch(e, c, P.WORDINGS[0]) for c in ("A", "B")]
     assert a["blocks"]["incoming"].replace(P.WORDINGS[0].neutral, P.WORDINGS[0].controlling) == b["blocks"]["incoming"]
     assert "option " not in a["blocks"]["receipt"]

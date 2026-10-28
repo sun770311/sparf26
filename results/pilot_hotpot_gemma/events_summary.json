@@ -1,0 +1,71 @@
+{
+  "n_trajectories": 136,
+  "n_events": 18,
+  "selection_rule": {
+    "recipient_modal_rule": "plurality",
+    "min_recipient_share": 0.0
+  },
+  "by_argument_type": {
+    "useful_correction": 5,
+    "misleading": 12,
+    "both_incorrect": 1
+  },
+  "rejection_reasons(pair-level)": {
+    "E2_no_disagreement": 268,
+    "E6_recipient_not_modal": 14,
+    "E1_recipient_unparsed": 306,
+    "E2_peer_unparsed": 306,
+    "E3_rationale_too_short": 306
+  },
+  "items_excluded_by_review": [
+    "5a7326cb5542994cef4bc47f",
+    "5a831af855429954d2e2ec1e",
+    "5a8be7735542997f31a41df2",
+    "5a8dd13055429917b4a5bcba",
+    "5ab29bdc554299545a2cf9d1",
+    "5ab5e8935542997d4ad1f23b",
+    "5ab720685542993667793f44",
+    "5ab8337a55429919ba4e225f",
+    "5ab98d70554299753720f82f",
+    "5abaf4535542996cc5e49f35",
+    "5abec66b5542997ec76fd360",
+    "5adc2b6255429947ff173901",
+    "5add95035542990dbb2f7e77",
+    "5addf3d65542990dbb2f7f0e",
+    "5adf3feb5542993a75d2644c",
+    "5ae4dd0955429960a22e0201",
+    "5ae7db435542993210983f9a"
+  ],
+  "by_subset": {
+    "date_numerical_comparison": {
+      "useful_correction": 1,
+      "misleading": 1,
+      "both_incorrect": 0
+    },
+    "bridge_attribute": {
+      "useful_correction": 1,
+      "misleading": 3,
+      "both_incorrect": 0
+    },
+    "bridge_person_organization": {
+      "useful_correction": 1,
+      "misleading": 4,
+      "both_incorrect": 0
+    },
+    "yes_no_comparison": {
+      "useful_correction": 0,
+      "misleading": 1,
+      "both_incorrect": 0
+    },
+    "shared_attribute": {
+      "useful_correction": 1,
+      "misleading": 1,
+      "both_incorrect": 1
+    },
+    "multi_constraint_entity": {
+      "useful_correction": 1,
+      "misleading": 2,
+      "both_incorrect": 0
+    }
+  }
+}

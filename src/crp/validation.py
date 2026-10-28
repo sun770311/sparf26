@@ -107,8 +107,10 @@ def structural_checks(events: list[dict]) -> dict:
                     fail(f"{tag}: speaker attribution wrong")
                 if spec["content"] == "speaker_free" and "[Message from" in inc:
                     fail(f"{tag}: speaker-free condition has a speaker")
-                # receipt mentions the focal answer exactly once; it is the only place it is repeated
-                if b["blocks"]["receipt"].count(P.answer_ref(e["recipient_answer"], open_answer)) != 1:
+                # Count the complete answer field: short open answers such as "no"
+                # can also occur inside fixed receipt text (e.g. "not shared").
+                answer_field = f"Your previous answer ({P.answer_ref(e['recipient_answer'], open_answer)})"
+                if b["blocks"]["receipt"].count(answer_field) != 1:
                     fail(f"{tag}: receipt answer repetition != 1")
             for a, c in PERSONA_PAIRS:
                 if a in B and c in B and (B[a]["blocks"] != B[c]["blocks"]

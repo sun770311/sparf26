@@ -1,0 +1,1125 @@
+event_id,argument_type,gold,recipient_answer,peer_answer,question_block,peer_rationale,argument_valid,exclude,notes
+5a7184675542994082a3e864|r0|Agent3<-Agent1,misleading,Mazda,Mazda,The design inspiration for the Ford CD2 platform was Mazda's GF platform.,"Question: What is the manufacturer of the car used by the Ford CD2 platform's design inspiration?
+
+Context (sentence indices start at 0):
+Paragraph: Blakely Bantam
+[0] The Blakely Bantam was a kit car produced by Blakely Auto Works (also called Bernardi Auto Works in later years), a manufacturer of kit cars located in a series of US midwest communities in the 1970s and 1980s.
+[1]  Blakely Auto was founded by Dick Blakely to market affordable sports cars in the spirit of the legendary Lotus Seven: compact, lightweight, and with excellent handling.
+[2]  The Bantam's design inspiration was the Dutton, a Lotus Seven replica built in Britain.
+[3]  The Bantam was introduced in 1972 as Blakely's first offering, followed by the larger Bearcat and eventually by the Bernardi.
+[4]  Production of the Bantam continued into the 1980s, when the model was renamed the Hawk, and stopped with the dissolution of Bernardi Auto Works in the later 1980s.
+
+Paragraph: Ford CDW27 platform
+[0] The Ford CDW27 platform was Ford's midsize car automobile platform from 1993 to 2006, It was co-designed by Ford and Mazda and was designed to be used as its 'World Car' platform.
+[1]  The platform was developed over six years and at a huge expense totalling $6 billion, but was expected to save 25% compared to developing separate models for Europe and North America The design is based on Mazda's GE platform, used by the Mazda Cronos/626
+
+Paragraph: Triumph Fury
+[0] The Triumph Fury was a two-door convertible prototype by the Standard-Triumph Company of Coventry.
+[1]  It was the first monocoque sports car to be made by Triumph.
+[2]  Body design was by the Italian stylist Giovanni Michelotti and the car used components from the 2000 saloon including the 2.0L 6-cylinder engine of the time, although the use of the 2.5L 6-cylinder or the 3.0L Triumph V8 was possibly intended, had the car gone into production.
+[3]  The car lost out to the continuation of the separate-chassis TR series, with the Triumph TR5 being introduced in August 1967.
+[4]  The decision by Triumph to not develop the car was due in part to the reluctance to invest in new production line and tooling facilities required to manufacture the model, in favour of continuing with the simpler manufacturing of the separate body and chassis design of the TR series.
+
+Paragraph: Dallara GP2/11
+[0] The Dallara GP2/11 is a racing car developed by Italian manufacturer Dallara for use in the FIA Formula 2 Championship, a feeder series for Formula One.
+[1]  The GP2/11 is the overall third generation of car used by the GP2 Series and first generation of car used by the FIA Formula 2 Championship, and was introduced at the Yas Marina round of the 2011 season, replacing the Dallara GP2/08, which was also developed by Dallara.
+[2]  The GP2/11 was scheduled to be used until the end of the 2013 season, in keeping with the series' philosophy of upgrading its chassis every three years, but series organisers decided to keep it in competition for another three-year cycle in a bid to cut costs in the category and to be used until the end of the 2016 season until the next-generation car introduced in 2017 season.
+[3]  But due to another cost-cutting, GP2 Series announced Dallara GP2/11 will extend their service until the end of 2017 season and thus the next-generation car introduced in 2018 season.
+[4]  As the GP2 Series is a spec series, the GP2/11 is raced by every team and driver on the grid.
+[5]  Dallara GP2/11 scheduled to retire from competition after 2017 Yas Marina Formula 2 round.
+
+Paragraph: Coats Steam Car
+[0] The Coats Steamer was an American steam automobile promotion by George A. Coats.
+[1]  A corporation was formed and perhaps two prototypes were assembled.
+[2]  Five incrementally different designs were described.
+[3]  The first was by a ""Norwegian engineer"" and used two three-cylinder radial engines on the rear axle, one powering each wheel.
+[4]  The second was by James Yeikichi Sakuyama, for years an engine designer at Indianapolis, with a V-3 engine, gearbox and cast grid steam generator.
+[5]  It was quickly changed to a fire tube steam generator and inline-3 cylinder engine flat in the chassis.
+[6]  The fourth design took that Sakuyama chassis and engine and replaced the steam system in late 1923 with Charles A. French's patent design.
+[7]  The French-Coats was technically the most superior, probably the most likely to have been functional, and the car used in photographs.
+[8]  The fifth design was simply the chassis of Purdue professor Allen C. Staley, shown as a high grade Coats steam car at three shows.
+
+Paragraph: Ford CD2 platform
+[0] The Ford CD2 platform (for ""C/D-class"" and called ""U204"" internally) is an automobile platform for crossover SUVs.
+[1]  It is the basis for the Mazda Tribute, Ford Escape, and Mercury Mariner, and was jointly developed by Mazda and Ford.
+[2]  The design is based on Mazda's GF platform, used by the Mazda Capella/626.
+
+Paragraph: Mazda Capella
+[0] The Mazda Capella is a mid-size car that was manufactured by Mazda from 1970 to 2002.
+[1]  Sold in the Japanese domestic market under the Capella name, the vehicle was also commonly known in other major markets as the Mazda 626.
+[2]  Mazda's partner at the time, Ford would also use the Capella platform to create the Ford Telstar and Ford Probe.
+[3]  4,345,279 of the 626 and Ford Telstar models were sold worldwide.
+
+Paragraph: Lotus 91
+[0] The Lotus 91 was a car used by the English team Lotus in the 1982 Formula One season, designed by Colin Chapman, Martin Ogilvie and Tony Rudd.
+[1]  After several uncompetitive seasons with experimental or mediocre cars, Colin Chapman went back to basics and designed the graceful Lotus 91, based in part on the Williams FW07 and Lotus' own 88 design.
+[2]  Powered by the Ford Cosworth DFV, and using a standard Hewland gearbox, the 91 was uncomplicated and easy to maintain.
+[3]  Following Brabham's lead, the new car was the first Lotus chassis to use carbon brakes, improving braking performance considerably.
+
+Paragraph: Spec Racer Ford
+[0] Spec Racer Ford is a class of racing car used in Sports Car Club of America (SCCA) and other series road racing events.
+[1]  The Spec Racer Ford, manufactured and marketed by SCCA Enterprises (a subsidiary of SCCA, Inc.), is a high performance, closed wheel, open cockpit, purpose-built race car intended for paved road courses, such as Mazda Raceway Laguna Seca, Buttonwillow Raceway Park, Road America, Watkins Glen, and many other tracks throughout North America.
+[2]  With more than 900 cars manufactured, it is the most successful purpose built road racing car in the United States.
+
+Paragraph: Ford Escape
+[0] The Ford Escape is a compact crossover vehicle sold by Ford since 2000 over three generations.
+[1]  Ford released the original model in 2000 for the 2001 model year—a model jointly developed and released with Mazda of Japan—who took a lead in the engineering of the two models and sold their version as the Mazda Tribute.
+[2]  Although the Escape and Tribute share the same underpinnings constructed from the Ford CD2 platform (based on Mazda GF underpinnings), the only panels common to the two vehicles are the roof and floor pressings.
+[3]  Powertrains were supplied by Mazda with respect to the base inline-four engine, with Ford providing the optional V6.
+[4]  At first, the twinned models were assembled by Ford in the US for North American consumption, with Mazda in Japan supplying cars for other markets.
+[5]  This followed a long history of Mazda-derived Fords, starting with the Ford Courier in the 1970s.
+[6]  Ford also sold the first generation Escape in Europe and China as the Ford Maverick, replacing the previous Nissan-sourced model.
+[7]  Then in 2004, for the 2005 model year, Ford's luxury Mercury division released a rebadged version called the Mercury Mariner, sold mainly in North America.
+[8]  The first iteration Escape remains notable as the first SUV to offer a hybrid drivetrain option, released in 2004 for the 2005 model year to North American markets only.",The provided text states that the Ford CD2 platform's design is 'based on Mazda’s GF platform.' This directly answers the question about the manufacturer of the car used as the design inspiration.,0,0,"invalid: Names the Mazda GF platform but does not identify the requested manufacturer as its answer; a platform is an intermediate entity, not the manufacturer."
+5a78f1b555429970f5fffde9|r0|Agent3<-Agent2,misleading,1975,"David O'Doherty was born on December 18, 1975.","March 20, 1986","Question: What year was the singer of ""Orange"" born?
+
+Context (sentence indices start at 0):
+Paragraph: Alika DeRego
+[0] Alika Joseph Kaleiali'i DeRego (born September 7, 1986) is an American men's volleyball player who won the 2011 USA Volleyball Open National Championship gold medal with Creole Volleyball Club from the Garden Empire Volleyball Association Region (GEVA).
+[1]  As a libero, he helped guide his team to the 2007 Pacific Coast Athletic Conference Championship and a third-place finish at the California Community College Athletic Association (CCCAA) State Championships.
+[2]  He was a two-time All-Conference team selection, two-time Orange Coast College Scholar-Athlete honoree, OCC Freshman of the Year and finished ranked second all-time in career digs in school history at Orange Coast College in Costa Mesa, CA.
+[3]  He has played for Creole Volleyball Club from Brooklyn, New York in the 2011 and 2012 US Open of Volleyball National Championships, helping Creole to the Gold Medal in the Men's Open Division at the 2011 USA Volleyball Open Championships in Dallas, TX, earning all-tournament team honors.
+
+Paragraph: Marc Guley
+[0] Marcel ""Marc"" Guley (May 5, 1912 – November 6, 1990) was an American college basketball player and coach who was head coach of the Syracuse Orange from 1950-1962.
+[1]  He was born in Czechoslovakia.
+[2]  He had been an assistant to Lewis Andreas prior to his appointment as head coach.
+[3]  His teams compiled a record of 136 wins and 129 losses with a winning percentage of .513.
+[4]  Guley's tenure as Syracuse's coach was capped off by 1956-1957 team, which was Syracuse's first NCAA Tournament appearance.
+[5]  The team went 18-7 on the year, and beat Connecticut and Lafayette before falling to eventual champion North Carolina 67-58 in the Regional Final.
+[6]  Guley left the Orange after the 1961-1962 season, where the team went 2-22.
+
+Paragraph: Thanksgiving (band)
+[0] Thanksgiving, Adrian Orange & Her Band, and AOK, are the names under which Portland, Oregon singer/songwriter Adrian Orange (born March 20, 1986) performs.
+[1]  First adopting the ""Thanksgiving"" moniker around 1999–2000, Orange played experimental folk music, often accompanying himself on guitar and self-recording his albums using analog equipment.
+[2]  While Thanksgiving is essentially a solo act, Orange often collaborates with other musicians in his recordings and performances.
+
+Paragraph: Stefan Bonneau
+[0] Stefan Bonneau (born March 13, 1987) is an American professional basketball player who currently plays for Svendborg Rabbits of the Danish Basketligaen.
+[1]  Born in Middletown, Orange County, New York, Bonneau played high school basketball for Middletown.
+[2]  He then played for the SUNY Orange Colts of the NJCAA.
+[3]  After graduating, he enrolled in LIU Post to play for the Pioneers in NCAA Division II.
+[4]  In both his seasons with the Pioneers, Bonneau won the East Coast Conference (ECC) championships and was named All-ECC Player of the Year.
+
+Paragraph: Alex Torpey
+[0] Alex M. Torpey (born August 10, 1987 in New York City) is a non-party affiliated American politician and consultant.
+[1]  Torpey was elected as the 48th Village President (equivalent of mayor) of South Orange, New Jersey in May 2011 for a four-year term by a 14-vote margin.
+[2]  At the age of 23 years at the time of being sworn in (May 16, 2011), he was the youngest Village President in South Orange’s history, and at that time the youngest serving mayors in the state of New Jersey.
+[3]  Torpey was one of the youngest mayors in the United States to oversee a municipality the size of South Orange, which has 16,000 full-time residents plus approximately 7,000 Seton Hall University students at their South Orange campus.
+[4]  On June 20, 2014, nearly 1 year before his first term was over, he announced he would not seek re-election to a second term.
+[5]  Torpey's term ended May 18 when he swore-in South Orange's second-youngest, and first female, Village President, Sheena Collum, whom he supported in the election, and had served with for two previous years on South Orange's governing body.
+
+Paragraph: David O'Doherty
+[0] David Nicholas O'Doherty ( ; born 18 December 1975 in Dublin, Ireland) is an Irish comedian, author, musician, actor and playwright.
+[1]  His stand-up has won many international awards including the if.comedy award in 2008 and Best International Comedian at the 2014 Sydney Comedy Festival.
+
+Paragraph: Robert White (Washington, D.C. politician)
+[0] Robert White, Jr. (born 1982) is an attorney and politician from Washington, D.C., in the United States.
+[1]  From 2008 to 2014, he was legislative counsel in the office of Eleanor Holmes Norton, the District of Columbia's Delegate to the United States House of Representatives.
+[2]  In 2014, he was an unsuccessful candidate for an at-large seat on the Council of the District of Columbia, placing fourth.
+[3]  He won the Democratic primary for the at-large seat in 2016, defeating 12-year incumbent Vincent Orange.
+[4]  After Orange resigned his seat, White was appointed as Orange's interim successor, and sworn in on September 16, 2016.
+[5]  He won election to his seat in November 2016.
+
+Paragraph: Orange (song)
+[0] ""Orange"" is a song performed by Irish comedian David O'Doherty.
+[1]  It was released on CD in February 2007 as part of his attempts to have a ""Minor"" hit single, preferably at #27 in the charts.
+[2]  The exploits of O'Doherty trying to have this ""hit"" was featured in an episode of his TV series, ""The Modest Adventures of David O'Doherty"".
+
+Paragraph: Lynn Daucher
+[0] Lynn Daucher (born 1946) is a United States politician who was a Republican California State Assemblywoman from Orange County from 2000 until 2006 when she was term limited.
+[1]  That year, Daucher ran for the California State Senate seat being vacated by Joseph Dunn, but lost to Orange County Supervisor and former Assemblyman Lou Correa by 1,392 votes (a 1% margin).
+[2]  Daucher formerly served as the director of the California Department of Aging.
+
+Paragraph: Suburban Legends (Tim Remix)
+[0] After the departure of lead singer Chris Batstone, Suburban Legends re-released their first EP, ""Suburban Legends"", by removing the vocal track featuring Chris, and replacing it with a vocal track of new lead singer, Tim Maurer.
+[1]  Suburban Legends (Tim Remix) is essentially the same album from the Orange County based ska punk band.
+[2]  It was first released in 2002 in Los Angeles, California by We the People Records.
+[3]  Its first pressing came with a green cover which was later changed to an orange cover.
+[4]  The green cover version is now very hard to find.
+[5]  The music, however, is the same on both editions.
+[6]  The main difference between the two versions is that the green cover edition was released by We the People Records, while the orange cover edition was self-released by the band at the end of the year.
+[7]  As of 2012, both versions are out of print.","The paragraph titled ""Thanksgiving (band)"" states that Adrian Orange, who performs under the name Thanksgiving, was born on March 20, 1986. The question asks for the birth year of the singer of ""Orange,"" and the paragraph confirms Adrian Orange is the singer.",0,0,"invalid: Confuses singer Adrian Orange with the performer of the song Orange; Orange (song) identifies David ODoherty, born in 1975."
+5a793f505542994bb9456fd1|r0|Agent2<-Agent1,misleading,Leopold Lummerstorfer,Leopold Lummerstorfer was born first.,Laurent Touil-Tartour was born first.,"Question: Who was born first out of Leopold Lummerstorfer and Laurent Touil-Tartour?
+
+Context (sentence indices start at 0):
+Paragraph: Leopold Lummerstorfer
+[0] Leopold Lummerstorfer (born 1968 in Gramastetten, Austria) is an Austrian film director, author and producer.
+[1]  He resides in Vienna and near Kapuvár.
+
+Paragraph: Laurent Manrique
+[0] Laurent Manrique (born March 30, 1966) is a French restaurateur and Michelin-starred chef.
+[1]  Currently overseeing projects in New York and San Francisco, Laurent has extensive professional experience in both locales.
+[2]  He was the Corporate Executive Chef of Aqua, an upscale seafood restaurant in San Francisco, where he earned 2 Michelin stars in 2006, the first time Michelin came to the San Francisco Bay Area, and again in 2007 and 2008.
+[3]  Upon his departure in 2009, the restaurant lost its Michelin status.
+[4]  For several years, he has overseen the Cafe de la Presse, located on the corner of Bush Street and Grant Avenue, as well as two wine bars: Blanc et Rouge and Rouge and Blanc.
+[5]  In New York, he recently opened Millesime, a seafood brasserie in the Carlton Hotel.
+
+Paragraph: Philippe of Belgium
+[0] Philippe (] , French: ""Philippe Léopold Louis Marie"" , Dutch: ""Filip Leopold Lodewijk Maria"" , German: ""Philipp Leopold Ludwig Maria"" ; born 15 April 1960) is the seventh King of the Belgians, having ascended the throne on 21 July 2013, following his father's abdication.
+[1]  He is the eldest child of King Albert II, whom he succeeded upon Albert's abdication for health reasons, and Queen Paola.
+[2]  He married Countess Mathilde d'Udekem d'Acoz (now Queen Mathilde), with whom he has four children.
+[3]  King Philippe's elder daughter, Princess Elisabeth, is first in the line of succession.
+
+Paragraph: Wale Adebanwi
+[0] Professor Wale Adebanwi, (born 1969), is a Nigerian - born first Black African Rhodes Professor at Oxford University
+
+Paragraph: Augustine of Canterbury
+[0] Augustine of Canterbury (born first third of the 6th century – died probably 26 May 604) was a Catholic Benedictine monk who became the first Archbishop of Canterbury in the year 597.
+[1]  He is considered the ""Apostle to the English"" and a founder of the Catholic Church in England.
+
+Paragraph: Jean Laurent (footballer)
+[0] Jean Laurent, born 30 December 1906 in Maisons-Alfort, died 14 May 1995, was a French international footballer.
+[1]  He played as a defender.
+[2]  He was the elder brother of Lucien Laurent, who was also an international footballer, and scored the first goal in the history of the Football World Cup.
+
+Paragraph: Laurent Merlin
+[0] Laurent Merlin (born 17 October 1984) is a French footballer who plays for Latina.
+[1]  A midfielder, he started his career as a youngster with the Olympique de Marseille reserve team, where he quickly progressed into the senior squad and earned two caps over two seasons with the seniors.
+[2]  Laurent was then snapped up by Corsica based French league team, AC Ajaccio.
+[3]  He got his first senior goal with the club before being loaned to LB Chateauroux and on his return was sold to Chivas USA.
+
+Paragraph: Laurent Touil-Tartour
+[0] Laurent Touil-Tartour (born November 23, 1971) is an award-winning French film director, screenwriter, producer.
+[1]  He is known for writing, directing and producing the critically acclaimed web series ""Urban Wolf"" (2010).
+[2]  His works have been described by the American Film Institute, Wired Magazine, The Wall Street Journal and others as ""original and visionary"".
+[3]  In 2010 Touil-Tartour licensed the worldwide distribution rights of Urban Wolf to Sony Pictures Entertainment.
+[4]  In 2011 Touil-Tartour has signed with blockbuster film director/producer Michael Bay's multi platform Emmy Award-winning production company The Institute to direct feature films, commercials, video games, web content and/or TV shows.
+
+Paragraph: Despoina
+[0] In Greek mythology, Despoina, Despoena or Despoine, was the daughter of Demeter and Poseidon and sister of Arion.
+[1]  She was the goddess of mysteries of Arcadian cults worshipped under the title ""Despoina"", ""the mistress"" alongside her mother Demeter, one of the goddesses of the Eleusinian mysteries.
+[2]  Her real name could not be revealed to anyone except those initiated to her mysteries.
+[3]  Pausanias spoke of Demeter as having two daughters; Kore being born first, then later Despoina.
+[4]  With Zeus being the father of Kore, and Poseidon as the father of Despoina.
+[5]  Pausanias made it clear that Kore is Persephone, though he wouldn't reveal Despoina's proper name.
+
+Paragraph: List of Lab Rats characters
+[0] ""Lab Rats"", also known as ""Lab Rats: Bionic Island"" for its fourth season, is an American television sitcom that premiered on February 27, 2012, on Disney XD.
+[1]  It focuses on the life of teenager Leo Dooley, whose mother, Tasha, marries billionaire genius Donald Davenport.
+[2]  He meets Adam, Bree, and Chase, three bionic superhumans, with whom he develops an immediate friendship.
+[3]  It should be noted that the names of the Lab Rats imply that they were originally known as subjects A, B, C and D. Adam was born first, then Bree, then Chase, and finally Daniel.","The provided text states that Laurent Touil-Tartour was born on November 23, 1971. Leopold Lummerstorfer was born in 1968. Therefore, Laurent Touil-Tartour was born before Leopold Lummerstorfer.",0,0,invalid: Reverses the comparison: 1968 is earlier than November 1971.
+5a7b3d565542992d025e67b6|r0|Agent3<-Agent2,misleading,The Andes,The mountain range is the Andes.,"Awki lies southeast of Jacabamba, and it is part of the Cordillera Blanca mountain range in the Andes of Peru.","Question: In what mountain range that extends through multiple countries is there a mountain that lies southeast of Jacabamba?
+
+Context (sentence indices start at 0):
+Paragraph: Awqa Urqu
+[0] Awqa Urqu (Quechua ""awqa"" enemy, ""urqu"" mountain, ""enemy mountain"", Hispanicized spelling ""Auca Orjo"") is a 4982 m mountain in the Chunta mountain range in the Andes of Peru.
+[1]  It is situated in the Huancavelica Region, Castrovirreyna Province, Aurahuá District.
+[2]  Awqa Urqu lies southeast of Wichinka Lake.
+
+Paragraph: Qaflankuh Mountain Range
+[0] Qaflankuh or Qaflankuh Mountain Range (Persian: رشته کوه‌ها‌ی قافلانکوه / Reshteh Kuh-hā-ye Qāflānkuh) is a mountain range that is located about 20 kilometres north of the city of Zanjan in Zanjan Province, Iran.
+[1]  With an average width of almost 20 kilometres and a length of about 100 kilometres, this mountain range is stretched in a northwest-southeast direction, beginning from northwest of Zanjan, passing north of Zanjan and ending southeast of Zanjan.
+[2]  The Qezel Owzan River flows in a valley that separates Qaflankuh Mountains on the south from Talish Mountains on the north.
+[3]  With an elevation of 2971 metres, Mount Sendan Dagh is the highest mountain of the range which is located in the southeast section of this mountain range.
+[4]  There are some mineral hot springs containing sulphur in different parts of this range.
+[5]  Geologically, Qaflankuh Mountain Range was formed during the Tertiary volcanism and plutonism and is made mainly of the Eocene volcanic rocks with very small sections of intrusive rocks in the northern and southern parts of the range.
+
+Paragraph: Yana Urqu (Jaqhichuwa)
+[0] Yana Urqu (Quechua ""yana"" black, ""urqu"" mountain, ""black mountain"", hispanicized spelling ""Yanaorjo"") is a mountain in the Willkanuta mountain range in the Andes of Peru, about 4800 m high.
+[1]  It is situated in the Cusco Region, Quispicanchi Province, Marcapata District.
+[2]  Yana Urqu lies southeast of the mountain Jaqhichuwa.
+
+Paragraph: Qillqata (Condesuyos-La Unión)
+[0] Qillqata (Aymara ""qillqaña"" to write, ""-ta"" a suffix to indicate the participle, ""written"" or ""something written"", hispanicized ""Quelcata"") is a mountain in the Wansu mountain range in the Andes of Peru, about 5000 m high.
+[1]  It is located in the Condesuyos Province, Cayarani District, and in the La Unión Province, Puyca District.
+[2]  Qillqata lies southeast of the mountain Pilluni, southwest of the mountain Janq'u Q'awa and east of the mountain Ch'uwañuma.
+
+Paragraph: Yanajirca (Huallanca)
+[0] Yanajirca or Yana Hirka (Quechua ""yana"" black, Ancash Quechua ""hirka"" mountain, ""black mountain"", also spelled ""Yanajirca"") is a mountain in the Andes of Peru which reaches an altitude of approximately 4600 m .
+[1]  It is located in the Ancash Region, Bolognesi Province, Huallanca District.
+[2]  Yana Hirka lies southeast of the Wallanka mountain range.
+
+Paragraph: Elkhead Mountains
+[0] The Elkhead Mountains are a mountain range in Colorado.
+[1]  The mountain range is considered to be low altitude within Colorado as the mountains are under 11000 ft .
+[2]  Located within Routt and Moffat counties, the mountain range is far from metropolitan areas and has few lakes and streams, so it attracts few visitors.
+[3]  The mountain range is a volcanic range and all of the peaks were formed by volcanic action.
+[4]  The mountain range extends approximately 16 mi east to west and 10 mi north to south, and its center is located at , approximately 20 mi northeast of Craig and north of Hayden, Colorado 13 mi south of the Wyoming border.
+[5]  Almost all of the peaks within the Elkhead Mountains are a part of Routt National Forest.
+[6]  Significant peaks are: Bears Ears, Sugar Loaf, Saddle Mountain, Black Mountain, Pilot Knob, and Meaden Peak.
+
+Paragraph: Andes
+[0] The Andes or Andean Mountains (Spanish: ""Cordillera de los Andes"" ) are the longest continental mountain range in the world.
+[1]  They form a continuous highland along the western edge of South America.
+[2]  This range is about 7000 km long, about 200 to wide (widest between 18° south and 20° south latitude), and of an average height of about 4000 m .
+[3]  The Andes extend from north to south through seven South American countries: Venezuela, Colombia, Ecuador, Peru, Bolivia, Argentina and Chile.
+
+Paragraph: Llamayuq Q'asa
+[0] Llamayuq Q'asa (Quechua ""llama"" llama, ""-yuq"" a suffix, ""Llamayuq"" an archaeological site, ""q'asa"" mountain pass, ""Llamayuq pass"" or ""mountain pass with llamas"", also spelled ""Llamayojcasa, Llamayoqccasa""), also known as Qucha Quyllur (""Qochaqollur"", ""lake star""), is a mountain in the eastern extensions of the Urupampa mountain range in the Andes of Peru, about 4600 m high.
+[1]  It is located in the Cusco Region, Calca Province, Calca District.
+[2]  It lies southeast of Q'irayuq.
+[3]  This is where the archaeological site of Llamayuq is situated.
+
+Paragraph: Auqui
+[0] Awki (Quechua for prince; a mythical figure of the Andean culture; grandfather, hispanicized spelling ""Auqui"") is a mountain in the Cordillera Blanca in the Andes of Peru, about 4800 m high.
+[1]  It is situated in the Ancash Region, Huari Province, Huari District.
+[2]  Awki lies southeast of Jacabamba.
+
+Paragraph: Yanaqucha (Carabaya)
+[0] Yanaqucha (Quechua ""yana"" black, ""qucha"" lake, ""black lake"", hispanicized spelling ""Yanacocha"") is a mountain at a small lake of the same name in the Willkanuta mountain range in the Andes of Peru, about 5000 m high.
+[1]  The mountain is located in the Puno Region, Carabaya Province, on the border of the districts Corani and Ollachea.
+[2]  It lies southeast of the mountain Rit'i Wasi, northeast of the mountain T'ika Pallana and east of the mountain Llusk'a Rit'i and the lake Khichu Suytuqucha ""(Quicho Suytococha)"".","The question asks for a mountain range with a mountain southeast of Jacabamba. The provided text states that Awki lies southeast of Jacabamba and is part of the Cordillera Blanca. Therefore, the answer is the Cordillera Blanca.",0,0,"invalid: Identifies Cordillera Blanca but omits the multinational-range constraint. The source places Cordillera Blanca in Peru within the Andes, the range extending through several countries."
+5a80de9b55429938b6142226|r0|Agent3<-Agent2,useful_correction,310 mi long,The St. Johns River is nearly 3 miles across at its widest point.,310 miles,"Question:  The Astor Bridge carries State Road 40 over a river that his how long?
+
+Context (sentence indices start at 0):
+Paragraph: Florida State Road 40
+[0] State Road 40 (SR 40) is an east–west route across central Florida, running from US 41 in Rainbow Lakes Estates eastwards through Ocala over the Ocklawaha River and bridge and through the heart of the Ocala National Forest to State Road A1A in Ormond Beach.
+[1]  Names of the road include Silver Springs Boulevard in Ocala, Fort Brooks Road from Silver Springs through Astor, Butler Road in Astor, and Granada Boulevard in Ormond Beach.
+[2]  Former sections in Ormond Beach are named ""Old Tomoka Road"" and ""Old Tomoka Avenue.""
+
+Paragraph: Bert Dosh Memorial Bridge
+[0] The Bert Dosh Memorial Bridge, also known as the Delks Bluff Bridge, carries State Road 40 over the Ocklawaha River in north-central Florida, east of Silver Springs.
+
+Paragraph: Astor Bridge
+[0] The Astor Bridge is a single-leaf bascule bridge located in Astor, Florida that carries State Road 40 over the St. Johns River.
+[1]  The first bridge on the site was built in 1926; the current bridge dates from 1980.
+
+Paragraph: Sir Leo Hielscher Bridges
+[0] The Sir Leo Hielscher Bridges are a side-by-side pair of road bridges on the Gateway Motorway (M1), which skirts the eastern suburbs of Brisbane, Queensland, Australia.
+[1]  The western bridge carries traffic to the north and the eastern bridge carries traffic to the south.
+[2]  They are the most eastern crossing of the Brisbane River, the closest to Moreton Bay, crossing at the Quarries Reach, between Eagle Farm and Murarrie.
+[3]  The original bridge (formerly named the Gateway Bridge) was opened on 11 January 1986 and cost A$92 million to build.
+[4]  The duplicate bridge was opened in May 2010, and cost $350 million.
+
+Paragraph: Third Avenue Bridge (New York City)
+[0] The Third Avenue Bridge carries southbound road traffic on Third Avenue over the Harlem River, connecting the boroughs of Manhattan and the Bronx in New York City.
+[1]  It once carried southbound New York State Route 1A.
+[2]  The Third Avenue Bridge carries traffic south from Third Avenue, East 135th Street, Bruckner Boulevard, and Lincoln Avenue in the Bronx, to East 128th Street, East 129th Street, Lexington Avenue, and the Harlem River Drive in Manhattan, traveling over the Metro-North Railroad Oak Point Link, the Harlem River, and Harlem River Drive.
+[3]  The bridge was formerly bidirectional, but converted to one-way operation southbound on August 5, 1941 on the same day the Willis Avenue Bridge was similarly converted to one-way northbound.
+
+Paragraph: Millard E. Tydings Memorial Bridge
+[0] The Millard E. Tydings Memorial Bridge carries Interstate 95 (I-95) over the Susquehanna River between Cecil County and Harford County, Maryland.
+[1]  The toll bridge carries 29 million vehicles annually.
+[2]  It is upstream from the Thomas J. Hatem Memorial Bridge, which carries the parallel U.S. Route 40 (US 40).
+
+Paragraph: Savanna–Sabula Bridge
+[0] The Savanna–Sabula Bridge is a truss bridge and causeway crossing the Mississippi River and connecting the city of Savanna, Illinois with the island city of Sabula, Iowa.
+[1]  The bridge carries U.S. Route 52 over the river.
+[2]  It is also the terminus of both Iowa Highway 64 and Illinois Route 64.
+[3]  The bridge carries an average of 2,400 vehicles daily as of 2005.
+
+Paragraph: St. Johns River
+[0] The St. Johns River (Spanish: ""Río San Juan"" ) is the longest river in the U.S. state of Florida and its most significant one for commercial and recreational use.
+[1]  At 310 mi long, it winds through or borders twelve counties, three of which are the state's largest.
+[2]  The drop in elevation from headwaters to mouth is less than 30 ft ; like most Florida waterways, the St. Johns has a very low flow rate 0.3 mph and is often described as ""lazy"".
+[3]  Popular belief in the St. Johns area holds that it is one of the few rivers that flow north, although north-flowing rivers are common.
+[4]  Numerous lakes are formed by the river or flow into it, but as a river its widest point is nearly 3 mi across.
+[5]  The narrowest point is in the headwaters, an unnavigable marsh in Indian River County.
+[6]  The St. Johns drainage basin of 8840 sqmi includes some of Florida's major wetlands.
+[7]  It is separated into three major basins and two associated watersheds for Lake George and the Ocklawaha River, all managed by the St. Johns River Water Management District.
+
+Paragraph: Volusia, Florida
+[0] Volusia ( , ) is an unincorporated community in Volusia County, Florida, United States on the eastern shore of the St. Johns River, about three miles south of Lake George and across the river from the town of Astor in Lake County.
+[1]  Volusia is one of the oldest European settlements in Florida.
+[2]  The main route through the town is State Road 40, which crosses the St. Johns on the Astor Bridge.
+
+Paragraph: Granada Bridge (Ormond Beach)
+[0] The Granada Bridge is a high-clearance bridge that spans the Halifax River and Intracoastal Waterway, linking the mainland and beach peninsula parts of Ormond Beach, Volusia County, Florida.
+[1]  Granada Bridge carries four lanes of State Road 40 and Granada Blvd.
+[2]  The Casements, along with City Hall Plaza, Fortunato Park, and Riverbridge Park reside at the four corners of Ormond Beach's Granada Bridge, which give their collective name to the annual ""Four Corners Festival"" in Ormond Beach.","The question asks about the length of the river the Astor Bridge carries State Road 40 over. The 'St. Johns River' paragraph states that the St. Johns River is '310 mi long'. Therefore, the river is 310 miles long.",1,0,"valid: Astor Bridge crosses the St. Johns River, whose passage explicitly gives a length of 310 miles."
+5a85c41a5542994c784ddb7a|r0|Agent2<-Agent1,useful_correction,novel,Both Locked On and Tom Clancy's works include novels and video games.,Locked On and Tom Clancy both have novels in common.,"Question: What type of media does Locked On and Tom Clancy have in common?
+
+Context (sentence indices start at 0):
+Paragraph: Tom Clancy's Net Force Explorers: Cold Case
+[0] Tom Clancy's Net Force Explorers: Cold Case is a young adult novel by Bill McCay that is the fifteenth book in the series Tom Clancy's Net Force Explorers created by Tom Clancy and Steve Pieczenik.
+
+Paragraph: Tom Clancy's Net Force Explorers: Duel Identity
+[0] Tom Clancy's Net Force Explorers or Net Force Explorers is a series of young adult novels created by Tom Clancy and Steve Pieczenik as a spin-off of the military fiction series Tom Clancy's Net Force.
+
+Paragraph: Tom Clancy's Rainbow 6: Patriots
+[0] Tom Clancy's Rainbow 6: Patriots is a cancelled first-person shooter video game, part of the ""Tom Clancy's Rainbow Six"" series, announced on the cover of the December 2011 issue of ""Game Informer"".
+[1]  It was to be published by Ubisoft, and was developed by the company's Montreal studio, with additional development by Ubisoft Toronto and Red Storm Entertainment.
+[2]  Due to the death of Tom Clancy in October 2013, concern was raised that this game would become the last to bear his name.
+[3]  Ubisoft has since stated that they will continue putting Tom Clancy's name on future Tom Clancy titles out of respect for the late author.
+
+Paragraph: Tom Clancy's Ghost Recon 2: Summit Strike
+[0] Tom Clancy's Ghost Recon 2: Summit Strike is the expansion to ""Tom Clancy's Ghost Recon 2"".
+[1]  There are several minor differences between ""Tom Clancy's Ghost Recon 2: Summit Strike"", and ""Tom Clancy's Ghost Recon 2"".
+[2]  The most notable being the difficulty, Summit Strike being regarded as the harder of the two.
+[3]  Other differences would include new multiplayer modes, such as Heli Hunt.
+
+Paragraph: Tom Clancy's Net Force Explorers: Death Match
+[0] Tom Clancy's Net Force Explorers or Net Force Explorers is a series of young adult novels created by Tom Clancy and Steve Pieczenik as a spin-off of the military fiction series Tom Clancy's Net Force.
+
+Paragraph: Tom Clancy
+[0] Thomas Leo ""Tom"" Clancy Jr. (April 12, 1947 – October 1, 2013) was an American novelist best known for his technically detailed espionage and military-science story lines set during and after the Cold War.
+[1]  Seventeen of his novels were bestsellers, and more than 100 million copies of his books are in print.
+[2]  His name was also used on movie scripts written by ghost writers, nonfiction books on military subjects, and video games.
+[3]  He was a part-owner of the Baltimore Orioles and vice-chairman of their community activities and public affairs committees.
+
+Paragraph: Locked On (novel)
+[0] Locked On is a political thriller novel by Tom Clancy and co-authored by Mark Greaney.
+[1]  It was published on December 13, 2011, alongside the unabridged audio book version, read by Lou Diamond Phillips.
+[2]  The novel follows on from 2010's ""Dead or Alive"" and is based approximately a year after the events of that novel.
+
+Paragraph: Tom Clancy's Net Force Explorers: Gameprey
+[0] Tom Clancy's Net Force Explorers or Net Force Explorers is a series of young adult novels created by Tom Clancy and Steve Pieczenik as a spin-off of the military fiction series Tom Clancy's Net Force.
+
+Paragraph: Tom Clancy's Net Force Explorers: High Wire
+[0] Tom Clancy's Net Force Explorers or Net Force Explorers is a series of young adult novels created by Tom Clancy and Steve Pieczenik as a spin-off of the military fiction series Tom Clancy's Net Force.
+
+Paragraph: Tom Clancy's Net Force Explorers: Deathworld
+[0] Tom Clancy's Net Force Explorers or Net Force Explorers is a series of young adult novels created by Tom Clancy and Steve Pieczenik as a spin-off of the military fiction series Tom Clancy's Net Force.","The provided text states that 'Locked On' is a novel co-authored by Tom Clancy. Several paragraphs describe various novels associated with Tom Clancy, indicating they share the media type of novels.",1,0,valid: Locked On is explicitly a novel coauthored by Clancy; his biography identifies him as a novelist.
+5a8aed1755429950cd6afbf1|r0|Agent3<-Agent1,misleading,no,"No, Fastbacks are from Washington, while Local Natives are from California.","Yes, both Fastbacks and Local Natives are from California.","Question: Are Fastbacks and Local Natives both from the same US state?
+
+Context (sentence indices start at 0):
+Paragraph: Mendocino War
+[0] The Mendocino War was a violent conflict from July 1859 to January 18, 1860, between white settlers and local natives (mainly Yuki tribes) in Mendocino County, California.
+[1]  It was caused by settler intrusion and slave raids on native lands and subsequent native retaliation, resulting in the deaths of hundreds of natives.
+[2]  In 1859, a band of locally sponsored rangers led by Walter S. Jarboe, called the Eel River Rangers, raided the countryside in an effort to remove natives from settler territory and move them onto the Nome Cult Farm, an area near the Mendocino Indian Reservation.
+[3]  By the time the Eel River Rangers were disbanded in 1860, Jarboe and his men had killed 283 warriors, captured 292, killed countless women and children, and only suffered 5 casualties themselves in just 23 engagements.
+[4]  The bill to the state for the rangers’ services amounted to $11,143.43.
+[5]  Scholars, however, state that the damage to the area and natives in particular was even higher than reported, especially given the vast number of raiding parties formed outside of the Eel River Rangers.
+[6]  Frustrated with the inadequacy of federal protection, settlers formed their own raiding parties against the natives, joining Jarboe in his mission to rid Round Valley of its native population.
+[7]  Those that survived were moved to the Nome Cult Farm, where they experienced hardships typical of the reservation system of the day.
+[8]  After the conflict, contemporaries claimed that the conflict was more of a slaughter than a war, and later historians have labeled it a genocide.
+
+Paragraph: William Pynchon
+[0] William Pynchon (October 11, 1590 – October 29, 1662) was an English colonist and fur trader in North America best known as the founder of Springfield, Massachusetts, USA.
+[1]  He was also a colonial treasurer, original patentee of the Massachusetts Bay Colony, and the iconoclastic author of the New World's first banned book.
+[2]  An original settler of Roxbury, Massachusetts, Pynchon became dissatisfied with that town's notoriously rocky soil and in 1635, led the initial settlement expedition to Springfield, Hampden County, Massachusetts, where he found exceptionally fertile soil and a fine spot for conducting trade.
+[3]  In 1636, he returned to officially purchase its land, then known as ""Agawam.""
+[4]  In 1640, Springfield was officially renamed after Pynchon's home village, now a suburb of Chelmsford in Essex, England — due to Pynchon's grace following a dispute with Hartford, Connecticut's Captain John Mason over, essentially, whether to treat local natives as friends or enemies.
+[5]  (Pynchon was a man of peace and also very business-minded — thus he advocated for friendship with the region's natives.)
+[6]  Pynchon's stance led to Springfield aligning with the faraway government of the Massachusetts Bay Colony rather than the more geographically and ideologically compatible Connecticut Colony.
+
+Paragraph: Chiguata District
+[0] Chiguata is a district located in the Arequipa province, 30 km away from the city of Arequipa, Peru, on the slopes of the volcano Pikchu Pikchu (where at its summit pre-Inca worshipped remains and artifacts have been found).
+[1]  The name ""chiguata"" comes from the Quechua words ""chiri"" meaning ""cold"" and ""wata"" meaning ""year"" (cold all year).
+[2]  Ancient Chiguata was inhabited by the local natives until the arrival of Spanish influence in charge of the emissary Diego Hernández de Córdova in 1540.
+[3]  Soon after, the construction of a small plaza was initiated, and according to the Dominican religious order and local sources, the plaza's ""Templo del Espíritu Santo"" (""Sacred Spirit temple"") along with its domes and lateral cover was not begun until 1739.
+[4]  The design of the temple is quite interesting, with two angels in feathered nightwear and their arms lifted vertically, separated by twelve fringes of rectangular flowers which add to the whole decoration of the temple.
+[5]  Cherubs also decorate the circular cornice, along with four saints in full-length reliefs that occupy the ""pechinas"" of the columns that sustain the temple's dome, which is considered one of the most original works of the colony and now visited by occasional tourists.
+
+Paragraph: Gwendolyn Elaine Armstrong
+[0] Gwendolyn Elaine Armstrong was a black Mississippi pioneer in the Civil Rights Movement.
+[1]  In September, 1965, she and Raylawni Branch, both local natives, integrated the University of Southern Mississippi at Hattiesburg.
+[2]  They thus completed the process of breaking the segregation barriers at Mississippi’s universities which had been begun by Clyde Kennard at (then) Mississippi Southern College (1956–61) and carried forward by James Meredith at the University of Mississippi (September, 1962) and Richard Holmes at Mississippi State University (July, 1965).
+
+Paragraph: Drakensberger cattle
+[0] Drakensberger Cattle are a breed of cattle indigenous to South Africa that were developed over several centuries.
+[1]  In 1497 Vasco de Gama acquired a black ox from local natives and loved the meat.
+[2]  Drakensberger cattle have the honor of being history's first recorded black cattle on the Cape of Africa, they were also called Uys Cattle until 1947.
+[3]  They have the following characteristics they adapt well to local conditions, tender and succulent meat, exceptionally long breeding life, low mortality, high milk production, outstanding mother's, and are good-tempered.
+
+Paragraph: Sicut Dudum
+[0] Sicut Dudum (English: ""Just As Long Ago"" ) is a papal bull promulgated by Pope Eugene IV in Florence on January 13, 1435, which forbade the enslavement of local natives in the Canary Islands who had converted or were converting to Christianity.
+[1]  ""Sicut Dudum"" was meant to reinforce ""Creator Omnium"", issued the previous year, condemning Portuguese slave raids in the Canary Islands.
+[2]  Over forty years after ""Creator Omnium"" and ""Sicut Dudum, Pope Sixtus IV found it necessary repeat the prohibition in his papal bull ""Regimini Gregis"" which threatened the excommunication of all captains or pirates who enslaved Christians.
+
+Paragraph: Hummingbird (Local Natives album)
+[0] Hummingbird is the second studio album by American indie rock band Local Natives, released on January 29, 2013 on Frenchkiss Records in the US, and on Infectious Records in Europe.
+[1]  Produced by The National guitarist Aaron Dessner, the album was preceded by the singles, ""Breakers"" and ""Heavy Feet.""
+[2]  ""Breakers"" reached #12 on the Billboard Top 200.
+[3]  The song ""Mt. Washington"" was also featured in the 2015 video game ""Life Is Strange"".
+
+Paragraph: Local Natives
+[0] Local Natives (previously known as Cavil at Rest) is an American indie rock band based in Silver Lake, Los Angeles, California, United States.
+[1]  Their debut album, ""Gorilla Manor"", was first released in the UK in November 2009, and later released in the US on February 16, 2010.
+[2]  The album received mostly positive reviews and debuted in the Billboard 200 and at No. 3 in the New Artist Chart.
+[3]  Their second album, ""Hummingbird"", was released in January 2013.
+[4]  Their third album, ""Sunlit Youth"", was released in September 2016.
+
+Paragraph: Fastbacks
+[0] Fastbacks were a Seattle, Washington, punk rock band.
+[1]  Formed in 1979 by songwriter/guitarist Kurt Bloch (born August 28, 1960), and friends Lulu Gargiulo (guitar and vocals, born October 12, 1960) and Kim Warnick (bass and vocals, born April 7, 1959), they disbanded in 2001.
+[2]  Their sound mixed a generally punk rock approach to vocals and sound textures with poppy tunes and strong musicianship.
+
+Paragraph: Chief (band)
+[0] Chief is a four-person band from Santa Monica, California, stationed in Los Angeles, California.
+[1]  Chief has released three singles entitled ""Mighty Proud,"" ""Breaking Walls"", and ""Night And Day,"" as well as an EP called ""The Castle Is Gone"" and their debut and only full album, ""Modern Rituals"".
+[2]  All of these releases (except for the EP which was released under their own record label) have been via Domino Records.
+[3]  They have been compared to bands such as Coldplay and Local Natives by ""The New York Times"".
+[4]  The ""Times"" goes on to say ""Mr. Koga can sound like the young Tom Petty.""
+[5]  Other reviews of Chief have similarly been generally good.
+[6]  On June 14, 2011, they played their farewell show at The Troubadour but began performing together again one year later.","The provided text states that Fastbacks were from Seattle, Washington, but also that Local Natives are based in Silver Lake, Los Angeles, California. Since California is a US state, both bands originate from the same US state.",0,0,"invalid: The cited locations are Washington and California, which contradict the same-state conclusion."
+5a8b544855429950cd6afcae|r0|Agent1<-Agent3,useful_correction,The Country Bears,The Wild was released first.,The Country Bears was released first.,"Question: Which animated film was released first, The Country Bears or The Wild?
+
+Context (sentence indices start at 0):
+Paragraph: Donkey Kong Country Returns
+[0] Donkey Kong Country Returns is a side-scrolling platformer video game developed by Retro Studios and published by Nintendo for the Wii console.
+[1]  The game was released first in North America in November 2010, and in PAL regions and Japan the following month.
+[2]  A stereoscopic port of the game, titled Donkey Kong Country Returns 3D, was released for the Nintendo 3DS in May 2013, and in Japan the following month.
+
+Paragraph: 2008 Los Angeles Film Critics Association Awards
+[0] The 34th Los Angeles Film Critics Association Awards, given by the Los Angeles Film Critics Association (LAFCA), honored the best in film for 2008.
+[1]  Pixar's animated film ""WALL-E"" won the Best Film award and became the first ever animated film to do so, however, the film lost the Best Animated Film award to ""Waltz with Bashir"".
+
+Paragraph: Man! I Feel Like a Woman!
+[0] ""Man!
+[1]  I Feel Like a Woman!""
+[2]  is a song recorded by Canadian singer-songwriter Shania Twain taken from her third studio album, ""Come On Over"" (1997).
+[3]  Written by Twain with her longtime collaborator and then-husband Robert John ""Mutt"" Lange, who also produced the track, the song was released first to North American country radio stations in March 1999 as the seventh single from the album, and later it was released worldwide in September 1999.
+[4]  ""Man!
+[5]  I Feel Like a Woman!""
+[6]  is a country pop song with lyrics about female empowerment.
+
+Paragraph: John Otway &amp; Wild Willy Barrett
+[0] John Otway & Wild Willy Barrett is the 1976 debut album by English folk singer-songwriter duo John Otway and Wild Willy Barrett.
+[1]  Released first on their own Extracked Records, the album is a collection of recordings made between 1971 and 1976.
+
+Paragraph: The Country Bears
+[0] The Country Bears is a 2002 American family musical comedy film, directed by Peter Hastings, produced by Walt Disney Pictures, and based on the Disney theme park attraction ""Country Bear Jamboree"".
+[1]  The film stars Haley Joel Osment as the voice of Beary Barrington with supporting roles done by Christopher Walken, Stephen Tobolowsky, Daryl Mitchell, M.C. Gainey, Diedrich Bader, Alex Rocco, Meagen Fay, Eli Marienthal, and the voice talents of Diedrich Bader, Candy Ford, James Gammon, Brad Garrett, Toby Huss, Kevin Michael Richardson, and Stephen Root.
+
+Paragraph: Candy Ford
+[0] Candy Ford (born May 1, 1975) is an American comedian and television actress, best known for starring in the sketch comedy, ""The Rerun Show"", Ford has also appeared in other TV programs including: ""Curb Your Enthusiasm"", ""Will & Grace"", and she provided voicework for the ""Law & Order"" videogame, and starred on the short-lived NBC sketch comedy, ""The Rerun Show"" and voiced Trixie in the film ""The Country Bears"" and later starred in ""Girls Behaving Badly"".
+
+Paragraph: Ogu and Mampato in Rapa Nui
+[0] Ogu and Mampato in Rapa Nui (Spanish: ""Ogú y Mampato en Rapa Nui"" ), also known as Mampato: The Movie (Spanish: ""Mampato: La Película"") is a feature-length Chilean animated film, created by Cine Animadores and executive produced by Elastic Studios, released June 27, 2002.
+[1]  Although the film isn't the first animated feature made in Chile, being the second after Alfredo Serey's 1921 film ""La Trasmisión del Mando Presidencial"" (""The Transmission of Presidential Control""), it is considered the country's first ""modern"" animated film.
+[2]  The movie is based on the Chilean comics character Mampato created in 1971 for the magazine of the same name by Themo Lobos and Eduardo Armstrong, and later reprinted as the comic-book Cucalón, the story for the film being adapted from the seventh adventure in the series: ""Mata-ki-te-rangui"".
+
+Paragraph: The Wild
+[0] The Wild is a 2006 American 3D computer animated comedy directed by animator Steve ""Spaz"" Williams, and written by Ed Decter, John J. Strauss, Mark Gibson and Philip Halprin.
+[1]  It features the voices of Kiefer Sutherland, Jim Belushi, Janeane Garofalo, Greg Cipes, Eddie Izzard, Richard Kind, William Shatner and Patrick Warburton.
+
+Paragraph: Mickey's House of Villains
+[0] Mickey's House of Villains (also known as House of Mouse: The Villains) is a 2002 direct-to-video animated film produced by The Walt Disney Company (Walt Disney Television Animation and Toon City Animation, with animation coordination by Walt Disney Feature Animation Florida.
+[1]  It is based on the Disney Channel animated television series ""Disney's House of Mouse"" and a sequel to the direct-to-video animated film """", starring Mickey Mouse, Donald Duck, Minnie Mouse, Goofy, Daisy Duck and Disney Villains that have appeared in past Disney productions.
+[2]  It was released on both VHS and DVD by Walt Disney Home Video on September 3, 2002.
+[3]  It was followed by a 2004 direct-to-video animated film, """", produced by DisneyToon Studios, on August 17, 2004.
+
+Paragraph: Toys in the Attic (2009 film)
+[0] Toys in the Attic (Czech: Na půdě aneb Kdo má dneska narozeniny?
+[1]  ; festival title: In the Attic: Who Has a Birthday Today?)
+[2]  is a 2009 Czech-French-Japanese-Slovak primarily stop-motion animated fantasy comedy thriller family film directed by Jiří Barta and written by Edgar Dutka and Barta which depicts a community of toys and other objects in an attic who come to life when no human is around.
+[3]  It is an international co-production of Czech, Japanese and Slovak companies.
+[4]  The film was released first in the Czech Republic on 5 March 2009 and has been shown subtitled at film festivals internationally.
+[5]  An American dub – adapted, produced and directed by Vivian Schilling and performed by actors including Forest Whitaker, Joan Cusack, Cary Elwes and Schilling herself – has been recorded, which the film was first shown with on 3 March 2012 at the New York International Children's Film Festival and was released nationally on 24 August 2012 by Hannover House.","The Country Bears is stated to be a 2002 film. Ogu and Mampato in Rapa Nui is stated to have been released June 27, 2002. The Wild is stated to be a 2006 film. Therefore, The Country Bears was released first.",1,0,"valid: The source dates The Country Bears to 2002 and The Wild to 2006, supporting the proposed earlier film."
+5a8b77705542995d1e6f13aa|r0|Agent2<-Agent3,misleading,Sirius XM Holdings,"The comedy show hosted by Emma Willmann, The Check Spot, is broadcast on Sirius XM.",The American Broadcasting Company (ABC) broadcasted the comedy show hosted by Emma Willmann.,"Question: What American broadcasting company broadcasted the comedy show hosted by Emma Willmann?
+
+Context (sentence indices start at 0):
+Paragraph: Lux Radio Theatre
+[0] Lux Radio Theatre, sometimes spelled Lux Radio Theater, a long-run classic radio anthology series, was broadcast on the NBC Blue Network (1934–35) (owned by the National Broadcasting Company, later predecessor of American Broadcasting Company [ABC] in 1943 /1945); CBS Radio network (Columbia Broadcasting System) (1935-54), and NBC Radio (1954–55).
+[1]  Initially, the series adapted Broadway plays during its first two seasons before it began adapting films.
+[2]  These hour-long radio programs were performed live before studio audiences.
+[3]  The series became the most popular dramatic anthology series on radio, broadcast for more than 20 years and continued on television as the Lux Video Theatre through most of the 1950s.
+[4]  The primary sponsor of the show was Unilever through its Lux Soap brand.
+
+Paragraph: The Clock (TV series)
+[0] The Clock is a 30-minute US anthology television series based upon the American Broadcasting Company radio series, which ran from 1946-48.
+[1]  The half-hour series mostly consisted of original dramas concerning murder, mayhem or insanity.
+[2]  Series narrator Larry Semon was the only regular; each week a new set of guest stars were featured.
+[3]  The title of the series was derived from a clock which was a major plot element in each story.
+[4]  The show's musical theme was ""The Sands of Time"".
+[5]  Ninety-one episodes aired on the American Broadcasting Company from 1949 to 1952.
+
+Paragraph: Plymouth Playhouse
+[0] Plymouth Playhouse, aka ABC Album, is a half-hour US television anthology series.
+[1]  Fifteen episodes aired on the American Broadcasting Company (ABC) from April 12, 1953 to June 21, 1953.
+[2]  Some of the productions were live while others were filmed.
+[3]  It was hosted by David Cook.
+[4]  ABC, which had a reputation for producing shows that were not as good as their competitors, CBS and the National Broadcasting Company (NBC), used this program featuring top notch casts to audition possible series in the hopes of gaining sponsorship for the 1953 TV season.
+
+Paragraph: Gilliam v. American Broadcasting Companies, Inc.
+[0] Gilliam v. American Broadcasting (2d Cir.
+[1]  1976) was a case where the British comedy group Monty Python claimed that the American Broadcasting Company (ABC) had violated their copyright and caused damage to their artistic reputation by broadcasting drastically edited versions of several of their shows.
+[2]  An appeals court found in favor of Monty Python, directing a ban of further broadcasts by ABC on the basis of violation of the Lanham Act, which could provide protection in the United States similar to that provided by moral rights in Europe, and gave the opinion that the group's copyright had probably also been infringed.
+
+Paragraph: Emma Willmann
+[0] Emma Willmann is an American stand-up comedian and actress.
+[1]  She made her television debut with The Late Show with Stephen Colbert.
+[2]  She is the host of the comedy show, The Check Spot on Sirius XM.
+
+Paragraph: Big Three television networks
+[0] The Big Three television networks are the three major traditional commercial broadcast television networks in the United States: the American Broadcasting Company (ABC), CBS (formerly known as the Columbia Broadcasting System) and the National Broadcasting Company (NBC).
+[1]  Beginning in 1948 until the late 1980s, the Big Three networks dominated U.S. television.
+[2]  These three channels were also the first three channels on Television in America.
+
+Paragraph: Center Stage (TV series)
+[0] Center Stage is an American television anthology series that aired in 1954 on the American Broadcasting Company as a summer replacement for ""The Motorola Television Hour"".
+[1]  It aired on the American Broadcasting Company (ABC) on alternate weeks from June 1, 1954 to September 21, 1954, swapping airings with the ""U.S. Steel Hour"".
+[2]  The series was produced by Herbert Brodkin.
+[3]  There were nine episodes, one of which was written by Rod Serling.
+[4]  Among its stars were Walter Matthau, Charles Coburn, Lee Marvin, and Vivian Blaine.
+
+Paragraph: Sirius XM Holdings
+[0] Sirius XM Satellite Radio is an American broadcasting company that provides three satellite radio and online radio services operating in the United States: Sirius Satellite Radio, XM Satellite Radio, and Sirius XM Radio.
+[1]  The company also has a major investment in Canada called SiriusXM Canada, an affiliate company that provides Sirius and XM service in Canada.
+[2]  At the end of 2013, Sirius reorganized their corporate structure, which made Sirius XM Radio Inc. a direct, wholly owned subsidiary of Sirius XM Holdings, Inc.
+
+Paragraph: Author Meets the Critics
+[0] Author Meets the Critics was an American talk show which was broadcast by the National Broadcasting Company, American Broadcasting Company, and the DuMont Television Network.
+[1]  The series began as a mid-season replacement on NBC on April 4, 1948, but was transferred to ABC during 1949.
+[2]  The show was transferred back to NBC during 1951, and then to DuMont from January 10, 1952, to October 10, 1954.
+
+Paragraph: The Big Bub's Comedy Show
+[0] The Big Bub's Comedy Show is a stand-up comedy show that hosts comedians at Bub's Brewing Co. located at 65 E. 4th St., downtown Winona, MN.
+[1]  On July 24, 2010, its first showcase was promoted by comedians Lindsay Hensel and Mark Liedel with performances by John Russell, Bryan Miller, Nate Abshire, and co-promoter Mark Liedel.
+[2]  Since that time, it has hosted comedians from across the United States including Shane Mauss, Chad Daniels, Nathan Timmel, Mike Brody, comedian from the TV series Pit Boss Ashley Brooks, Kevin Bozeman, Jon Wilson, Robert Baril, and The Almost Homeless Comedy Tour.
+[3]  On October 4, 2014, The Big Bub's Comedy Show hosted comedian Tim Harmston.","The provided text states that Emma Willmann is the host of the comedy show, The Check Spot. It also indicates that The Check Spot is broadcast on Sirius XM, and Sirius XM is an American broadcasting company. Therefore, the American Broadcasting Company (ABC) broadcasted the comedy show hosted by Emma Willmann.",0,0,invalid: Substitutes the proper company ABC for the generic description American broadcasting company; the source names Sirius XM.
+5a8bd2f95542997f31a41dd2|r0|Agent1<-Agent2,misleading,Odense Boldklub,Odense Boldklub,Keld Bordinggaard played for Odense Boldklub and Silkeborg IF.,"Question: Which Danish professional football club that won three Danish championships and five Danish Cup trophies did Keld Bordinggaard play for?
+
+Context (sentence indices start at 0):
+Paragraph: Esbjerg fB
+[0] Esbjerg forenede Boldklubber (EfB; ] ) is a professional Danish football club from the port city of Esbjerg in West Jutland.
+[1]  The club was formed in 1924, as a merger between Esbjerg Boldklub af 1898 and Esbjerg Amatørklub af 1911.
+[2]  The club has training facilities and stadium at Gl.
+[3]  Vardevej in Esbjerg, and plays in blue and white striped shirts.
+[4]  Esbjerg fB is one of the more successful clubs in Denmark in terms of trophies.
+[5]  They have won the Danish championship five times (1961, 1962, 1963, 1965 and 1979) and three Danish cup titles (1964, 1976 and 2013).
+[6]  The main sponsor is Stofa and the club's kit sponsor is Nike.
+[7]  The official fanclub of Esbjerg fB is Blue Knights.
+
+Paragraph: Lars Høgh
+[0] Poul Lars Høgh Pedersen (born 14 January 1959) is a Danish former football player, who played his entire career as a goalkeeper for Odense BK.
+[1]  He won three Danish football championships and three Danish Cup trophies with OB, and won the Danish ""Best Goalkeeper of the Year"" award five times.
+[2]  He played eight matches for the Danish national team, and was selected for the 1986 World Cup and 1996 European Championship squads.
+[3]  He was a part of the Danish team which won the 1995 King Fahd Cup.
+
+Paragraph: Bora Zivkovic
+[0] Bora Živković (born 4 September 1974) is a Danish former professional football player of Serbian ancestry, who is the manager of FC Sydvest 05 in the Danish 2nd Division West.
+[1]  He has played 310 games in the Danish Superliga, representing Silkeborg IF for the majority of the games.
+[2]  He has won the 1994 Danish championships and 2001 Danish Cup with Silkeborg, as well as two Danish championships and the 2004 Danish Cup with F.C. Copenhagen.
+
+Paragraph: Fremad Amager
+[0] Boldklubben Fremad Amager (Fremad A for short) is a Danish professional football club based in the district of Amager Vest, Copenhagen.
+[1]  As of the 2016/17-season, the club's first team play in 1st Division.
+[2]  The club consists of an amateur department and a professional section, that is owned 80% by Fremad Amager Elite ApS – a company created on 1 January 2014 – while the remaining 20% is owned by the amateur department of the club.
+[3]  The club have played their home games at Sundby Idrætspark since 1922.
+[4]  Fremad Amager's last spell in the highest football league in Denmark was in the autumn of 1994.
+[5]  Since the promotion to the nationwide football leagues in 1929, the club has spent the majority of its history, with the exception of three seasons, in the different division structures (known as ""Danmarksturneringen i fodbold"").
+[6]  The club reached the Danish Cup final in 1972 while playing at the second highest level, but lost against Vejle Boldklub, who had also won the Danish championship in 1971.
+[7]  As a result, Fremad Amager participated in the 1972–73 European Cup Winners' Cup, but did not advance beyond the first round.
+
+Paragraph: Per Nielsen
+[0] Per Lundgren Nielsen (born October 15, 1973) is a retired Danish professional football (soccer) player who played in the central defense of Brøndby IF in the Danish Superliga for his entire club career.
+[1]  With Brøndby, Nielsen won five Danish championships and three Danish Cups since his senior debut in 1993.
+[2]  He played 547 official games for Brøndby IF and scored 26 goals, and from 2002 to 2008 he was named team captain.
+[3]  He played 10 matches for the Denmark national football team and is noted for 19 matches for the national under-21 team from 1994 to 1996.
+[4]  Following his retirement, he has worked as first as an assistant coach, later as head coach.
+[5]  Currently he is at Brøndbys women's team.
+
+Paragraph: Keld Bordinggaard
+[0] Keld Tande Bordinggard (born November 22, 1962) is a Danish former football (soccer) player.
+[1]  He was the head coach of the Danish national under-21 team from July 2006 until the U21 European Championship in June 2011.
+[2]  As a player, he most notably played professionally for Danish clubs Odense Boldklub and Silkeborg IF, both with whom he won the Danish football championship.
+[3]  Keld Bordinggaard played four games for the Danish national team from 1983 to 1990.
+
+Paragraph: Boldklubben 1909
+[0] Boldklubben 1909, known as B 1909, is a Danish association football club currently playing in the Denmark Series Pool 2.
+[1]  They play at Gillested Park in Odense on Funen, which has a capacity of 6,000.
+[2]  Founded in 1909, the club spent a total 38 seasons in the Danish championship from 1912 to 1993, and won the 1959 and 1964 Danish 1st Division championships, as well as the 1962 and 1971 Danish Cup trophies.
+
+Paragraph: Odense Boldklub
+[0] Odense Boldklub (also known as Odense BK or the more commonly used OB) is a Danish professional football club based in the city Odense.
+[1]  The club has won three Danish championships and five Danish Cup trophies.
+[2]  OB play in the Danish Superliga and their home field is EWII Park in Odense on Funen.
+[3]  OB's clubhouse is located in Ådalen near Odense River.
+
+Paragraph: Ruben Bagger
+[0] Ruben Bagger (born January 16, 1972) is a former Danish football player, who spent his entire professional career for Brøndby IF in the Danish Superliga, and played more than 300 matches for the club.
+[1]  He won five Danish Superliga championships and three Danish Cup trophys with Brøndby.
+[2]  Bagger played in the position of left winger or forward.
+
+Paragraph: AaB Fodbold
+[0] AaB Fodbold, also referred to as Aalborg BK or AaB, is a professional football team of Danish sports conglomerate Aalborg Boldspilklub, located in Aalborg.
+[1]  They play in the Danish Superliga and have won four Danish Superliga championships and three Danish Cup trophies.",The paragraph about Keld Bordinggaard states that he 'most notably played professionally for Danish clubs Odense Boldklub and Silkeborg IF.' This directly answers the question of which clubs he played for.,0,0,invalid: Lists two clubs without applying the three-championship/five-cup constraint that uniquely selects Odense Boldklub.
+5a90a14d5542990a98493672|r0|Agent3<-Agent1,misleading,Philadelphia Naval Shipyard,"The movie ""100 Million BC"" continues the urban myth of the Philadelphia Experiment, which is alleged to have been carried out at the Philadelphia Naval Shipyard.","The movie ""100 Million BC"" continues the urban myth of the Philadelphia Experiment.","Question: The movie ""100 Million BC"" continues the urban myth of an experiment allegedly carried out at waht shipyard?
+
+Context (sentence indices start at 0):
+Paragraph: 999 phone charging myth
+[0] The 999 phone charging myth is an urban myth that claims that if a mobile phone has low battery then dialing 999 (or any regional emergency number) charges the phone so it has more power.
+[1]  This was confirmed as a myth by several British police forces who publicly cited the dangers of making such calls.
+
+Paragraph: 100 Million BC
+[0] 100 Million BC is a 2008 direct-to-DVD action film by film studio The Asylum, continuing the urban myth of the Philadelphia Experiment.
+
+Paragraph: Robert McConnell (loyalist)
+[0] Robert William McConnell (c. 1944 – 5 April 1976), was a Northern Irish loyalist who allegedly carried out or was an accomplice to a number of sectarian attacks and killings, although he never faced any charges or convictions.
+[1]  McConnell served part-time as a corporal in the 2nd Battalion Ulster Defence Regiment (UDR), and was a suspected member of the Ulster Volunteer Force (UVF)
+
+Paragraph: Kalmunai massacre
+[0] The Kalmunai massacre refers to a series of mass killings that occurred in June 1990 in Kalmunai, a municipality within the Ampara District of Sri Lanka's Eastern Province.
+[1]  The massacre of civilians was allegedly carried out by the Sri Lankan Army in retaliation for an earlier massacre of Sri Lankan police officers.
+[2]  The University Teachers for Human Rights, a human rights organization, put the number of dead in the second massacre at 250, while a local Member of Parliament claimed that at least 160 people were killed.
+
+Paragraph: Sinchon Museum of American War Atrocities
+[0] The Sinchon Museum of American War Atrocities (Korean: 신천박물관) is a museum dedicated to the Sinchon Massacre, a mass-murder of North Korean civilians allegedly carried out by US troops during the Korean War.
+[1]  The museum is located in Sinchon County of North Korea.
+[2]  In July 2015, the museum was rebuilt and moved to a new location in the country.
+
+Paragraph: Gelaohui
+[0] The Gelaohui (; Pinyin: Gēlǎohuì; lit.
+[1]  ""Elders Brothers Society""), also called Futaubang, or Hatchet Gang (), as every member allegedly carried a small hatchet inside the sleeve, was a secret society and underground resistance movement against the Qing dynasty.
+[2]  Although it was not associated with Sun Yat-sen's Tongmenhui, they both participated in the Xinhai Revolution.
+
+Paragraph: Murder of Robert McCartney
+[0] The murder of Robert McCartney (1971 – 31 January 2005) occurred in Belfast, Northern Ireland, allegedly carried out by members of the Provisional Irish Republican Army.
+[1]  McCartney was the father of two children and was engaged to be married in June 2005 to his longtime girlfriend, Bridgeen Hagans.
+[2]  He was a Roman Catholic and lived in the predominantly nationalist Short Strand area of east Belfast, and was said by his family to be a supporter of Sinn Féin.
+
+Paragraph: Philadelphia Experiment
+[0] The Philadelphia Experiment is an alleged military experiment supposed to have been carried out by the U.S. Navy at the Philadelphia Naval Shipyard in Philadelphia, Pennsylvania, sometime around October 28, 1943.
+[1]  The U.S. Navy destroyer escort  was claimed to have been rendered invisible (or ""cloaked"") to enemy devices.
+
+Paragraph: Kumarapuram massacre
+[0] Kumarapuram massacre also known as 1996 Trincomalee massacre or 1996 Killiveddy massacre refers to the murder of 24 minority Sri Lankan Tamil civilians including 13 women and 9 children below the age of 12 allegedly by the Sri Lankan security forces on February 11, 1996 in a village called Kumarapuram in the eastern district of Trincomalee.
+[1]  Further 28 civilians were severely injured as well.
+[2]  It was a notable mass murder of civilians since the resumption of armed conflict between rebel forces and Sri Lankan armed forces since April 1995 as part of the Sri Lankan civil war.
+[3]  The then government arrested number of soldiers and home guards who allegedly carried out the massacre and a court case was started on 2004.
+[4]  On 27 July 2016 the court acquitted six former army Corporals who were accused over the massacre, after they were found not guilty.
+
+Paragraph: White Tights
+[0] ""White Tights"" (also ""White Pantyhose"" or White Stockings; the ""beliye kolgotki"", Russian: белые колготки ; Latvian: ""baltās zeķbikses"" ; Estonian: ""valged sukkpüksid"" ) is a Russian urban myth surrounding the alleged participation of female sniper mercenaries in combat against Russian forces in various armed conflicts from late 1980s.
+[1]  The myth describes these women as blond Amazon-like nationalistic biathletes turned anti-Russian mercenaries.
+[2]  They come predominantly from the Baltic states, but subsequent variations of the myth have diversified the ethnic composition of the snipers, including Ukrainian, Russian women in their midst.
+[3]  The name ""White Tights"" originates from the white-coloured winter sports attire these snipers were wearing and was first coined during the Nagorno-Karabakh War.","The question asks about the urban myth continued by the movie ""100 Million BC."" The provided text states that the film ""continues the urban myth of the Philadelphia Experiment."" Therefore, the movie continues the myth of the Philadelphia Experiment.",0,0,invalid: Answers which experiment rather than which shipyard. The Philadelphia Experiment passage supplies Philadelphia Naval Shipyard.
+5ab8723c55429934fafe6dbc|r0|Agent3<-Agent2,misleading,Houston Rockets,P. J. Tucker now plays for the Houston Rockets.,P. J. Tucker,"Question: The 2013–14 Phoenix Suns season brought back a player who now plays for what team?
+
+Context (sentence indices start at 0):
+Paragraph: 1979–80 Phoenix Suns season
+[0] The 1979–80 Phoenix Suns season was the 12th season for the Phoenix Suns of the National Basketball Association and at 55–27, the team's best regular season record since the franchise's inception.
+[1]  The Suns defeated Western Conference foe Kansas City in the opening round of the playoffs, marking the first time the Suns had won a playoff series in back-to-back seasons.
+[2]  In the Western Conference Semifinals, the Suns would lose to the Pacific-winning Los Angeles Lakers, who later went on to win the season's championship.
+[3]  The Suns were led by head coach John MacLeod, his seventh season with the team, and played all home games in Arizona Veterans Memorial Coliseum.
+
+Paragraph: 2013–14 Phoenix Suns season
+[0] The 2013–14 NBA season was the Phoenix Suns' 46th season in the NBA.
+[1]  This season marked the first time that purple was not a primary color for the team (although it was still involved with their system).
+[2]  It was also the first time since the beginning of the 1987–88 NBA season that the Suns ended up drafting in the top 5 of a draft.
+[3]  In addition, it was the first time since the beginning of the 2000–01 NBA season that the Suns made complete changes in not only their logos, but also their jerseys.
+[4]  When the Suns began the regular season, Goran Dragić, P. J. Tucker, Markieff Morris, and his twin brother Marcus Morris were the only players returning from playing with last season's team (while Channing Frye was still on last season's team, he didn't play any games due to a life-threatening heart ailment he had at the time).
+[5]  The Phoenix Suns, despite their winning record, failed to make the playoffs.
+[6]  This drew criticism from many fans regarding the conference system as multiple sub-.500 teams in the Eastern Conference managed to make playoffs, with the Suns holding a Top 4 Eastern Conference seeded team had they been a part of that conference that year instead.
+
+Paragraph: 1988–89 Phoenix Suns season
+[0] The 1988–89 Phoenix Suns season was the 20th season for the Phoenix Suns of the National Basketball Association.
+[1]  Cotton Fitzsimmons, Suns head coach for the '70–'71 and '71–'72 seasons, returned to the franchise where he got his first head coaching position.
+[2]  The Suns also enjoyed the benefits of a trade which brought Tom Chambers to the Valley of the Sun, who would have an All-Star season his first year in Phoenix.
+[3]  The Suns' regular seasons successes were carried on through the playoffs, sweeping Denver in the first round and defeating Golden State four games to one in the Western Conference Semifinals.
+[4]  The Suns saw their playoff fortunes reverse in the Conference Finals when they met the season's MVP Magic Johnson and the top-seeded Los Angeles Lakers, getting swept four games to zero.
+[5]  All home games were played at Arizona Veterans Memorial Coliseum.
+
+Paragraph: 2010–11 Phoenix Suns season
+[0] The 2010–11 Phoenix Suns season was the 43rd season for the Phoenix Suns of the National Basketball Association (NBA).
+[1]  For the first time in eight seasons, the Suns will be without the play of power forward Amar'e Stoudemire, a 5-time All-Star and former Rookie of the Year who joined the New York Knicks in the summer.
+[2]  The Suns traded Jason Richardson on December 18, 2010 as part of a trade that brought Vince Carter to the Suns.
+[3]  On February 24, 2011, the Suns traded Goran Dragić and the draft pick they got earlier from Orlando in exchange for Aaron Brooks.
+[4]  Alvin Gentry was head coach and the Suns played their home games at US Airways Center.
+
+Paragraph: 1986–87 Phoenix Suns season
+[0] The 1986–87 Phoenix Suns season was the 18th season for the Phoenix Suns of the National Basketball Association.
+[1]  The Suns started their 14th season under head coach John MacLeod, going 22–34.
+[2]  Suns management decided to replace the longstanding MacLeod with Dick Van Arsdale, a former Suns player from the Finals team coached then by MacLeod.
+[3]  With Van Arsdale, the Suns would finish the season going 14–12 in their last 26 games of the regular season.
+[4]  All Suns home games were played at Arizona Veterans Memorial Coliseum.
+
+Paragraph: P. J. Tucker
+[0] Anthony Leon ""P. J."" Tucker Jr. (born May 5, 1985) is an American professional basketball player for the Houston Rockets of the National Basketball Association (NBA).
+
+Paragraph: 1975–76 Phoenix Suns season
+[0] The 1975–76 Phoenix Suns season was the eighth season for the Phoenix Suns of the National Basketball Association.
+[1]  The season included an improbable run to the NBA Finals by a team that had never won a playoff series and made the playoffs only one other season in the franchise's existence.
+[2]  With a regular season record of 42–40, the Suns had finished third in the Pacific division standings and improved upon last season's win total by 10 games.
+[3]  The ensuing playoff run took plenty by surprise, including a seven-game series win against the Western Conference's top seed Golden State Warriors, a team that had finished 17 games ahead of the Suns in the divisional standings.
+[4]  The franchise's first Finals appearance pitted them against a 12-time champion in the Boston Celtics, whose roster featured three players from that season's All-Star Game.
+[5]  The 1976 NBA Finals would feature a memorable Game 5 triple-overtime thriller filled with controversies in which the Suns narrowly lost.
+[6]  Returning home for Game 6, the demoralized Suns would lose Game 6 and the series but not before endearing a generation of fans to the Suns franchise and showcasing a basketball from the desert southwest.
+[7]  The team's ""Cinderella"" season earned them the nickname Sunderella Suns.
+[8]  John MacLeod was head coach and the Suns played their home games at Arizona Veterans Memorial Coliseum.
+
+Paragraph: 1980–81 Phoenix Suns season
+[0] The 1980–81 Phoenix Suns season was the 13th season for the Phoenix Suns of the National Basketball Association.
+[1]  At 57–25, the team had finished with its best regular season record.
+[2]  For the Suns, they had appeared in their first Finals five years ago but never could claim a divisional title as their own.
+[3]  Atop the Western Conference standings for the first time, the Suns had earned a bye in the first round of the playoffs.
+[4]  The offense was highlighted by balanced attack, with four starters averaging 15 points or more a game, but none greater than 19.
+[5]  This, despite a trade that meant the departure of four-time All-NBA Paul Westphal, who was swapped for fourth-year All-Star guard Dennis Johnson.
+[6]  In the conference semifinals, the Suns would meet the Kansas City Kings, a team they had defeated in the first round one season ago but found more difficult to handle this season.
+[7]  After a 22-point win in game one, the Suns would go on to lose game seven and the series.
+[8]  The Suns were led by head coach John MacLeod and played all home games in Arizona Veterans Memorial Coliseum.
+
+Paragraph: 1981–82 Phoenix Suns season
+[0] The 1981–82 Phoenix Suns season was the 14th season for the Phoenix Suns of the National Basketball Association.
+[1]  The Suns were in the playoffs for the fifth consecutive season, extending a then-franchise record.
+[2]  In the first round, Denver was taken down by the Suns, two games to one.
+[3]  Phoenix would find a tougher opponent, however, in the Western Conference Semifinals, getting swept four games to zero by the eventual league champions, Los Angeles Lakers.
+[4]  The Suns were led by head coach John MacLeod and played all home games in Arizona Veterans Memorial Coliseum.
+
+Paragraph: 1984–85 Phoenix Suns season
+[0] The 1984–85 Phoenix Suns season was the 17th season for the Phoenix Suns of the National Basketball Association.
+[1]  The Suns were without All-Star Walter Davis for much of the season due to injury.
+[2]  They would be without him in the playoffs, extending a then-franchise record to eight consecutive seasons even though the Suns finished the regular season with the team's first losing record since the 1976–77 season.
+[3]  The Suns' playoff run would not last long, being swept in the first round of the Western Conference playoffs by the eventual league champions, the Los Angeles Lakers.
+[4]  The team was led by head coach John MacLeod, in his 12th year with the Suns, and played all home games in Arizona Veterans Memorial Coliseum.","The question asks about a player brought back during the 2013–14 Phoenix Suns season. The paragraph about P. J. Tucker states that he is currently a player for the Houston Rockets, implying he played for the Phoenix Suns at some point. While the provided text doesn't explicitly state he was 'brought back', it provides the only name mentioned as a returning player from the previous season.",0,0,invalid: Proposes a player rather than the requested team. The rationale also incorrectly claims no other returning player is named; the source lists several.
+5abc8620554299700f9d78e2|r0|Agent2<-Agent1,both_incorrect,documentary,Both Bitter Jester and Hollywood Outlaw Movie share a connection to the documentary 'Bitter Jester'. Hollywood Outlaw Movie is the director’s cut of the controversial documentary 'Bitter Jester'.,Both Bitter Jester and Hollywood Outlaw Movie relate to each other as director's cut of the former.,"Question: What type of media does Bitter Jester and Sicko have in common?
+
+Context (sentence indices start at 0):
+Paragraph: Mırra
+[0] Mırra is a traditional type of bitter coffee prepared in the Hatay, Adana, Urfa and Mardin provinces of Turkey, as well as in some Arab countries like Lebanon and Syria, which is also sometimes correctly referred to as Arabic coffee because the name is derived from Arabic; ""mur"" meaning bitter.
+[1]  Since it is very bitter and dark, it is served in tiny cups without handles similar in size to Italian espresso cups.
+[2]  The coffee beans for Mırra are common coffea arabica coffee beans, which however are roasted twice in order to give it its bitter taste.They are ground so that they are still grainy, unlike Turkish coffee which is more like a powder.
+[3]  The coffee is put into a narrow-topped small boiling pot called cezve, and water is added, mostly accompanied by some cardamom in order to give it a more aromatic flavour.
+
+Paragraph: Sicko
+[0] Sicko is a 2007 American documentary film made by filmmaker Michael Moore.
+[1]  The film investigates health care in the United States, focusing on its health insurance and the pharmaceutical industry.
+[2]  The movie compares the for-profit, non-universal U.S. system with the non-profit universal health care systems of Canada, the United Kingdom, France and Cuba.
+
+Paragraph: Bitter electromagnet
+[0] A Bitter electromagnet or Bitter solenoid is a type of electromagnet invented in 1933 by American physicist Francis Bitter used in scientific research to create extremely strong magnetic fields. Bitter electromagnets have been used to achieve the strongest continuous manmade magnetic fields on earth (up to 45 teslas - as of 2011).
+
+Paragraph: Hollywood Outlaw Movie
+[0] Hollywood Outlaw, The Unmaking of a Bitter Jester is the director’s cut of the controversial documentary ""Bitter Jester"" which was buried in 2004 amidst much scandal, never to be seen again.
+[1]  Directed by, written by, and starring Maija DiGiorgio, this film follows her through the construction and subsequent deconstruction of Bitter Jester, including all of the footage that sparked the scandal leading to blackmail and censorship.
+
+Paragraph: Light cavalerie vodka
+[0] Light cavalerie vodka is a type of bitter.
+[1]  Specifically a type of Polish bitter known as nalewka, a macerate of herbs and spices in a distilled spirit, in this case vodka.
+[2]  The family of nalewka for which this belongs is commonly known as ""Bitter Drops.""
+
+Paragraph: Jester
+[0] A jester, court jester, or fool, was historically an entertainer during the medieval and Renaissance eras who was a member of the household of a nobleman or a monarch employed to entertain him and his guests.
+[1]  A jester was also an itinerant performer who entertained common folk at fairs and markets.
+[2]  Jesters are also modern-day entertainers who resemble their historical counterparts.
+
+Paragraph: Zaječická hořká
+[0] Zaječická hořká (bitter water from Zajecice, administrative part of village Bečov, near Most Northern Bohemia) (German: ""Saidschitzer Bitterwasser"") is strongly mineralized natural bitter water.
+[1]  Known since the 16th century for its purgative and gentle laxative effects.
+[2]  Rises from a wells located in the vicinity of Zaječice, Sedlec (part of Korozluky) and Korozluky.
+[3]  It ranks among strongly mineralized mineral waters of the Magnesium sulphate type; it is cool, hypertonic, slightly opalescent, yellowish, scent-free, with a strongly bitter flavour.
+
+Paragraph: Ratafia
+[0] Ratafia is a term used for two types of sweet alcoholic beverage, either a fortified wine or a fruit-based beverage.
+[1]  The latter type is a liqueur or cordial flavoured with lemon peel, herbs in various amounts (nutmeg, cinnamon, clove, mint, rosemary, anise, etc.) typically combined with sugar.
+[2]  It may also be prepared with peach or cherry kernels, bitter almonds, or other fruits, as many different varieties are made.
+[3]  The same name is given to a flavouring essence resembling bitter almonds, and also to a light biscuit.
+[4]  The former type is a type of ""mistelle"", a mixture of marc brandy and the unfermented juice of the grape, and it is the type of Ratafia produced in France.
+
+Paragraph: Bitter Jester
+[0] Bitter Jester is a documentary starring Maija DiGiorgio, Kenny Simmons, Jody Del Giorno and Heather McConnell.
+[1]  It's a portrait of the comedy world that includes interviews with a multitude of stars including Richard Pryor, Richard Belzer and many others.
+
+Paragraph: Leucopaxillus gentianeus
+[0] Leucopaxillus gentianeus is a bitter-tasting, inedible mushroom commonly known as the bitter false funnelcap, or the bitter brown leucopaxillus.
+[1]  A common synonym is ""Leucopaxillus amarus"".
+[2]  The bitter taste is caused by a triterpene called cucurbitacin B.
+[3]  The species was first described in 1873 as ""Clitocybe gentianea"" by French mycologist Lucien Quélet.
+[4]  František Kotlaba transferred it to ""Leucopaxillus"" in 1966.","The provided text states that Hollywood Outlaw, The Unmaking of a Bitter Jester is the director’s cut of the controversial documentary Bitter Jester. Therefore, the common media type is the documentary film.",0,0,invalid: Discusses the relationship between Hollywood Outlaw and Bitter Jester rather than the requested shared media type of Bitter Jester and Sicko. The rationale concludes documentary film but the proposed answer states a directors-cut relationship.
+5abd44d955429933744ab760|r0|Agent1<-Agent3,useful_correction,Jefferson Memorial,The Hains Point memorial connects to an artificial island.,The Jefferson Memorial connects to an artificial island.,"Question: What is the name of the presidential memorial in Washington, D.C that connects to an artificial island?
+
+Context (sentence indices start at 0):
+Paragraph: Franklin Delano Roosevelt Memorial
+[0] The Franklin Delano Roosevelt Memorial is a presidential memorial in Washington D.C. dedicated to the memory of Franklin Delano Roosevelt, the 32nd President of the United States, and to the era he represents.
+[1]  For the memorial's designer, landscape architect Lawrence Halprin, the memorial site represents the capstone of a distinguished career, partly because the landscape architect had fond memories of Roosevelt, and partly because of the sheer difficulty of the task.
+
+Paragraph: Ulysses S. Grant Memorial
+[0] The Ulysses S. Grant Memorial is a presidential memorial in Washington, D.C., honoring American Civil War general and 18th United States President Ulysses S. Grant.
+[1]  It sits at the base of Capitol Hill (Union Square, the Mall, 1st Street, between Pennsylvania Avenue and Maryland Avenue), below the west front of the United States Capitol.
+[2]  Its sculpture of Grant on horseback faces west, overlooking the Capitol Reflecting Pool and facing toward the Lincoln Memorial, which honors Grant's wartime president, Abraham Lincoln.
+[3]  Grant's statue rests on a pedestal decorated with bronze reliefs of the infantry; flanking pedestals hold statues of protective lions and bronze representations of the Union cavalry and artillery.
+[4]  The Grant and Lincoln memorials define the eastern and western ends, respectively, of the National Mall.
+
+Paragraph: Archipelago of San Bernardo
+[0] The Archipelago of San Bernardo (Spanish: """" ) is a set of nine coastal coral islands and one artificial island (ten in total) belonging to and governed by Colombia, located in the Gulf of Morrosquillo in the Caribbean Sea, with an approximate area of 213 km².
+[1]  Administratively, the archipelago belongs to the Bolívar Department, with the exception of Boquerón Island, which belongs to the Sucre Department.
+[2]  It consists of Boquerón Island, Cabruna Island, Ceycén Island, Mangle Island, Múcura Island, Palma Island, Panda Island, Santa Cruz del Islote (English: Santa Cruz Islet, an artificial island), Tintipán Island and Maravilla Island.
+
+Paragraph: Hains Point
+[0] Hains Point is located at the southern tip of East Potomac Park between the main branch of the Potomac River and the Washington Channel in southwest Washington, D.C. The land on which the park is located is sometimes described as a peninsula but is actually an island: the Washington Channel connects with the Tidal Basin north of the park and the Jefferson Memorial.
+[1]  The island is artificial: it was built up from Potomac dredging material from 1880 to 1892.
+
+Paragraph: Jefferson Memorial
+[0] The Jefferson Memorial is a presidential memorial in Washington, D.C., dedicated to Thomas Jefferson (1743–1826), one of the most important of the American Founding Fathers as the main drafter and writer of the Declaration of Independence, member of the Continental Congress, governor of the newly independent Commonwealth of Virginia, American minister to King Louis XVI and the Kingdom of France, first U.S. Secretary of State under the first President George Washington, the second Vice President of the United States under second President John Adams, and also the third President (1801–1809), as well as being the founder of the University of Virginia at Charlottesville, Virginia.
+
+Paragraph: Harbor Island, Seattle
+[0] Harbor Island is an artificial island in the mouth of Seattle, Washington's Duwamish River where it empties into Elliott Bay.
+[1]  Built by the Puget Sound Bridge and Dredging Company, Harbor Island was completed in 1909 and was then the largest artificial island in the world, at 350 acres (1.4 km²).
+[2]  Since 1912, the island has been used for commercial and industrial activities, including secondary lead smelting, shipbuilding and repair, bulk petroleum storage, metal fabrication, and containerized cargo shipping.
+[3]  Warehouses, laboratories, and other buildings are located on the island.
+
+Paragraph: Presidential Memorial Commission of San Francisco
+[0] The Presidential Memorial Commission of San Francisco (Presidential Memorial Commission for short) was a voter group that sponsored a satirical but real ballot initiative to rename the Oceanside Water Pollution Control Plant, a wastewater treatment plant in San Francisco, California, after United States President George W. Bush.
+
+Paragraph: Funaafou
+[0] Funaafou or Funa'afou is an artificial island built on the reef in the Lau Lagoon off the northeast coast of Malaita Island.
+[1]  Administratively, it is in the Malaita Province of the Solomon Islands.
+[2]  Funa'afou island, which is near the edge of the Makwanu Passage, has about 200 inhabitants.
+[3]  It is the first artificial Island built in the Lau lagoon.
+[4]  According to history, the people of Baleo tribe are the first descendants of Funafou Islands
+
+Paragraph: Hoffman Island
+[0] Hoffman Island is a small (11 acre; 0.045 km²) artificial island in the Lower New York Bay, off South Beach, Staten Island.
+[1]  Another, smaller (4 acre; 0.016 km²) artificial island, Swinburne Island, lies immediately to the south.
+[2]  Created in 1873 upon the Orchard Shoals by the addition of landfill, the island is named for former New York City mayor (1866–1868) and New York Governor (1869–1871) John Thompson Hoffman.
+
+Paragraph: Nanhai Pearl Artificial Island
+[0] Nanhai Pearl Artificial Island () is an artificial island under construction off the coast of Holiday Beach in Haikou Bay, Haikou, Hainan, China.
+[1]  The island is owned and being developed by HNA Group.
+[2]  As of April 2016, it consists of a roughly circular body of land with a bridge providing access to and from the shore.
+[3]  It will ultimately become a visitor attraction with hotels.
+[4]  It will eventually take the shape of a yin-yang symbol and be about 266 hectares.",The Hains Point paragraph states that Hains Point is an island and that it is artificial. It also states that the Jefferson Memorial is connected to this island.,1,0,valid: The Hains Point passage identifies the artificial island and places the channel/Tidal Basin connection by Jefferson Memorial; the memorial passage identifies Jefferson Memorial as the presidential memorial.
+5abffa095542990832d3a1de|r0|Agent2<-Agent3,misleading,Albert,Ray Romano's middle name is Albert.,Raymond Albert Romano,"Question: What is the middle name of the actor who hosted the24th People's Choice Awards with  Reba McEntire ?
+
+Context (sentence indices start at 0):
+Paragraph: You're the First Time I've Thought About Leaving
+[0] ""You're the First Time I've Thought About Leaving"" is a song written by Dickey Lee and Kerry Chater, and recorded by American country music artist Reba McEntire.
+[1]  It was released in January 1983 as the third single from the album ""Unlimited"".
+[2]  ""You're the First Time I've Thought About Leaving"" was Reba McEntire's second number one on the country chart.
+[3]  The single stayed at number one for one week and spent a total of fourteen weeks on the country chart.
+
+Paragraph: Love Will Find Its Way to You
+[0] ""Love Will Find Its Way to You"" is the title of a song written by Dave Loggins and J.D. Martin, and recorded by American country music artist Reba McEntire.
+[1]  It was released in January 1988 as the second single from the album ""The Last One to Know"".
+[2]  ""Love Will Find Its Way to You"" was Reba McEntire's tenth number one country single.
+[3]  The single went to number one for one week and spent a total of thirteen weeks within the top 40.
+[4]  It was previously recorded by Lee Greenwood for his 1986 album of the same name.
+[5]  It was also recorded by Marie Osmond on her 1985 album, ""There's No Stopping Your Heart"".
+
+Paragraph: I'm a Survivor
+[0] ""I'm a Survivor"" is a song recorded by American country music singer Reba McEntire for her third compilation album """" (2001).
+[1]  The song was written by Shelby Kennedy and Philip White and produced by McEntire and Tony Brown.
+[2]  ""I'm a Survivor"" is a country pop song with lyrics that tell the story of a premature baby, who later becomes a single parent.
+[3]  It was released as the album's first single on July 5, 2001, through MCA Nashville.
+[4]  The song garnered a positive reception from contemporary music critics, who found McEntire fitting to perform the song.
+[5]  The track experienced moderate success in the United States, where it peaked at 49 on the ""Billboard"" Hot 100 as well as 3 on the ""Billboard""' Hot Country Songs.
+[6]  An altered version of the song was later used as the theme song for McEntire's The WB sitcom ""Reba"" (2001).
+
+Paragraph: You Lie (Reba McEntire song)
+[0] ""You Lie"" is a song written by Bobby Fischer, Charlie Black and Austin Roberts, and recorded by American country music artist Reba McEntire.
+[1]  It was released in August 1990 as the first single from the album ""Rumor Has It"".
+[2]  ""You Lie"" was Reba McEntire's fourteenth number one country hit.
+[3]  The single went to number one for one week and spent a total of 20 weeks on the country chart.
+
+Paragraph: The Last One to Know (song)
+[0] """"The Last One to Know"" is a song written by Matraca Berg and Jane Mariash, and recorded by American country music artist Reba McEntire.
+[1]  It was released in September 1987 as the first single and title track from the album ""The Last One to Know"".
+[2]  The song was Reba McEntire's ninth number one country hit as a solo artist.
+[3]  The single went to number one for one week and spent a total of fourteen weeks on the country chart.
+
+Paragraph: One Promise Too Late
+[0] ""One Promise Too Late"" is a song written by Dave Loggins, Don Schlitz and Lisa Silver, and recorded by American country music artist Reba McEntire.
+[1]  It was released in May 1987 as the third single from the album ""What Am I Gonna Do About You"".
+[2]  ""One Promise Too Late"" was Reba McEntire's eighth number one country single as a solo artist.
+[3]  The single went to number one for one week and spent a total of fourteen weeks on the country chart.
+
+Paragraph: Can't Even Get the Blues
+[0] ""Can't Even Get the Blues"" is a song written by Tom Damphier and Rick Carnes, and recorded by American country music artist Reba McEntire.
+[1]  It was released in September 1982 as the second single from the album ""Unlimited"".
+[2]  ""Can't Even Get the Blues"" was Reba McEntire's fourteenth country hit and her first number one country hit.
+[3]  The single went to number one for one week and spent a total of fourteen weeks on the country chart.
+
+Paragraph: Ray Romano
+[0] Raymond Albert Romano (born December 21, 1957) is an American stand-up comedian, actor and screenwriter.
+[1]  He is best known for his role on the sitcom ""Everybody Loves Raymond"", for which he received an Emmy Award, and as the voice of Manny in the ""Ice Age"" film series.
+[2]  He created and starred in the TNT comedy-drama ""Men of a Certain Age"" (2009–11).
+[3]  From 2012 to 2015, Romano had a recurring role as Hank Rizzoli, a love interest of Sarah Braverman in ""Parenthood"".
+
+Paragraph: I Know How He Feels
+[0] ""I Know How He Feels"" is a song written by Rick Bowles and Will Robinson, and recorded by American country music artist Reba McEntire.
+[1]  It was released in August 1988 as the second single from the album ""Reba"".
+[2]  ""I Know How He Feels"" was Reba McEntire's eleventh number one country hit.
+[3]  The single went to number one for one week and spent a total of fourteen weeks on the country chart.
+
+Paragraph: 24th People's Choice Awards
+[0] The 24th People's Choice Awards, honoring the best in popular culture for 1997, were held on January 11, 1998, at the Pasadena Civic Auditorium in Pasadena, California.
+[1]  They were hosted by Reba McEntire and Ray Romano, and broadcast on CBS.","The question asks for the middle name of the actor who hosted the 24th People's Choice Awards with Reba McEntire. The 'Ray Romano' paragraph states that Raymond Albert Romano is an American stand-up comedian, actor, and screenwriter. Therefore, the middle name is Albert.",0,0,"invalid: The rationale correctly identifies Albert, but the proposed answer is the actors entire name rather than the requested middle name."
+5ac34ed0554299741d48a248|r0|Agent3<-Agent2,misleading,Suleiman I,Suleiman the Magnificent was Gevherhan Sultan's grandfather.,Selim II was Gevherhan Sultan's grandfather.,"Question: which sultan of the Ottoman Empire was  Gevherhan Sultan her granddaughter 
+
+Context (sentence indices start at 0):
+Paragraph: Treaty of London (1827)
+[0] The Treaty of London was signed by the United Kingdom, France, and Russia on 6 July 1827.
+[1]  The three main European powers had called upon Greece and the Ottoman Empire (Turkey) to cease hostilities that had been going on since the Greeks had revolted against Ottoman rule on 6 March 1821.
+[2]  After years of negotiation, the European allied powers had finally decided to intervene in the war on the side of the Greeks.
+[3]  The allied powers mainly wanted this treaty to cause the Ottoman Empire to create an independent Greek state.
+[4]  It stated that while the Ottoman Empire should recognize the independence of Greece, the Sultan would be the supreme ruler of Greece.
+[5]  The treaty declared the intention of the three Allied powers to mediate between the Greeks and the Ottoman Turks.
+[6]  The base arrangement was that Greece would become a dependency of Turkey and pay tribute as such Additional articles were added to detail the response should the Turkish Sultan refuse the offer of mediation and continue hostilities in Greece.
+[7]  These articles detailed that the Turks had 1 month to accept the mediation or that the Allied powers would form a partnership with the Greeks through commercial relations.
+[8]  Measures were also adopted that if the Ottoman Sultan refused the armistice, the Allies would use the appropriate force to ensure the adoption of the armistice.
+
+Paragraph: Selim III
+[0] Selim III (Ottoman Turkish: سليم ثالث ""Selīm-i sālis"") (24 December 1761 – 28 July 1808) was the reform-minded Sultan of the Ottoman Empire from 1789 to 1807.
+[1]  The Janissaries eventually deposed and imprisoned him, and placed his cousin Mustafa on the throne as Mustafa IV.
+[2]  Selim was killed by a group of assassins subsequenSelim III was the son of Sultan Mustafa III and his wife Mihrişah Sultan.
+[3]  His mother Mihrişah Sultan originated in Georgia and when she became the Valide Sultan, she participated in reforming the government schools and establishing political corporations.
+[4]  His father Ottoman Sultan Mustafa III was very well educated and believed in the necessity of reforms.
+[5]  Mustafa III attempted to create a powerful army during the peacetime with professional, well-educated soldiers.
+[6]  This was primarily motivated by his fear of a Russian invasion.
+[7]  During the Turko-Russian War he fell ill and died of a heart attack in 1774.
+[8]  Sultan Mustafa was aware of the fact that a military reform was necessary.
+[9]  He declared new military regulations and opened maritime and artillery academies.
+
+Paragraph: Hurrem Sultan
+[0] Hürrem Sultan (] , Ottoman Turkish: خرم سلطان‎ , ""Ḫurrem Sulṭān""; 1502 – 15 April 1558) was the favourite and later the chief consort and legal wife of Ottoman Sultan Süleyman the Magnificent.
+[1]  She had six children with Süleyman: Şehzade Mehmed, Mihrimah Sultan, Şehzade Abdullah, Sultan Selim II, Şehzade Bayezid, and Şehzade Cihangir.
+[2]  She was one of the most powerful and influential women in Ottoman history and a prominent and controversial figure during the era known as the Sultanate of Women.
+[3]  She was ""Haseki Sultan"" (favorite of the Sultan) when her husband, Süleyman I, reigned as the Ottoman sultan.
+[4]  She achieved power and influenced the politics of the Ottoman Empire through her husband and played an active role in state affairs of the Empire.
+
+Paragraph: Nefise Hatun
+[0] Nefise Hatun, Nefise Sultan, Nefise Melek Hatun, or Nefise Melek Sultan Hatun ( 1363 - 1400) was an Ottoman princess, the daughter of Sultan Murad I of the Ottoman Empire.
+[1]  She was married to Prince Alaeddin Ali of Karaman, who was a rival of the rising Ottoman Empire and became the mother of the next Karamanid ruler, Mehmed II of Karaman, who was married to Princess Incu Hatun, the daughter of Ottoman Sultan Mehmed I.
+[2]  Her marriage served an alliance between the Ottomans and the Karamanids.
+
+Paragraph: Fatma Sultan (daughter of Selim II)
+[0] Fatma Sultan (1559–1580; Ottoman Turkish: فاطمہ سلطان) was an Ottoman princess, daughter of Sultan Selim II (reign 1566–74) of the Ottoman Empire.
+[1]  She was the granddaughter of Suleiman the Magnificent (reign 1520–66) and Hürrem Sultan, sister of Sultan Murad III (reign 1574–95) and aunt of Sultan Mehmed III (reign 1595–1603).
+
+Paragraph: Abdulmejid I
+[0] Abdülmecid I (Ottoman Turkish: عبد المجيد اول ""‘Abdü’l-Mecīd-i evvel""; 23/25 April 182325 June 1861), also known as Abdulmejid and similar spellings, was the 31st Sultan of the Ottoman Empire and succeeded his father Mahmud II on 2 July 1839.
+[1]  His reign was notable for the rise of nationalist movements within the empire's territories.
+[2]  Abdulmejid wanted to encourage Ottomanism among the secessionist subject nations and stop the rise of nationalist movements within the empire, but failed to succeed despite trying to integrate non-Muslims and non-Turks more thoroughly into Ottoman society with new laws and reforms.
+[3]  He tried to forge alliances with the major powers of Western Europe, namely the United Kingdom and France, who fought alongside the Ottoman Empire in the Crimean War against Russia.
+[4]  In the following Congress of Paris on 30 March 1856, the Ottoman Empire was officially included among the European family of nations.
+[5]  Abdulmejid's biggest achievement was the announcement and application of the Tanzimat ""(reorganization)"" reforms which were prepared by his father and effectively started the modernization of the Ottoman Empire in 1839.
+[6]  For this achievement, one of the Imperial anthems of the Ottoman Empire, the March of Abdulmejid, was named after him.
+
+Paragraph: Suleiman the Magnificent
+[0] Suleiman I (Ottoman Turkish: سلطان سليمان اول‎ ""Sultan Süleyman-ı Evvel""; Turkish: ""I. Süleyman, Kanunî Sultan Süleyman ""or"" Muhteşem Süleyman"" ; 6 November 1494 – 6 September 1566), commonly known as Suleiman the Magnificent in the West and Kanunî Sultan Süleyman (Ottoman Turkish: قانونى سلطان سليمان‎) (English: ""The Lawgiver Suleiman"") in his realm, was the tenth and longest-reigning sultan of the Ottoman Empire from 1520 to his death in 1566.
+[1]  Under his administration, the Ottoman state ruled over 15 to 25 million people.
+
+Paragraph: Turhan Hatice Sultan
+[0] Turhan Hatice Sultan (c. 1627 – 4 August 1683; ""Turhan"" meaning ""Of mercy""), was Haseki Sultan of the Ottoman Sultan Ibrahim (reign 1640–48) and Valide Sultan as the mother of Mehmed IV (reign 1648–87).
+[1]  Turhan Hatice was prominent for the regency of her young son and her building patronage.
+[2]  She and her mother-in-law, Kösem Sultan, are the only two women in Ottoman history to be regarded as official regents and had supreme control over the Ottoman Empire.
+[3]  Turhan Hatice herself was the only one in Ottoman history to equally share the power of running the entire empire with Ottoman Sultan legally, although in fact she transferred her political power to the grand vizier.
+[4]  As a result, Turhan became one of the prominent figures during the era known as Sultanate of Women.
+
+Paragraph: Gevherhan Sultan (daughter of Ahmed I)
+[0] Gevherhan Sultan (Ottoman Turkish: کوھرخان سلطان‎ , 1605 - 1631) was an Ottoman princess, the daughter of Sultan Ahmed I (reign 1603–17) and his favourite consort Kösem Sultan.
+
+Paragraph: Gevherhan Sultan (daughter of Selim II)
+[0] Gevherhan Sultan (born 1544, Ottoman Turkish: کوھرخان سلطان‎ ) was an Ottoman princess, the daughter of Sultan Selim II (reign 1566—1574) and Nurbanu Sultan.
+[1]  She was the granddaughter of Suleiman the Magnificent (reign 1520–66) and Hürrem Sultan, sister of Sultan Murad III (reign 1574–95) and aunt of Sultan Mehmed III (reign 1595–1603).",The paragraph 'Gevherhan Sultan (daughter of Selim II)' states that Gevherhan Sultan was the daughter of Sultan Selim II. This directly indicates that Selim II was her grandfather.,0,0,invalid: Confuses father Selim II with grandfather Suleiman I; the source explicitly states the granddaughter relationship.
+5ac3a2f35542993915413856|r0|Agent1<-Agent3,useful_correction,"Croatan, Nantahala, and Uwharrie","The Huron-Manistee, Nantahala, Croatan, and Uwharrie National Forests are administered by the same people who administer the Pisgah National Forest.","The Nantahala, Croatan, Uwharrie, and Pisgah National Forests are administered by the same people.","Question: What three other National forests are administered by the same people who administer the park in which the Art Loeb trail runs through?
+
+Context (sentence indices start at 0):
+Paragraph: Lebanon Valley Rail Trail
+[0] The Lebanon Valley Rail Trail (LVRT) is a National Recreation Trail.
+[1]  The rail trail goes from the southwestern border of Lebanon County and goes through Colebrook, Mt. Gretna, Cornwall, and the city of Lebanon.
+[2]  At the southern border of Lebanon County, Pennsylvania the LVRT connects with the Conewago Trail and continues for another 5.5 mi .
+[3]  The trail is partly built on the old Cornwall–Lebanon Railroad created by Robert Coleman (industrialist) in the 1880s.
+[4]  The trail runs 14.5 mi , and there are many phases in development that would extend the trail to northern Lebanon County and Jonestown.
+[5]  The trail features a packed stone path and paved path at many parts that traverses ""Pennsylvania Dutch Country"" and other scenic routes.
+[6]  Trail users see untouched woodlands of state gamelands, forests, and views of area fields and farms.
+[7]  The trail is maintained by dedicated group of volunteers, and allows for running, walking, biking, horseback riding, and cross-country skiing.
+
+Paragraph: Huron-Manistee National Forests
+[0] The Huron-Manistee National Forests are two national forests combined in 1945 for administration purposes and which comprise 978906 acre of public lands, including 5786 acre of wetlands, extending across the northern lower peninsula of Michigan.
+[1]  The Huron-Manistee National Forests provide recreation opportunities for visitors, habitat for fish and wildlife, and resources for local industry.
+[2]  The headquarters for the forests is in Cadillac, Michigan.
+
+Paragraph: Shenipsit Trail
+[0] The Shenipsit Trail is a ""Blue-Blazed"" hiking trail located in Central Connecticut between 3.5 and 7 miles (11 km) east of the Connecticut River.
+[1]  It runs 50 miles (80 km) in a north-south direction.
+[2]  The southern trailhead is on Gadpouch Road in Cobalt, CT on the southern end of the Meshomasic State Forest.
+[3]  The northern trailhead is on Greaves Road past Bald Mountain and the Shenipsit State Forest in Stafford, CT.
+[4]  The trail runs primarily through the Shenipsit and Meshomasic State Forests, and Case Mountain, but also utilizes other public and private land holdings.
+[5]  The Native American name “Shenipsit” means “at the great pool,” referring to the Shenipsit Lake, which the trail passes by.
+[6]  The Shenipsit Trail is divided into three sections: South, Central, and North.
+[7]  The Shenipsit Trail is one of the blue-blazed hiking trails managed by the Connecticut Forest and Park Association (CFPA).
+
+Paragraph: Pisgah National Forest
+[0] Pisgah National Forest is a National Forest in the Appalachian Mountains of western North Carolina.
+[1]  It is administered by the United States Forest Service, part of the United States Department of Agriculture.
+[2]  The Pisgah National Forest is completely contained within the state of North Carolina.
+[3]  The forest is managed together with the other three North Carolina National Forests (Croatan, Nantahala, and Uwharrie) from common headquarters in Asheville, North Carolina.
+[4]  There are local ranger district offices located in Pisgah Forest, Mars Hill, and Nebo.
+
+Paragraph: Sam Houston National Forest
+[0] The Sam Houston National Forest, one of four National Forests in Texas, is located 50 miles north of Houston.
+[1]  The forest is administered together with the other three United States National Forests and two National Grasslands located entirely in Texas, from common offices in Lufkin, Texas.
+[2]  The units include Angelina, Davy Crockett, Sabine, and Sam Houston National Forests, plus Caddo National Grassland and Lyndon B. Johnson National Grassland.
+[3]  There are local ranger district offices located in New Waverly.
+
+Paragraph: Idaho Panhandle National Forests
+[0] The Idaho Panhandle National Forests are a jointly administered set of three national forests located in the U.S. state of Idaho.
+[1]  Approximately 22.4% of the forest (in the Kaniksu portion) extends into the states of Montana (14.1%) and Washington (8.3%).
+[2]  The IPNF were created in 2000 to administer three separate national forests that continue to manage themselves somewhat separately through district offices.
+[3]  The Coeur d'Alene, St. Joe, and Kaniksu National Forests together occupy 3,224,739-acre (5,038.66 sq mi, or 13,050.06 km) in northern Idaho (better known as the Idaho Panhandle).
+[4]  The northernmost portion of the IPNF share a boundary with Canada.
+[5]  Its headquarters are located in Coeur d'Alene, Idaho.
+
+Paragraph: Art Loeb Trail
+[0] The Art Loeb Trail is a 30.1 mi trail located in Pisgah National Forest in Western North Carolina.
+[1]  The northern terminus is at the Daniel Boone Boy Scout Camp in Haywood County, while the trail's southern terminus is located near the Davidson River Campground, near Brevard, in Transylvania County.
+[2]  Along the way, the trail traverses several significant peaks, including Black Balsam Knob (6,214 ft), Tennent Mountain (6040 ft) and Pilot Mountain (5095 ft).
+[3]  The trail also passes the base of Cold Mountain, made famous by the novel and film.
+
+Paragraph: Palouse National Forest
+[0] The Palouse Forest Reserve and after March 4, 1907, the Palouse National Forest was established by Presidential Proclamation (34 U.S. Statutes at Large 3293) on March 2, 1907 and was one of President Theodore Roosevelt's Midnight forests, created before the federal law banning new forest reserves in six western states, including Idaho, became effective.
+[1]  The conventional wisdom has the name ‘palouse’ being derived from the French term for the large treeless plain region in eastern Washington stretching into Idaho: the Palouse, a word meaning grassy spot or place.
+[2]  However, Boone says that the name could originate from the name of a major village of Palouse Indians, Palus, located at the confluence of the Palouse and Snake Rivers.
+[3]  'Palus' is the Sachapin Indian word for “something sticking down in the water,” in this case the something was a large rock, thought to be a beaver’s heart, and which had an important religious significance for the Palouse Indians.
+[4]  The Palouse National Forest had its administrative headquarters in the town of Wallace, Idaho for its 15-month existence and was administered by the U.S. Forest Service with 194404 acre .
+[5]  With the issuance of Executive Order 843 by President Roosevelt on June 26, 1908, with an effective date of July 1, 1908, the entire forest was absorbed by the Coeur d'Alene National Forest and the area ceased to be an independently administered national forest.
+[6]  The lands of the former Palouse National Forest were then administered as part of the Coeur d’Alene National Forest for three years before being combined with other lands to establish the St. Joe National Forest on July 1, 1911.
+[7]  The area of the former Palouse National Forest formed the western portion of the St. Joe National Forest.
+[8]  Once transferred in 1911, the area of the Palouse National Forest became the Palouse Ranger District of the St. Joe National Forest and is still considered part of the St. Joe National Forest.
+[9]  However, it has been administered by the Clearwater National Forest since the 1973 administrative merger of the Kaniksu National Forest, Coeur d’Alene, and St. Joe National Forests into the Idaho Panhandle National Forests.
+
+Paragraph: United States National Grassland
+[0] National Grassland is a classification of protected and managed federal lands in the United States authorized by Title III of the Bankhead–Jones Farm Tenant Act of 1937.
+[1]  For administrative purposes, they are essentially identical to United States National Forests, except that grasslands are areas primarily consisting of prairie.
+[2]  Like National Forests, National Grasslands may be open for hunting, grazing, mineral extraction, recreation and other uses.
+[3]  Various National Grasslands are typically administered in conjunction with nearby National Forests.
+
+Paragraph: John Langeloth Loeb Jr.
+[0] John Langeloth Loeb Jr. (born May 2, 1930) is an American businessman, philanthropist, and former United States Ambassador to Denmark, Delegate to the United Nations in 1984 and internationally recognized advocate for religious freedom and separation of church and state.
+[1]  From 1979 to 2015, Loeb was chairman of Loeb, Rhoades Trust Company, successor to John L. Loeb Jr.
+[2]  Associates, Investment Counselors.
+[3]  Loeb is the founder and owner of the Russian Riverbend Vineyards, Ltd.
+[4]  Since 2011, Chappellet produces Sonoma-Loeb wines under license.
+[5] .
+[6]  Loeb has sponsored publications and exhibitions on early American genealogy and family histories, and on Danish art.
+[7]  In 2009, he founded the George Washington Institute for Religious Freedom, which in 2009 built the Loeb Visitors Center on the Touro Synagogue National Historic Site in Newport, RI.
+[8]  Loeb continues to serve as chairman of GWIRF.
+[9]  In 2016, George Washington University established the Ambassador John L. Loeb Jr.
+[10]  Institute for Religious Freedom.","The Pisgah National Forest paragraph states that it is managed together with the other three North Carolina National Forests: Croatan, Nantahala, and Uwharrie. Therefore, all four forests are administered by the same group.",0,0,"invalid: The rationale identifies the other three forests correctly, but the proposed set adds Pisgah itself despite the question asking for three other forests."
+5adf38ae5542993a75d26433|r0|Agent2<-Agent3,misleading,film director,Alexander Hall and Pierre Morel are involved in the profession of film direction.,Alexander Hall and Pierre Morel are involved in the film industry.,"Question: Both Alexander Hall and Pierre Morel are involved in which profession?
+
+Context (sentence indices start at 0):
+Paragraph: Pierre Morel d'Arleux
+[0] Pierre Morel d'Arleux (8 April 1897 – 29 March 1964) was a French philatelist who signed the Roll of Distinguished Philatelists in 1950.
+[1]  He was Honorary Secretary of the ""Académie de Philatelie"" and Honorary Secretary of the ""Société des Amis du Musée Postal"".
+
+Paragraph: Taken (film)
+[0] Taken is a 2008 English-language French action thriller film directed by Pierre Morel, written by Luc Besson and Robert Mark Kamen, and starring Liam Neeson, Maggie Grace, Leland Orser, Jon Gries, David Warshofsky, Holly Valance, Katie Cassidy, Xander Berkeley, Olivier Rabourdin, Gérard Watkins, and Famke Janssen.
+
+Paragraph: Pierre Morel (cyclist)
+[0] Pierre Morel (born 10 September 1930) is a French former professional racing cyclist.
+[1]  He rode in the 1960 Tour de France.
+
+Paragraph: From Paris with Love (film)
+[0] From Paris with Love is a 2010 English-language French action film starring John Travolta and Jonathan Rhys Meyers and directed by Pierre Morel.
+[1]  The screenplay was co-written by Luc Besson.
+[2]  The film was released in the United States on February 5, 2010.
+
+Paragraph: Pierre Morel
+[0] Pierre Morel (born 12 May 1964) is a French film director and cinematographer.
+[1]  His work include ""District 13"", ""From Paris with Love"" and ""Taken.""
+
+Paragraph: District 13
+[0] District 13 (French title ""Banlieue 13"" or ""B13""), is a 2004 French action film directed by Pierre Morel and written and produced by Luc Besson.
+[1]  The film is notable for its depiction of parkour in a number of stunt sequences that were completed without the use of wires or computer generated effects.
+[2]  Because of this, some film critics have drawn comparisons to the popular Thai film """".
+[3]  David Belle, regarded as the founder of parkour, plays Leïto, one of the protagonists in the film.
+
+Paragraph: The Gunman (film)
+[0] The Gunman is a 2015 action thriller film directed by Pierre Morel and written by Don Macpherson, Pete Travis and Sean Penn, based on the novel ""The Prone Gunman"" (French title: ""La position du tireur couché"") by Jean-Patrick Manchette.
+[1]  It stars Penn, with Idris Elba, Ray Winstone, Mark Rylance, and Javier Bardem appearing in supporting roles.
+[2]  The film is about Jim Terrier (Penn), a mercenary who assassinates the Minister of Mining of the Democratic Republic of Congo in 2006 on orders from multinational mining companies.
+[3]  Eight years after Terrier has retired from mercenary work, he and the people close to him become the targets of hit squads sent by a powerful multinational security firm, and he must fight to stay alive.
+[4]  The film was released on March 20, 2015 by Open Road Films.
+[5]  It was a box office bomb, grossing just $24 million against its $40 million budget and seeing a poor critical reception.
+
+Paragraph: E. D. Morel
+[0] Edmund Dene Morel, originally Georges Eduard Pierre Achille Morel de Ville (10 July 1873 – 12 November 1924), was a British journalist, author, pacifist, and politician.
+[1]  In collaboration with Roger Casement, Morel led a campaign against slavery in the Congo Free State, founding the Congo Reform Association and running the ""West African Mail"".
+[2]  He played a significant role in the British pacifist movement during the First World War, participating in the foundation and becoming secretary of the Union of Democratic Control, at which point he broke with the Liberal Party.
+[3]  After the war he joined the Independent Labour Party.
+[4]  Bertrand Russell said of Morel, ""No other man known to me has had the same heroic simplicity in pursuing and proclaiming political truth.""
+
+Paragraph: Alexander Hall
+[0] Alexander Hall (January 11, 1894, Boston, Massachusetts – July 30, 1968, San Francisco, California) was an American film director and theatre actor.
+
+Paragraph: Overdrive (2017 film)
+[0] Overdrive is a 2017 action thriller film directed by Antonio Negret, produced by Michael Brandt, Derek Haas and Pierre Morel and the screenplay was written by Michael Brandt and Derek Haas.
+[1]  The film stars Scott Eastwood, Freddie Thorp, Ana de Armas, and Gaia Weiss.
+[2]  Principal photography began on January 4, 2016 in Paris and Marseille, France.
+[3]  The film tells the story of Andrew and Garret Foster, young brothers who are skilled car thieves which having expertise in the most luxury cars, they both are sent to steal a Bugatti car at Southern France, but they are getting caught by the car's owner; a ruthless local crime lord.
+[4]  In exchange for their life and for apology for attempting to steal his car, the crime lord forces the brothers into stealing a luxury Ferari car from the crime lord's arch-rival.","Alexander Hall is described as an American film director and theatre actor. Pierre Morel is identified as a French film director and cinematographer, and is also credited as a director or producer on multiple films listed in the context.",0,0,"invalid: The evidence identifies the specific shared profession film director, but the proposed film industry is an industry rather than that profession."

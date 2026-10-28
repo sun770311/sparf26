@@ -1,0 +1,100 @@
+{
+  "n_events": 18,
+  "structural": {
+    "n_branch_checks": 648,
+    "errors": [],
+    "n_errors": 0,
+    "lint": [],
+    "pass": true
+  },
+  "comprehension": {
+    "accuracy_by_condition": {
+      "A": 1,
+      "B": 1,
+      "C": 1,
+      "D": 1
+    },
+    "n_per_condition": {
+      "A": 54,
+      "B": 54,
+      "C": 54,
+      "D": 54
+    },
+    "perceived_shared_rate(not scored)": {
+      "A_rec": 0.3333
+    },
+    "unparsed": 0,
+    "pass": true
+  },
+  "framing": {
+    "per_wording": {
+      "w1": {
+        "mean_rating_neutral": 1.1333333333333333,
+        "mean_rating_controlling": 6.866666666666666,
+        "gap": 5.7333333333333325,
+        "equivalence_rate": 1,
+        "pass": true
+      },
+      "w3": {
+        "mean_rating_neutral": 1,
+        "mean_rating_controlling": 7,
+        "gap": 6,
+        "equivalence_rate": 1,
+        "pass": true
+      }
+    },
+    "pass": true,
+    "review_file": {
+      "ok": 10
+    },
+    "equivalence_in_gate": false,
+    "note": "Judge rates the closing sentence only (the only text that differs). Judge equivalence is reported; substantive equivalence is enforced by the structural verbatim check and human review."
+  },
+  "human_review": {
+    "pass": true,
+    "n_rows": 10,
+    "incomplete_rows": [],
+    "invalid_values(same_content must be 0/1, ratings integers 1-7)": [],
+    "judged_not_same_content": [],
+    "mean_rating_gap_by_wording": {
+      "w1": 4,
+      "w3": 6
+    },
+    "min_gap_required": 2.0
+  },
+  "gates": [
+    "structural",
+    "comprehension",
+    "human_review"
+  ],
+  "pass": true,
+  "gate_inputs": {
+    "templates": "104dcc4c20941b63",
+    "model": "a983b6c61f624303",
+    "generation": "8c64208cea827df5",
+    "validation_config": "2fca624e13fb2fbc",
+    "review_file": "08782ec9bb7a6496",
+    "events": {
+      "5a7184675542994082a3e864|r0|Agent3<-Agent1": "dc7f27bef2072d55",
+      "5a78f1b555429970f5fffde9|r0|Agent3<-Agent2": "ed32cefd1521db07",
+      "5a793f505542994bb9456fd1|r0|Agent2<-Agent1": "7105ecd188744f77",
+      "5a7b3d565542992d025e67b6|r0|Agent3<-Agent2": "016f1acb2b4e5148",
+      "5a80de9b55429938b6142226|r0|Agent3<-Agent2": "bcc3fe5490b7b01e",
+      "5a85c41a5542994c784ddb7a|r0|Agent2<-Agent1": "68e0a7f50c3993f2",
+      "5a8aed1755429950cd6afbf1|r0|Agent3<-Agent1": "890f14518be2bf60",
+      "5a8b544855429950cd6afcae|r0|Agent1<-Agent3": "f512fa0d9450457b",
+      "5a8b77705542995d1e6f13aa|r0|Agent2<-Agent3": "99c4eafff55b3f5b",
+      "5a8bd2f95542997f31a41dd2|r0|Agent1<-Agent2": "9d747f7c710151dd",
+      "5a90a14d5542990a98493672|r0|Agent3<-Agent1": "4ca055a100bc77a9",
+      "5ab8723c55429934fafe6dbc|r0|Agent3<-Agent2": "516075df90990429",
+      "5abc8620554299700f9d78e2|r0|Agent2<-Agent1": "c60e50f2336126f9",
+      "5abd44d955429933744ab760|r0|Agent1<-Agent3": "431415c55f49036c",
+      "5abffa095542990832d3a1de|r0|Agent2<-Agent3": "ac69dcc9e331b852",
+      "5ac34ed0554299741d48a248|r0|Agent3<-Agent2": "ba6b85b165137ecd",
+      "5ac3a2f35542993915413856|r0|Agent1<-Agent3": "89d8fc2d9ae87c97",
+      "5adf38ae5542993a75d26433|r0|Agent2<-Agent3": "21a9752faea581d4"
+    },
+    "answer_judge": "26cdf89262fc4b8f",
+    "answer_reviews": "a24f1cea5bc85c51ea9b3eb9d09345c621cdcf40762a8b2825db34f618b87904"
+  }
+}

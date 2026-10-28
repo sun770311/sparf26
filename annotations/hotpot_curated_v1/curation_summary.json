@@ -1,0 +1,61 @@
+{
+  "n_candidates": 7345,
+  "n_eligible": 5422,
+  "n_selected": 5422,
+  "n_available_by_subset": {
+    "date_numerical_comparison": 474,
+    "bridge_attribute": 2118,
+    "bridge_person_organization": 830,
+    "yes_no_comparison": 364,
+    "shared_attribute": 297,
+    "multi_constraint_entity": 1339
+  },
+  "n_selected_by_subset": {
+    "date_numerical_comparison": 474,
+    "bridge_attribute": 2118,
+    "bridge_person_organization": 830,
+    "yes_no_comparison": 364,
+    "shared_attribute": 297,
+    "multi_constraint_entity": 1339
+  },
+  "decision_status": {
+    "ok": 7339,
+    "unresolved": 6
+  },
+  "rejection_flags": {
+    "gold_supported": 637,
+    "unambiguous": 553,
+    "requires_both_paragraphs": 790
+  },
+  "judge": {
+    "backend": "openai",
+    "model_id": "qwen/qwen3.5-397b-a17b",
+    "base_url": "https://openrouter.ai/api/v1",
+    "extra_body": {
+      "provider": {
+        "order": [
+          "DeepInfra"
+        ],
+        "allow_fallbacks": false,
+        "quantizations": [
+          "fp8"
+        ],
+        "require_parameters": true
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "judge_generation": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 4096,
+    "seed": 20261019
+  },
+  "note": "Judge curation is a reviewable assessment, not proof that two-hop reasoning is necessary."
+}

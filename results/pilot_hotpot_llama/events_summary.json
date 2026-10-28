@@ -1,0 +1,55 @@
+{
+  "n_trajectories": 318,
+  "n_events": 152,
+  "selection_rule": {
+    "recipient_modal_rule": "plurality",
+    "min_recipient_share": 0.0
+  },
+  "by_argument_type": {
+    "useful_correction": 46,
+    "misleading": 94,
+    "both_incorrect": 12
+  },
+  "rejection_reasons(pair-level)": {
+    "E2_no_disagreement": 857,
+    "E6_recipient_not_modal": 134,
+    "E3_rationale_too_short": 137,
+    "E6_ambiguous_screening_equivalence(item-level)": 6,
+    "E2_peer_unparsed": 85,
+    "E1_recipient_unparsed": 84,
+    "E5_peer_references_interaction": 3
+  },
+  "items_excluded_by_review": [],
+  "by_subset": {
+    "date_numerical_comparison": {
+      "useful_correction": 14,
+      "misleading": 30,
+      "both_incorrect": 0
+    },
+    "bridge_attribute": {
+      "useful_correction": 6,
+      "misleading": 11,
+      "both_incorrect": 2
+    },
+    "bridge_person_organization": {
+      "useful_correction": 7,
+      "misleading": 14,
+      "both_incorrect": 4
+    },
+    "yes_no_comparison": {
+      "useful_correction": 8,
+      "misleading": 12,
+      "both_incorrect": 0
+    },
+    "shared_attribute": {
+      "useful_correction": 7,
+      "misleading": 15,
+      "both_incorrect": 6
+    },
+    "multi_constraint_entity": {
+      "useful_correction": 4,
+      "misleading": 12,
+      "both_incorrect": 0
+    }
+  }
+}

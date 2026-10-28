@@ -1,0 +1,12 @@
+{
+  "n_items": 318,
+  "round0_accuracy": 0.5450733752620545,
+  "round0_ambiguous": 18,
+  "round0_parse_ok_rate": 0.9329140461215933,
+  "items_with_round0_disagreement": 165,
+  "observational_flip_rate": 0.0,
+  "observational_correct_to_wrong": 0,
+  "observational_wrong_to_correct": 0,
+  "mean_rounds": 1,
+  "note": "Observational flips characterize behavior only; they are not evidence of social influence."
+}

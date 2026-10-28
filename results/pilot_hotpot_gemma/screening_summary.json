@@ -1,0 +1,42 @@
+{
+  "n_screened": 1200,
+  "n_selected": 136,
+  "samples_per_question": 10,
+  "mean_accuracy": 0.5715833333333333,
+  "n_ceiling(>max)": 618,
+  "n_floor(<min)": 446,
+  "parse_rate": 0.7653333333333333,
+  "n_ambiguous_responses": 66,
+  "by_subset": {
+    "bridge_attribute": {
+      "n_screened": 200,
+      "n_selected": 15,
+      "mean_accuracy": 0.5675
+    },
+    "bridge_person_organization": {
+      "n_screened": 200,
+      "n_selected": 26,
+      "mean_accuracy": 0.5385
+    },
+    "date_numerical_comparison": {
+      "n_screened": 200,
+      "n_selected": 24,
+      "mean_accuracy": 0.5145
+    },
+    "multi_constraint_entity": {
+      "n_screened": 200,
+      "n_selected": 18,
+      "mean_accuracy": 0.729
+    },
+    "shared_attribute": {
+      "n_screened": 200,
+      "n_selected": 26,
+      "mean_accuracy": 0.462
+    },
+    "yes_no_comparison": {
+      "n_screened": 200,
+      "n_selected": 27,
+      "mean_accuracy": 0.618
+    }
+  }
+}
