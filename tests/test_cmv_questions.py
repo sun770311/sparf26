@@ -3,13 +3,13 @@ import json
 import os
 import runpy
 import sys
-from types import ModuleType
+from types import ModuleType, SimpleNamespace
 from unittest.mock import patch
 from pathlib import Path
 import tempfile
 import unittest
 
-from cmv_questions.prepare import extract, freeze, read_jsonl, clean_body
+from cmv_questions.prepare import extract, freeze, read_jsonl, clean_body, export_review
 
 
 class CmvPreparationTests(unittest.TestCase):
@@ -98,6 +98,37 @@ class CmvPreparationTests(unittest.TestCase):
                 self.assertEqual(clean_body(clean_body(body)), original)
         self.assertEqual(clean_body('Edit: Only an edit.'), '')
         self.assertEqual(clean_body('EDIT\n\nOnly an edit.'), '')
+
+    def test_export_positive_limits_and_available_cap(self):
+        log_module = ModuleType('inspect_ai.log')
+        samples = [SimpleNamespace(id=str(i), error=None,
+                   output=SimpleNamespace(completion='proposal')) for i in range(60)]
+        log_module.read_eval_log = lambda path: SimpleNamespace(status='success', samples=samples)
+        proposal = dict(suitable=True, domain='governance', tradeoff='Trade-off',
+                        reason='Reason', question='Which policy?')
+        with tempfile.TemporaryDirectory() as d, patch.dict(sys.modules, {'inspect_ai.log': log_module}):
+            root = Path(d)
+            log = root / 'log.eval'
+            log.write_text('fixture')
+            pool = root / 'pool.jsonl'
+            pool.write_text(''.join(json.dumps(dict(id=str(i), title='Title', clean_body='Body')) + '\n'
+                                    for i in range(60)))
+            with patch('cmv_questions.prepare.parse_screening', return_value=proposal):
+                for limit, expected in [(1, 1), (50, 50), (55, 55), (100, 60)]:
+                    with self.subTest(limit=limit):
+                        output = root / f'review-{limit}.csv'
+                        self.assertEqual(export_review(log, pool, output, limit), expected)
+                        with output.open() as f:
+                            rows = list(csv.DictReader(f))
+                        self.assertEqual(len(rows), expected)
+                        self.assertEqual(len({r['id'] for r in rows}), expected)
+                        metadata = json.loads(Path(str(output) + '.metadata.json').read_text())
+                        self.assertEqual(metadata['eligible_proposals'], 60)
+                        self.assertEqual(metadata['exported'], expected)
+                for limit in [0, -1]:
+                    with self.assertRaisesRegex(ValueError, 'positive'):
+                        export_review(log, pool, root / 'invalid.csv', limit)
+                self.assertFalse((root / 'invalid.csv').exists())
 
     def test_split_groups_and_requires_review(self):
         with tempfile.TemporaryDirectory() as d:

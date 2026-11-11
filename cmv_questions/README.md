@@ -113,7 +113,7 @@ The current full-run log is recorded in `review_candidates.csv.metadata.json`. K
 
 Check that personal-advice and explanatory posts are actually rejected, accepted questions invite a clear recommendation, and the rewrites add no loaded premises. Do not use an acceptance quota: rejecting all or most of these ten is acceptable if the criteria justify it. Temperature zero does not guarantee identical results; retain the Inspect logs and the exact model identifier/version and rubric used.
 
-## 3. Export 30–50 proposals for human review
+## 3. Export proposals for review
 
 Use the completed full-run log path:
 
@@ -121,7 +121,7 @@ Use the completed full-run log path:
 python cmv_questions/prepare.py export --log PATH_TO_COMPLETED_LOG.eval --limit 50
 ```
 
-The exporter draws up to 50 eligible proposals using a seeded shuffle within model-assigned domains and then takes turns across domains. Domain labels are provisional and need manual cleanup. No model-confidence or position-change score is used for selection. If fewer than 30 suitable proposals are available, expand the source pool rather than filling the quota with unsuitable items. The exporter records how many it found and will not overwrite an existing sheet.
+The exporter defaults to 50 eligible proposals; `--limit` accepts any positive integer and exports at most the number of eligible proposals available. It selects proposals using a seeded shuffle within model-assigned domains and then takes turns across domains. Domain labels are provisional and need manual cleanup. No model-confidence or position-change score is used for selection. If too few suitable proposals are available for your study, expand the source pool rather than filling the requested count with unsuitable items. The exporter records how many it found and will not overwrite an existing sheet.
 
 In `cmv_questions/review_candidates.csv`, compare the original title/body with the proposed question. Edit `final_question` as needed. For each row:
 

@@ -134,6 +134,8 @@ REVIEW_FIELDS = ['id', 'source_title', 'source_body', 'domain', 'tradeoff', 'mod
 
 
 def export_review(log_path, pool_path, output, limit=50, seed=20261110):
+    if limit < 1:
+        raise ValueError('limit must be positive')
     from inspect_ai.log import read_eval_log
     pool = {r['id']: r for r in read_jsonl(pool_path)}
     log = read_eval_log(str(log_path))
@@ -249,7 +251,7 @@ def main():
         if args.pool_size < 1: parser.error('--pool-size must be positive')
         result = extract(args.source, args.output, args.pool_size, args.seed)
     elif args.command == 'export':
-        if not 30 <= args.limit <= 50: parser.error('--limit must be between 30 and 50')
+        if args.limit < 1: parser.error('--limit must be positive')
         result = export_review(args.log, args.pool, args.output, args.limit, args.seed)
     else:
         if not 0 < args.heldout_fraction < 1: parser.error('--heldout-fraction must be between 0 and 1')

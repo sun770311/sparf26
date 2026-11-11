@@ -117,6 +117,8 @@ Replace `PATH_TO_COMPLETED_LOG.eval` with the successful full screening log prin
 python cmv_questions/prepare.py export --log PATH_TO_COMPLETED_LOG.eval --pool "$PIPELINE_EXTRACTED/screening_pool.jsonl" --output "$PIPELINE_REVIEW" --limit 50
 ```
 
+`--limit` defaults to 50 and accepts any positive integer. If you request more than the available eligible proposals, all available proposals are exported without duplication. For example, `--limit 100` would export all 88 eligible proposals from our saved screening run. `--pool-size` likewise accepts any positive integer (default 200), capped by the number of eligible source posts.
+
 In the CSV selected by `PIPELINE_REVIEW`, edit `final_question`, fill the four yes/no criteria, assign `topic_group`, and record `decision`, `reviewer`, and relevant notes. Related decisions must share a topic group. Then freeze:
 
 ```bash
