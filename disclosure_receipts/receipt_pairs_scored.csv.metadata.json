@@ -1,0 +1,35 @@
+{
+  "input": "disclosure_receipts/receipt_pairs.csv",
+  "input_sha256": "023f703026d0189ecdee3e97f744b278b70d753ffed050b4c003561dc64bf734",
+  "output_sha256": "62cfcb5795a7820556a69ccbdc2ed5dfc22ce2e2a947e30f256934e5c41b8a86",
+  "anchor_id": "A1",
+  "rows": 25,
+  "computed_metrics": [
+    "structure",
+    "sts"
+  ],
+  "models": {
+    "sts": {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "requested_revision": "main",
+      "resolved_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    }
+  },
+  "structure_tokenization": "\\w+|[^\\w\\s]",
+  "status_words": [
+    "and",
+    "both",
+    "but",
+    "neither",
+    "no",
+    "not",
+    "without"
+  ],
+  "note": "Unselected metric columns are preserved from input, not recomputed.",
+  "validation": {
+    "status": "valid",
+    "rows": 25,
+    "basis": "All receipt pairs deemed valid by the user; status entered at user request.",
+    "scope": "Manual validation status only; computed scores unchanged."
+  }
+}

@@ -6,3 +6,11 @@ __pycache__/
 data/*.json
 data/hotpot_curated/
 .venv/
+
+# Original CMV corpus, local extraction, and model logs
+/threads.jsonl
+/cmv_questions/local/
+/logs/
+
+# Experiment plans, responses, and local review artifacts
+/experiment/local/
