@@ -41,7 +41,7 @@ def verify_frozen(frozen):
     return manifest
 
 
-def protocol(pair='A1', max_tokens=12000):
+def protocol(pair='A1', max_tokens=2000): # look to adjust this value
     with (REPOSITORY / 'disclosure_receipts/receipt_pairs.csv').open(newline='') as f:
         receipt = next((r for r in csv.DictReader(f) if r['id'] == pair), None)
     if receipt is None:

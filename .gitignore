@@ -14,3 +14,5 @@ data/hotpot_curated/
 
 # Experiment plans, responses, and local review artifacts
 /experiment/local/
+
+/presentations/

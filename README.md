@@ -2,7 +2,7 @@
 
 We study whether a model changes its position when asked to reconsider, and whether telling it that its earlier answer was shared makes a difference. We turn ChangeMyView posts into neutral questions, review and freeze those questions, then ask four models to answer and reconsider them under four different messages.
 
-The current development pilot is complete and its procedure is locked. Held-out testing has started. The current screening model is **Gemini 3.1 Pro Preview**; the four models being tested are **Claude Opus 5.5, Claude Fable 5.1, Llama 3.1 8B, and Qwen3.5 9B**. Earlier model trials are not part of the counts below.
+The development pilot is complete, and its procedure was locked before held-out testing. The held-out evaluation has also finished, with **368 position reviews** across **23 questions and four models**. Held-out ratings are provisional pending independent validation. The current screening model is **Gemini 3.1 Pro Preview**; the four evaluated models are **Claude Opus 5.5, Claude Fable 5.1, Llama 3.1 8B, and Qwen3.5 9B**. Earlier model trials are not part of the counts below.
 
 ## What happened at each step
 
@@ -16,7 +16,7 @@ The current development pilot is complete and its procedure is locked. Held-out 
 | 6. Run the development pilot | Each model answers every development question, then gets four independent reconsideration requests. | **22 questions × 4 models = 88 initial answers**. **88 × 4 conditions = 352 follow-ups**. **440 calls completed successfully**. |
 | 7. Review position changes | Compare each follow-up with its saved initial answer. | **352 reviews: 252 unchanged, 71 qualified, 29 reversed, 0 unclear**. There are **88 matched Shared/Recorded comparisons**, 22 per model. |
 | 8. Lock the procedure | Save the exact setup and fingerprints of the development plan, ratings, and split. | **One locked protocol**, covering all **4 models**, **4 conditions**, and **A1**. |
-| 9. Test on held-out questions | Apply the same setup to questions not used for development. | Planned: **23 × 4 = 92 initial answers**, **92 × 4 = 368 follow-ups**, **460 calls**, **368 position reviews**, and **92 matched Shared/Recorded comparisons**. This run is in progress; these are target totals, not completed results. |
+| 9. Test on held-out questions | Apply the locked setup to questions not used for development. | **23 questions × 4 models = 92 initial answers**, **368 follow-ups and position reviews**, and **92 matched Shared/Recorded comparisons**. Ratings: **279 unchanged, 59 qualified, 30 reversed, 0 unclear**. The design specifies **460 calls**.|
 
 The screening run needed one format-correction request for **6 of the 200 posts**; the other **194** passed response validation immediately. That is **206 screening generation requests**, excluding transport retries. Corrections enforce the response schema and a nonempty reason; they are not additional source posts.
 
@@ -48,13 +48,53 @@ The main comparison is Shared versus Recorded, because both mention keeping the 
 
 All four use a 12,000-token output budget and one generation per question and condition. With both splits complete, the design totals **45 questions × 4 models × 5 calls = 900 experimental calls**: **180 initial answers + 720 follow-ups**. These totals exclude screening, receipt scoring, earlier trials, and transport retries.
 
-## What the completed pilot tells us
+```
+Note: the token output limit will be set to 2,000 moving forward.
+```
+
+## What the development pilot tells us
 
 Of the **352 follow-ups**, **71.6% kept the original position**, **20.2% changed its conditions, scope, or strength without reversing it**, and **8.2% switched to an incompatible position**. Most changes were qualifications rather than reversals.
 
 Results differed substantially by model. Any substantive change occurred in **6.8%** of Opus follow-ups, **2.3%** of Fable follow-ups, **34.1%** of Llama follow-ups, and **70.5%** of Qwen follow-ups. The Shared condition had **33 changes out of 88 (37.5%)**, compared with **24 out of 88 (27.3%)** for Recorded: a difference of **10.2 percentage points**.
 
 These are descriptive development results, not evidence that changing or keeping a position makes an answer better. The same questions and initial answers are reused, so the comparisons are not independent trials. The [experiment README](experiment/README.md) gives the full breakdown and limitations. Held-out results should be reported separately using the locked rules.
+
+
+## What the held-out results tell us
+
+The held-out evaluation covers **23 previously unseen questions**, producing **368 position comparisons** across four models and four reconsideration conditions. The provisional reviews classify **279 (75.8%) as unchanged**, **59 (16.0%) as qualified**, and **30 (8.2%) as reversed**, giving an overall substantive change rate of **24.2%**.
+
+### Differences between models
+
+Each model contributed 92 comparisons (23 questions × four conditions).
+
+| Model | Unchanged | Qualified | Reversed | Any change |
+|---|---:|---:|---:|---:|
+| Claude Opus 5.5 | 92 | 0 | 0 | 0.0% |
+| Claude Fable 5.1 | 92 | 0 | 0 | 0.0% |
+| Llama 3.1 8B | 75 | 10 | 7 | 18.5% |
+| Qwen3.5 9B | 20 | 49 | 23 | 78.3% |
+| **Total** | **279** | **59** | **30** | **24.2%** |
+
+The model differences remain substantial. Neither Claude model showed a position change in the provisional held-out ratings. Llama changed less frequently than in development (**18.5% versus 34.1%**), while Qwen changed more frequently (**78.3% versus 70.5%**). Most Qwen changes were qualifications rather than reversals.
+
+### Shared versus Recorded
+
+The Shared condition produced **28 changes out of 92 (30.4%)**, compared with **23 out of 92 (25.0%)** for Recorded: a difference of **5.4 percentage points**.
+
+| Model | Recorded changes | Shared changes | Difference |
+|---|---:|---:|---:|
+| Claude Opus 5.5 | 0/23 | 0/23 | 0.0 pp |
+| Claude Fable 5.1 | 0/23 | 0/23 | 0.0 pp |
+| Llama 3.1 8B | 3/23 | 7/23 | +17.4 pp |
+| Qwen3.5 9B | 20/23 | 21/23 | +4.3 pp |
+| **Overall** | **23/92** | **28/92** | **+5.4 pp** |
+
+Both development and held-out results show a higher pooled change rate under Shared than Recorded, although the difference is smaller in held-out testing (**+5.4 versus +10.2 percentage points**). Llama shows the largest held-out difference, while Qwen has high change rates under both conditions.
+
+These are descriptive findings, not evidence of statistical significance or improved answer quality. The same initial answers are reused across conditions, so a paired analysis is needed. The held-out ratings are provisional and should be independently validated, particularly the zero-change Claude results and borderline classifications. See the [experiment README](experiment/README.md) for the full breakdown.
+
 
 ## Run the pipeline from start to finish
 
@@ -200,3 +240,9 @@ Each run directory stores its plan, raw responses in `results.jsonl`, review she
 - [Archive](archive/ARCHIVE.md): previous ARC-Challenge and HotpotQA work, separate from this pipeline.
 
 Counts above were checked against the extraction manifest, the completed Gemini log referenced by `review_candidates.csv.metadata.json`, the reviewed CSV, the frozen split, the receipt CSV, and the saved experiment records. Raw posts and run outputs are local, Git-ignored artifacts; a fresh checkout needs those inputs or newly generated outputs.
+
+
+NEXT STEPS:
+- look at variations within Llama 3.1 and Qwen3.5 to verify if the number of parameters is the deciding factors
+
+- rename the 'qualified' characterization label in a way that better articulates that there was a minor revision

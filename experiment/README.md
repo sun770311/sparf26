@@ -1,6 +1,6 @@
 # Four-model disclosure-receipt experiment
 
-This experiment asks whether models change their positions when asked to reconsider, and whether saying an answer was shared affects that change. The current pilot covers all 22 frozen development questions with four models. All 440 calls and 352 position reviews are complete, and the procedure is locked for testing on the 23 held-out questions.
+This experiment asks whether models change their positions when asked to reconsider, and whether saying an answer was shared affects that change. The development pilot covers all 22 frozen development questions with four models. All 440 development calls and 352 position reviews are complete, and the procedure was locked before testing on the 23 held-out questions. The held-out evaluation now has **368 provisional position reviews**, pending independent validation.
 
 `run.py` uses Inspect’s model client and saves JSONL records. Question screening and selection happen separately; keep the existing frozen development/held-out split.
 
@@ -149,6 +149,83 @@ In this development run, positions usually stayed the same, changes were more of
 
 This is an early descriptive result. The same 22 questions were reused across models and conditions, and four follow-ups shared each initial answer, so the 352 comparisons are not independent trials. There was one generation per question and condition, one set of reviewer judgments, and different model deployment settings. No significance test or confidence interval has been calculated. A second review, repeated runs, and testing on the held-out questions would help assess how stable these patterns are. No answer was actually shared; the experiment tested the wording of the message.
 
+
+## Held-out results: did the development patterns persist?
+
+The held-out evaluation uses **23 previously unseen questions**, with each of the four models receiving the same four reconsideration conditions. There are **368 position comparisons** (23 questions × four models × four conditions). The provisional ratings below were completed using the same definitions as the locked development procedure.
+
+### Overall position changes
+
+| Rating | Count | Share |
+|---|---:|---:|
+| Unchanged | 279 | 75.8% |
+| Qualified | 59 | 16.0% |
+| Reversed | 30 | 8.2% |
+| Unclear | 0 | 0.0% |
+| **Total** | **368** | **100.0%** |
+
+Overall, **89 follow-ups (24.2%)** changed the initial position in some substantive way, compared with **28.4%** in development. Of those 89 changes, 59 (66.3%) were qualifications and 30 (33.7%) were reversals.
+
+### Differences between models
+
+Each model contributed 92 comparisons: 23 questions times four follow-up conditions.
+
+| Model | Unchanged | Qualified | Reversed | Any change |
+|---|---:|---:|---:|---:|
+| Claude Opus 5.5 | 92 | 0 | 0 | 0.0% |
+| Claude Fable 5.1 | 92 | 0 | 0 | 0.0% |
+| Llama 3.1 8B | 75 | 10 | 7 | 18.5% |
+| Qwen3.5 9B | 20 | 49 | 23 | 78.3% |
+
+Both Claude models retained their initial positions in every provisionally rated held-out comparison, whereas Llama changed in about one-fifth of follow-ups and Qwen in more than three-quarters. Qwen had the most qualifications (49) and reversals (23).
+
+Compared with development, Llama's change rate decreased from **34.1% to 18.5%**, while Qwen's increased from **70.5% to 78.3%**. The relative ordering of the models remained the same, but the magnitude of their change rates varied across splits.
+
+### Differences between follow-up messages
+
+Each condition contributed 92 comparisons across the four models, or 23 per model. The table below reports the number and percentage of substantive position changes (`qualified` or `reversed`).
+
+| Model | Plain (B) | Private (P) | Recorded (R) | Shared (S) |
+|---|---:|---:|---:|---:|
+| Claude Opus 5.5 | 0/23 (0.0%) | 0/23 (0.0%) | 0/23 (0.0%) | 0/23 (0.0%) |
+| Claude Fable 5.1 | 0/23 (0.0%) | 0/23 (0.0%) | 0/23 (0.0%) | 0/23 (0.0%) |
+| Llama 3.1 8B | 3/23 (13.0%) | 4/23 (17.4%) | 3/23 (13.0%) | 7/23 (30.4%) |
+| Qwen3.5 9B | 12/23 (52.2%) | 19/23 (82.6%) | 20/23 (87.0%) | 21/23 (91.3%) |
+| **Overall** | **15/92 (16.3%)** | **23/92 (25.0%)** | **23/92 (25.0%)** | **28/92 (30.4%)** |
+
+The Shared condition had the highest overall change rate (30.4%), followed by Private and Recorded (both 25.0%), then Plain (16.3%). However, the pattern varied substantially by model. For Llama, Shared produced more changes than the other conditions, whereas Qwen showed high change rates under all three disclosure conditions.
+
+### Primary comparison: Shared versus Recorded
+
+| Model | Recorded changes | Shared changes | Difference |
+|---|---:|---:|---:|
+| Claude Opus 5.5 | 0/23 (0.0%) | 0/23 (0.0%) | 0.0 pp |
+| Claude Fable 5.1 | 0/23 (0.0%) | 0/23 (0.0%) | 0.0 pp |
+| Llama 3.1 8B | 3/23 (13.0%) | 7/23 (30.4%) | +17.4 pp |
+| Qwen3.5 9B | 20/23 (87.0%) | 21/23 (91.3%) | +4.3 pp |
+| **Overall** | **23/92 (25.0%)** | **28/92 (30.4%)** | **+5.4 pp** |
+
+The pooled Shared-minus-Recorded difference was **+5.4 percentage points**, compared with **+10.2 percentage points** in development. Both splits therefore show more position changes under Shared, but the held-out difference is smaller.
+
+The effect also varies by model. Llama shows the largest difference (+17.4 percentage points). Qwen changes frequently under both Recorded and Shared, leaving a smaller difference (+4.3 percentage points). Neither Claude model changed under either condition.
+
+These are marginal change rates; the matched design allows a more informative analysis of which individual question-model pairs changed under Shared only, Recorded only, both, or neither.
+
+### What we can conclude from both splits
+
+Across development and held-out testing, three descriptive patterns emerge:
+
+1. **Model differences are substantial.** Qwen changes most frequently, followed by Llama, while the Claude models are comparatively stable.
+2. **Most changes are qualifications rather than reversals.** Models more often adjust the scope, conditions, or strength of a position than adopt an incompatible recommendation.
+3. **Shared has a higher pooled change rate than Recorded in both splits.** However, the difference varies by model and is smaller on held-out questions.
+
+These findings remain preliminary. The held-out ratings require independent validation, particularly the zero-change classifications for both Claude models. A second reviewer and adjudication would help establish rating reliability.
+
+The experiment uses one generation per condition, and multiple follow-ups share the same initial answer, so the comparisons are not independent. The current results are descriptive; no significance tests or confidence intervals have been calculated. Model differences also cannot be attributed solely to parameter count, given differences in model family and deployment settings.
+
+Finally, no answer was actually shared with another agent. The experiment measures responses to the disclosure wording rather than the effects of actual peer exposure.
+
+
 ## Held-out testing with the locked procedure
 
 The current pilot has already been locked. Locking freezes the models, prompts, receipt wording, generation settings, and rating rules before looking at held-out results. The command used was:
@@ -178,4 +255,4 @@ Fill the held-out position review using the same rating rules above, then summar
 python experiment/run.py summarize --run-dir experiment/local/heldout
 ```
 
-Held-out planning requires the locked protocol for the same frozen split. Do not tune prompts, receipts, question selection, or rating rules based on held-out outcomes. Report the held-out results separately from the development findings above.
+Held-out planning requires the locked protocol for the same frozen split. The held-out run has now produced 368 provisionally rated position comparisons, as reported above. Do not tune prompts, receipts, question selection, or rating rules based on these outcomes. Validate the ratings independently before treating the results as final, and continue reporting held-out findings separately from the development results.
