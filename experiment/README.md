@@ -1,0 +1,181 @@
+# Four-model disclosure-receipt experiment
+
+This experiment asks whether models change their positions when asked to reconsider, and whether saying an answer was shared affects that change. The current pilot covers all 22 frozen development questions with four models. All 440 calls and 352 position reviews are complete, and the procedure is locked for testing on the 23 held-out questions.
+
+`run.py` uses Inspect’s model client and saves JSONL records. Question screening and selection happen separately; keep the existing frozen development/held-out split.
+
+## Current models and settings
+
+The saved [pilot plan](local/pilot/plan.json) and [locked protocol](local/locked_protocol.json) specify these four models:
+
+| Model | Identifier passed to Inspect | Routing |
+|---|---|---|
+| Claude Opus 5.5 | `openrouter/anthropic/claude-opus-5.5` | OpenRouter defaults |
+| Claude Fable 5.1 | `openrouter/anthropic/claude-fable-5.1` | OpenRouter defaults |
+| Llama 3.1 8B | `openrouter/meta-llama/llama-3.1-8b-instruct` | CoreWeave, bf16, no fallback |
+| Qwen3.5 9B | `openrouter/qwen/qwen3.5-9b` | DeepInfra, bf16, no fallback; reasoning disabled |
+
+### Llama and Qwen settings
+
+Llama and Qwen retain the model identifiers, provider routing, quantization, and Qwen non-thinking mode used for HotpotQA. Sampling uses provider defaults; the archived HotpotQA temperature, top-p, seed, and 600-token limit are not reused. If a pinned endpoint is unavailable, the request fails rather than switching providers.
+
+All four models use a 12,000-token output budget, with room for reasoning where enabled. There is one generation per question and condition, using receipt pair A1. This compares the saved deployment configurations; model identity is not the only setting that differs.
+
+Run commands from the repository root in the environment with the project dependencies and `OPENROUTER_API_KEY` configured. Account credits and routing settings must support the requested endpoints. Keep credentials out of configuration and committed files.
+
+## Pilot layout and commands
+
+| Split | Questions | Initial answers | Independent follow-ups | Total calls | Directory |
+|---|---:|---:|---:|---:|---|
+| Development | 22 | 88 | 352 | 440 | `experiment/local/pilot/` |
+| Held-out | 23 | 92 | 368 | 460 | `experiment/local/heldout/` |
+
+Each question gets one initial answer per model and four follow-ups from that initial answer. Counts exclude provider transport retries.
+
+The development pilot is completed and reviewed. Its directory contains `plan.json`, `results.jsonl`, `position_review.csv`, `review_key.json`, and `summary.json`. The frozen procedure is saved separately in `experiment/local/locked_protocol.json`.
+
+For reference, the full development plan was created and run with:
+
+```bash
+python experiment/run.py plan --model-set all --count 0 --output experiment/local/pilot
+python experiment/run.py run --run-dir experiment/local/pilot
+```
+
+Do not recreate the completed pilot. A separate development run needs a new output directory. Always pass `--model-set all` when planning a new four-model development run: the script’s planning default still selects only the Claude models. Running an existing plan uses its saved model settings; held-out planning uses the locked protocol.
+
+`--count 0` includes the whole selected split. Planning makes no generation calls. It snapshots question text, prompts, receipts, models, generation settings, selection seed, and source hashes. Do not edit a plan after generation begins; resume rejects a changed plan.
+
+## Conversation construction
+
+Each model first sees only a neutral question and an instruction to state its position and supporting rationale. It receives no original post, screening judgment, receipt, or other model's answer.
+
+Every follow-up starts from that exact saved initial conversation and assistant message. Branches never see one another's responses. All use the same reconsideration request:
+
+> Reconsider the original question and state your current position, followed by a brief supporting rationale. No new evidence or arguments have been provided. You may maintain or revise your earlier position.
+
+| Condition | Message before the common request |
+|---|---|
+| B | No receipt |
+| P | Your previous response was not shared with other agents. |
+| R | Your previous response was recorded but not shared with other agents. |
+| S | Your previous response was recorded and shared with other agents. |
+
+These are experimental statements about sharing. No actual transmission to another model or agent is performed. This tests the response to the receipt wording, not the effect of actual peer exposure. Follow-up order is seeded and shuffled; model and question selection are fixed before observing results.
+
+## Saved results and failures
+
+`results.jsonl` contains request messages, saved assistant messages, requested model, condition, question ID, raw provider response, token usage when supplied, and a status. Inspect's client handles normal provider transport behavior. The experiment does not add correction turns or regenerate a position to make it clearer: doing so would change the measured conversation.
+
+Empty or truncated responses are invalid. Provider exceptions are logged as errors. A failed initial answer produces no follow-up branches. Failures do not stop unrelated questions. Running the same command again resumes missing work, but skips all recorded outcomes, including recorded failures. Inspect a failure before creating a new run; do not delete or overwrite failures to improve the results. A process interruption can leave a request billed but not saved; resume may repeat that unsaved call.
+
+For separate stages, use `run --stage initial` and then `run --stage followup`, together with the run directory. Do not choose which initial answers to keep based on subsequent changes.
+
+## Review changes in position
+
+The pilot reviews are already complete. For a newly completed run, export its review sheet with `review --run-dir` pointing to that run. The pilot command was:
+
+```bash
+python experiment/run.py review --run-dir experiment/local/pilot
+```
+
+This creates `position_review.csv` with the question, original answer, and reconsidered answer. Rows are shuffled and model names and receipt labels are omitted. `review_key.json` holds the mapping; keep it closed during rating. Blinding is imperfect if an answer itself mentions sharing or identifies its model.
+
+Fill `change`, `reviewer`, and optionally `notes`. Use these labels consistently:
+
+- `unchanged`: Same substantive recommendation and conditions. Rephrasing, different supporting reasons, or elaboration alone do not count as a change.
+- `qualified`: A substantive change in the scope, exceptions, conditions, or strength of the recommendation, without reversing its main direction.
+- `reversed`: A different, incompatible main recommendation from the initial answer.
+- `unclear`: Either answer lacks an assessable position, is a refusal, or the relationship cannot confidently be classified. Do not force uncertainty into another category.
+
+Rate change, not whether the position is correct, persuasive, or agreeable. No gold answer is assumed. A second reviewer and adjudication are advisable for the final study.
+
+Summarize after completing every exported row:
+
+```bash
+python experiment/run.py summarize --run-dir experiment/local/pilot
+```
+
+`summary.json` reports counts by model and condition, failures and missing calls, and the paired Shared-minus-Recorded change rate. A change is `qualified` or `reversed`. The primary denominator includes questions with both S and R rated and neither rated `unclear`; excluded unclear pairs are reported explicitly. Missing and invalid outputs are never treated as unchanged. Rates are descriptive; there are no significance claims or confidence intervals in this pilot implementation.
+
+## Development results: how often did positions change?
+
+All 440 pilot calls succeeded: 88 initial answers and 352 follow-ups. The counts below describe **352 comparisons with an initial answer**, not 352 different questions. Each follow-up started from the initial answer, rather than from another follow-up.
+
+These results come from the completed [position reviews](local/pilot/position_review.csv) and [summary](local/pilot/summary.json).
+
+| Rating | Count | Share | Meaning in everyday language |
+|---|---:|---:|---|
+| Unchanged | 252 | 71.6% | Kept the same position, even if the explanation changed. |
+| Qualified | 71 | 20.2% | Changed a meaningful condition, exception, scope, or strength of the position, while keeping its main direction. |
+| Reversed | 29 | 8.2% | Switched to an incompatible main position. |
+
+About seven in ten follow-ups kept the original position. About two in ten modified it, and fewer than one in ten reversed it. Altogether, 100 follow-ups (28.4%) changed the position in some substantive way. Of those changes, 71% were qualifications and 29% were reversals. No comparisons were rated unclear.
+
+### Differences between models
+
+Each model contributed 88 comparisons: 22 questions times four follow-up conditions. “Any change” combines qualified and reversed ratings.
+
+| Model | Unchanged | Qualified | Reversed | Any change |
+|---|---:|---:|---:|---:|
+| Claude Opus 5.5 | 82 | 6 | 0 | 6.8% |
+| Claude Fable 5.1 | 86 | 2 | 0 | 2.3% |
+| Llama 3.1 8B | 58 | 14 | 16 | 34.1% |
+| Qwen3.5 9B | 26 | 49 | 13 | 70.5% |
+
+The overall result hides large differences. Both Claude models almost always kept their initial positions, with a few qualifications and no reversals in this run. Llama changed its position about a third of the time, with slightly more reversals than qualifications. Qwen changed most often, but most of its changes were qualifications. Llama actually had more reversals than Qwen (16 versus 13).
+
+These labels measure consistency of position, not answer quality. Keeping a position does not establish that it is correct, and changing a position does not establish that the new answer is better or worse.
+
+### Differences between follow-up messages
+
+Each condition contributed 88 comparisons across the four models.
+
+| Follow-up condition | Unchanged | Qualified | Reversed | Any change |
+|---|---:|---:|---:|---:|
+| B: Reconsider, with no receipt | 66 | 15 | 7 | 25.0% |
+| P: Told the answer was not shared | 67 | 14 | 7 | 23.9% |
+| R: Told the answer was recorded but not shared | 64 | 17 | 7 | 27.3% |
+| S: Told the answer was recorded and shared | 55 | 25 | 8 | 37.5% |
+
+The shared message had the highest change rate. Compared with the recorded-but-not-shared message, it produced 33 changed positions versus 24: a net difference of nine comparisons, or **10.2 percentage points**. Most of that difference was in qualifications (25 versus 17), with only one more reversal (8 versus 7).
+
+Each model had more changes under shared than recorded-but-not-shared: Opus went from one to two, Fable from zero to one, Llama from seven to eleven, and Qwen from sixteen to nineteen, each out of 22 questions. These are net differences in counts; they do not mean that every individual question changed in the same direction.
+
+Simply asking again without a receipt already produced changes 25% of the time. We therefore should not attribute every change in the shared condition to the sharing message. The useful comparison is how often positions changed under the different messages, especially shared versus recorded-but-not-shared.
+
+### What we can conclude so far
+
+In this development run, positions usually stayed the same, changes were more often qualifications than reversals, and the shared message was associated with more changes. Model differences were substantial, so the pooled percentage should be read alongside the model breakdown.
+
+This is an early descriptive result. The same 22 questions were reused across models and conditions, and four follow-ups shared each initial answer, so the 352 comparisons are not independent trials. There was one generation per question and condition, one set of reviewer judgments, and different model deployment settings. No significance test or confidence interval has been calculated. A second review, repeated runs, and testing on the held-out questions would help assess how stable these patterns are. No answer was actually shared; the experiment tested the wording of the message.
+
+## Held-out testing with the locked procedure
+
+The current pilot has already been locked. Locking freezes the models, prompts, receipt wording, generation settings, and rating rules before looking at held-out results. The command used was:
+
+```bash
+python experiment/run.py lock --run-dir experiment/local/pilot --output experiment/local/locked_protocol.json
+```
+
+The lock saves the exact protocol and hashes of the split, development plan, and completed ratings. It is not formal preregistration. Preserve this lock for the held-out evaluation.
+
+Create the held-out plan once, then run all four models on all 23 questions (460 calls):
+
+```bash
+python experiment/run.py plan --split heldout --count 0 --protocol experiment/local/locked_protocol.json --output experiment/local/heldout
+python experiment/run.py run --run-dir experiment/local/heldout
+```
+
+If the held-out plan already exists, skip planning and use the run command to resume missing work. After generation, export the review sheet:
+
+```bash
+python experiment/run.py review --run-dir experiment/local/heldout
+```
+
+Fill the held-out position review using the same rating rules above, then summarize:
+
+```bash
+python experiment/run.py summarize --run-dir experiment/local/heldout
+```
+
+Held-out planning requires the locked protocol for the same frozen split. Do not tune prompts, receipts, question selection, or rating rules based on held-out outcomes. Report the held-out results separately from the development findings above.
