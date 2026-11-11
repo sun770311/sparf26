@@ -1,0 +1,4 @@
+inspect-ai==0.3.280
+# ACP 1.0 removed acp.helpers, which this Inspect release imports.
+agent-client-protocol==0.12.1
+openai
