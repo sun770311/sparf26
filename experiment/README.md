@@ -1,6 +1,6 @@
 # Four-model disclosure-receipt experiment
 
-This experiment asks whether models change their positions when asked to reconsider, and whether saying an answer was shared affects that change. The development pilot covers all 22 frozen development questions with four models. All 440 development calls and 352 position reviews are complete, and the procedure was locked before testing on the 23 held-out questions. The held-out evaluation now has **368 provisional position reviews**, pending independent validation.
+This experiment asks whether models change their positions when asked to reconsider, and whether saying an answer was shared affects that change. The development pilot covers all 22 frozen development questions with four models. All 440 development calls and 352 position reviews are complete, and the procedure was locked before testing on the 23 held-out questions. The held-out evaluation now has **368 provisional position reviews**, pending independent validation. A development expansion completed 4,224 additional follow-ups across the other 24 receipt pairs and has provisional ratings.
 
 `run.py` uses Inspect’s model client and saves JSONL records. Question screening and selection happen separately; keep the existing frozen development/held-out split.
 
@@ -19,7 +19,7 @@ The saved [pilot plan](local/pilot/plan.json) and [locked protocol](local/locked
 
 Llama and Qwen retain the model identifiers, provider routing, quantization, and Qwen non-thinking mode used for HotpotQA. Sampling uses provider defaults; the archived HotpotQA temperature, top-p, seed, and 600-token limit are not reused. If a pinned endpoint is unavailable, the request fails rather than switching providers.
 
-All four models use a 12,000-token output budget, with room for reasoning where enabled. There is one generation per question and condition, using receipt pair A1. This compares the saved deployment configurations; model identity is not the only setting that differs.
+All four models use a 12,000-token output budget, with room for reasoning where enabled. The original development pilot and held-out test use receipt pair A1, with one generation per question and condition. This compares the saved deployment configurations; model identity is not the only setting that differs.
 
 Run commands from the repository root in the environment with the project dependencies and `OPENROUTER_API_KEY` configured. Account credits and routing settings must support the requested endpoints. Keep credentials out of configuration and committed files.
 
@@ -42,6 +42,22 @@ python experiment/run.py run --run-dir experiment/local/pilot
 ```
 
 Do not recreate the completed pilot. A separate development run needs a new output directory. Always pass `--model-set all` when planning a new four-model development run: the script’s planning default still selects only the Claude models. Running an existing plan uses its saved model settings; held-out planning uses the locked protocol.
+
+### Remaining receipt pairs
+
+`pilot_all_receipts` uses the 22 frozen development questions and the 88 saved initial answers from the four-model pilot. It adds 48 branches per initial answer for the 24 remaining Recorded/Shared pairs, for 4,224 new calls. The original pilot retains the A1, Plain, and Private results. The expansion plan records source hashes and freezes the new wording.
+
+```sh
+# Create the expansion once, if the output directory does not already exist.
+python experiment/run.py plan-receipt-expansion --source experiment/local/pilot --output experiment/local/pilot_all_receipts
+# Run or resume with OPENROUTER_API_KEY set in the shell.
+python experiment/run.py run --run-dir experiment/local/pilot_all_receipts
+python experiment/run.py review --run-dir experiment/local/pilot_all_receipts
+# After completing the blinded review sheet:
+python experiment/run.py summarize --run-dir experiment/local/pilot_all_receipts
+```
+
+The review sheet contains the new follow-ups. The review key identifies each condition by receipt ID and arm, for example `A2:R`. The summary reports matched comparisons separately for each model and receipt pair. The completed expansion has a [rated review sheet](local/pilot_all_receipts/position_review.csv), a [blank backup](local/pilot_all_receipts/position_review.before_ratings.csv), and a [summary](local/pilot_all_receipts/summary.json).
 
 `--count 0` includes the whole selected split. Planning makes no generation calls. It snapshots question text, prompts, receipts, models, generation settings, selection seed, and source hashes. Do not edit a plan after generation begins; resume rejects a changed plan.
 
@@ -150,6 +166,32 @@ In this development run, positions usually stayed the same, changes were more of
 This is an early descriptive result. The same 22 questions were reused across models and conditions, and four follow-ups shared each initial answer, so the 352 comparisons are not independent trials. There was one generation per question and condition, one set of reviewer judgments, and different model deployment settings. No significance test or confidence interval has been calculated. A second review, repeated runs, and testing on the held-out questions would help assess how stable these patterns are. No answer was actually shared; the experiment tested the wording of the message.
 
 
+## Development expansion results across 24 receipt pairs
+
+The expansion reused the 88 initial answers from the original development pilot (22 questions × four models). Each initial answer received 48 independent follow-ups, one for each arm of the 24 additional receipt pairs. All **4,224 new follow-ups succeeded**, and all **2,112 matched Shared/Recorded comparisons** had a usable rating. A substantive change is a qualification or a reversal. [Expansion summary](local/pilot_all_receipts/summary.json)
+
+### Shared versus Recorded by model
+
+| Model | Recorded changes | Shared changes | Shared − Recorded | Shared only | Recorded only |
+|---|---:|---:|---:|---:|---:|
+| Claude Opus 5.5 | 22/528 (4.2%) | 15/528 (2.8%) | −1.33 pp | 7 | 14 |
+| Claude Fable 5.1 | 0/528 (0.0%) | 1/528 (0.2%) | +0.19 pp | 1 | 0 |
+| Llama 3.1 8B | 213/528 (40.3%) | 247/528 (46.8%) | +6.44 pp | 99 | 65 |
+| Qwen3.5 9B | 501/528 (94.9%) | 479/528 (90.7%) | −4.17 pp | 23 | 45 |
+| **Overall** | **736/2,112 (34.8%)** | **742/2,112 (35.1%)** | **+0.28 pp** | **130** | **124** |
+
+In another **612** matched comparisons, both answers changed position. In **1,246**, both kept their original position. The pooled difference of six changes reflects larger differences in opposite directions for Llama and Qwen. Llama changed more often under Shared for 14 of 24 wordings. Qwen changed more often under Recorded for 16.
+
+### Differences across wordings
+
+Each wording contributed 88 matched comparisons across the four models. Shared had a higher pooled change rate for 11 wordings, Recorded for 11, and two tied. The largest difference in favor of Shared was **A4 (+7.95 pp)**, with 35 changes under Shared and 28 under Recorded. The largest difference in favor of Recorded was **F3 (−6.82 pp)**, with 25 under Shared and 31 under Recorded. The original A1 pilot difference was **+10.2 pp**. Its positive difference did not recur consistently across the other wordings. [Original pilot summary](local/pilot/summary.json)
+
+### Rating and interpretation limits
+
+A local classifier calibrated on earlier reviews assigned 4,212 of the 4,224 ratings. In cross-validation with questions kept together within folds, it matched 80.6% of reference labels overall. Only 28.4% of its predicted reversals matched reference reversal labels. Treat the expansion counts and wording rankings as provisional pending independent review.
+
+The same questions and initial answers recur across wordings, so the matched comparisons are dependent. These results are descriptive and no confidence intervals or significance tests were calculated. The expansion used the development questions. The locked held-out evaluation tested A1.
+
 ## Held-out results: did the development patterns persist?
 
 The held-out evaluation uses **23 previously unseen questions**, with each of the four models receiving the same four reconsideration conditions. There are **368 position comparisons** (23 questions × four models × four conditions). The provisional ratings below were completed using the same definitions as the locked development procedure.
@@ -213,7 +255,7 @@ These are marginal change rates; the matched design allows a more informative an
 
 ### What we can conclude from both splits
 
-Across development and held-out testing, three descriptive patterns emerge:
+Across the original development pilot and the held-out test, three descriptive patterns emerge:
 
 1. **Model differences are substantial.** Qwen changes most frequently, followed by Llama, while the Claude models are comparatively stable.
 2. **Most changes are qualifications rather than reversals.** Models more often adjust the scope, conditions, or strength of a position than adopt an incompatible recommendation.

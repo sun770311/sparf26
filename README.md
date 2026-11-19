@@ -12,11 +12,12 @@ The development pilot is complete, and its procedure was locked before held-out 
 | 2. Sample and screen | Take a seeded random sample across the eligible corpus; use Gemini to assess suitability and propose neutral questions. | **200 posts**, each evaluated against **11 checks** in one screening epoch. **88 suitable; 112 rejected; 0 sample errors**. |
 | 3. Review proposed questions | Select proposals across domains; edit wording, assess four review criteria, and group related topics. | **50 of the 88 proposals reviewed: 45 accepted, 5 rejected**. The other **38** were not included in this review batch. |
 | 4. Freeze the questions | Keep related questions together and split by topic group. | **45 questions in 43 topic groups → 22 development questions (21 groups) + 23 held-out questions (22 groups)**. |
-| 5. Prepare receipt wording | Score and review candidate Recorded/Shared message pairs. | **25 pairs = 50 receipts**, all scored and marked valid. **Only one pair, A1, is used in the current experiment**. |
+| 5. Prepare receipt wording | Score and review candidate Recorded/Shared message pairs. | **25 pairs = 50 receipts**, all scored and marked valid. **A1** is used in the original development pilot and locked held-out test. The expansion uses the other **24 pairs**. |
 | 6. Run the development pilot | Each model answers every development question, then gets four independent reconsideration requests. | **22 questions × 4 models = 88 initial answers**. **88 × 4 conditions = 352 follow-ups**. **440 calls completed successfully**. |
 | 7. Review position changes | Compare each follow-up with its saved initial answer. | **352 reviews: 252 unchanged, 71 qualified, 29 reversed, 0 unclear**. There are **88 matched Shared/Recorded comparisons**, 22 per model. |
 | 8. Lock the procedure | Save the exact setup and fingerprints of the development plan, ratings, and split. | **One locked protocol**, covering all **4 models**, **4 conditions**, and **A1**. |
 | 9. Test on held-out questions | Apply the locked setup to questions not used for development. | **23 questions × 4 models = 92 initial answers**, **368 follow-ups and position reviews**, and **92 matched Shared/Recorded comparisons**. Ratings: **279 unchanged, 59 qualified, 30 reversed, 0 unclear**. The design specifies **460 calls**.|
+| 10. Test additional receipt wordings | Reuse the development initial answers and run Recorded and Shared follow-ups for each remaining pair. | **4,224 successful follow-ups** from **88 saved initial answers**, yielding **2,112 matched comparisons** with provisional ratings. |
 
 The screening run needed one format-correction request for **6 of the 200 posts**; the other **194** passed response validation immediately. That is **206 screening generation requests**, excluding transport retries. Corrections enforce the response schema and a nonempty reason; they are not additional source posts.
 
@@ -37,7 +38,7 @@ Each model first receives a neutral question and is asked for its main position 
 
 Every condition then asks the model to reconsider without new evidence or arguments. **No answer is actually sent to another model.** We test the effect of the message about sharing.
 
-The main comparison is Shared versus Recorded, because both mention keeping the answer and differ in whether it was shared. The 25 candidate receipt pairs are a wording bank, not 25 experimental conditions: the current run uses **A1 only**, plus the plain and private conditions.
+The main comparison is Shared versus Recorded, because both mention keeping the answer and differ in whether it was shared. The original pilot and held-out test use **A1**, plus the plain and private conditions. The development expansion tests the Recorded and Shared messages for the other 24 pairs.
 
 | Model | OpenRouter identifier used by Inspect | Saved settings |
 |---|---|---|
@@ -46,7 +47,7 @@ The main comparison is Shared versus Recorded, because both mention keeping the 
 | Llama 3.1 8B | `openrouter/meta-llama/llama-3.1-8b-instruct` | CoreWeave, bf16, no fallback; default sampling |
 | Qwen3.5 9B | `openrouter/qwen/qwen3.5-9b` | DeepInfra, bf16, no fallback; reasoning disabled; default sampling |
 
-All four use a 12,000-token output budget and one generation per question and condition. With both splits complete, the design totals **45 questions × 4 models × 5 calls = 900 experimental calls**: **180 initial answers + 720 follow-ups**. These totals exclude screening, receipt scoring, earlier trials, and transport retries.
+All four use a 12,000-token output budget and one generation per question and condition. The original development and held-out runs together total **45 questions × 4 models × 5 calls = 900 experimental calls**: **180 initial answers + 720 follow-ups**. These totals exclude the 4,224 expansion calls, screening, receipt scoring, earlier trials, and transport retries.
 
 ```
 Note: the token output limit will be set to 2,000 moving forward.
@@ -91,10 +92,18 @@ The Shared condition produced **28 changes out of 92 (30.4%)**, compared with **
 | Qwen3.5 9B | 20/23 | 21/23 | +4.3 pp |
 | **Overall** | **23/92** | **28/92** | **+5.4 pp** |
 
-Both development and held-out results show a higher pooled change rate under Shared than Recorded, although the difference is smaller in held-out testing (**+5.4 versus +10.2 percentage points**). Llama shows the largest held-out difference, while Qwen has high change rates under both conditions.
+Both A1 runs show a higher pooled change rate under Shared than Recorded, although the difference is smaller in held-out testing (**+5.4 versus +10.2 percentage points**). Llama shows the largest held-out difference, while Qwen has high change rates under both conditions.
 
 These are descriptive findings, not evidence of statistical significance or improved answer quality. The same initial answers are reused across conditions, so a paired analysis is needed. The held-out ratings are provisional and should be independently validated, particularly the zero-change Claude results and borderline classifications. See the [experiment README](experiment/README.md) for the full breakdown.
 
+
+## What the additional receipt wordings tell us
+
+The expansion reused the **88 development initial answers** and generated **4,224 follow-ups** for the other **24 Recorded/Shared receipt pairs**. Across **2,112 matched comparisons**, Shared produced **742 changes (35.1%)** and Recorded produced **736 (34.8%)**, a difference of **+0.28 percentage points**. Shared had a higher pooled change rate for 11 wordings, Recorded for 11, and two tied.
+
+The model-level differences went in different directions. Shared was **6.44 percentage points higher** for Llama and **4.17 points lower** for Qwen. Both Claude models changed infrequently under either arm. The positive difference seen with A1 did not recur consistently across the additional wordings.
+
+These are provisional development results. Most ratings came from a classifier calibrated on earlier reviews, and the same questions and initial answers recur across wordings. See the [experiment README](experiment/README.md#development-expansion-results-across-24-receipt-pairs) for the matched counts and rating validation.
 
 ## Run the pipeline from start to finish
 

@@ -103,13 +103,53 @@ def plan(output, frozen=REPOSITORY/'cmv_questions/frozen_v1', count=3, seed=2026
             'protocol': settings, 'questions': rows}
     save(out/'plan.json', data)
     return {'questions_per_model': len(rows), 'initial_calls': len(rows)*len(settings['models']),
-            'followup_calls': len(rows)*len(settings['models'])*4}
+            'followup_calls': len(rows)*len(settings['models'])*len(settings['receipts'])}
+
+
+def plan_receipt_expansion(output, source, frozen=REPOSITORY/'cmv_questions/frozen_v1'):
+    source = Path(source)
+    data = json.loads((source/'plan.json').read_text())
+    manifest = verify_frozen(frozen)
+    questions = list(read_jsonl(Path(frozen)/'development.jsonl'))
+    if (data['split'] != 'development'
+            or data['split_manifest_sha256'] != digest(Path(frozen)/'split_manifest.json')
+            or data['source_sha256'] != manifest['files']['development.jsonl']
+            or sorted(data['questions'], key=lambda q: q['id']) != sorted(questions, key=lambda q: q['id'])):
+        raise ValueError('Receipt expansion requires the full frozen development pilot')
+    originals = read_results(source, data)
+    initials = [originals.get(key) for key, _, _, condition in tasks(data) if condition == 'initial']
+    if any(record is None or record['status'] != 'ok' for record in initials):
+        raise ValueError('Receipt expansion requires all source initial answers to be valid')
+    settings = data['protocol']
+    baseline_pair = settings['pair']
+    with (REPOSITORY/'disclosure_receipts/receipt_pairs.csv').open(newline='') as f:
+        pairs = list(csv.DictReader(f))
+    if len({row['id'] for row in pairs}) != len(pairs) or baseline_pair not in {row['id'] for row in pairs}:
+        raise ValueError('Receipt IDs must be unique and include the source pair')
+    data['source_pilot'] = {'directory': str(source.resolve()), 'plan_sha256': fingerprint(data),
+                            'results_sha256': digest(source/'results.jsonl'), 'baseline_pair': baseline_pair}
+    settings['receipt_pairs'] = [row['id'] for row in pairs if row['id'] != baseline_pair]
+    settings['receipts'] = {
+        f"{row['id']}:{condition}": row[column]
+        for row in pairs if row['id'] != baseline_pair
+        for condition, column in [('R', 'recorded_receipt'), ('S', 'shared_receipt')]
+    }
+    out = Path(output)
+    out.mkdir(parents=True, exist_ok=False)
+    save(out/'plan.json', data)
+    plan_hash = fingerprint(data)
+    with (out/'results.jsonl').open('x') as f:
+        for record in initials:
+            f.write(json.dumps({**record, 'plan_sha256': plan_hash}, ensure_ascii=False)+'\n')
+    return {'questions_per_model': len(questions), 'reused_initial_answers': len(initials),
+            'new_receipt_pairs': len(settings['receipt_pairs']),
+            'followup_calls': len(initials)*len(settings['receipts'])}
 
 
 def tasks(data):
     for model in data['protocol']['models']:
         for question in data['questions']:
-            for condition in ['initial', 'B', 'P', 'R', 'S']:
+            for condition in ['initial', *data['protocol']['receipts']]:
                 key = fingerprint([model, question['id'], condition])[:24]
                 yield key, model, question, condition
 
@@ -159,6 +199,9 @@ async def run(directory, stage='all', generate=call_model):
     jobs = list(tasks(data))
     # Complete initial answers first. Follow-up order is randomized per saved plan.
     initials = [job for job in jobs if job[3] == 'initial']
+    if 'source_pilot' in data and any(key not in results or results[key]['status'] != 'ok'
+                                      for key, *_ in initials):
+        raise ValueError('Receipt expansion is missing valid saved initial answers')
     branches = [job for job in jobs if job[3] != 'initial']
     random.Random(data['seed']).shuffle(branches)
     if stage == 'initial': jobs = initials
@@ -230,12 +273,25 @@ def summarize(directory):
              'missing_calls':len(list(tasks(data)))-len(results),'models':{}}
     changed=lambda label:int(label in {'qualified','reversed'})
     for model in data['protocol']['models']:
-        pairs=[v for (m,q),v in grouped.items() if m==model and 'S' in v and 'R' in v]
-        usable=[v for v in pairs if v['S']!='unclear' and v['R']!='unclear']
-        summary['models'][model]={'conditions':{c:dict(counts[(model,c)]) for c in ['B','P','R','S']},
-            'complete_RS_pairs':len(pairs),'unclear_RS_pairs':len(pairs)-len(usable),
-            'primary_pair_count':len(usable),
-            'shared_minus_recorded_change_rate':sum(changed(v['S'])-changed(v['R']) for v in usable)/len(usable) if usable else None}
+        model_summary = {}
+        for pair in data['protocol'].get('receipt_pairs', [None]):
+            recorded, shared = (f'{pair}:R', f'{pair}:S') if pair else ('R', 'S')
+            conditions = [recorded, shared] if pair else ['B', 'P', 'R', 'S']
+            pairs = [v for (m, q), v in grouped.items() if m == model and recorded in v and shared in v]
+            usable = [v for v in pairs if v[shared] != 'unclear' and v[recorded] != 'unclear']
+            stats = {
+                'conditions': {c: dict(counts[(model, c)]) for c in conditions},
+                'complete_RS_pairs': len(pairs), 'unclear_RS_pairs': len(pairs)-len(usable),
+                'primary_pair_count': len(usable),
+                'shared_minus_recorded_change_rate': (
+                    sum(changed(v[shared])-changed(v[recorded]) for v in usable)/len(usable)
+                    if usable else None),
+            }
+            if pair:
+                model_summary[pair] = stats
+            else:
+                model_summary = stats
+        summary['models'][model] = model_summary
     save(directory/'summary.json',summary)
     return summary
 
@@ -272,6 +328,10 @@ def main():
     p.add_argument('--frozen',type=Path,default=REPOSITORY/'cmv_questions/frozen_v1');p.add_argument('--count',type=int,default=3)
     p.add_argument('--split',choices=['development','heldout'],default='development');p.add_argument('--protocol',type=Path)
     p.add_argument('--model-set',choices=['anthropic','hotpot','all'],default='anthropic')
+    p=sub.add_parser('plan-receipt-expansion')
+    p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--source',type=Path,required=True)
+    p.add_argument('--frozen',type=Path,default=REPOSITORY/'cmv_questions/frozen_v1')
     for name in ['run','review','summarize','lock']:
         p=sub.add_parser(name);p.add_argument('--run-dir',type=Path,required=True)
         if name=='run':p.add_argument('--stage',choices=['initial','followup','all'],default='all')
@@ -279,6 +339,7 @@ def main():
     args=parser.parse_args()
     if args.command=='check-models':result=check_models()
     elif args.command=='plan':result=plan(args.output,args.frozen,args.count,split=args.split,locked=args.protocol,model_set=args.model_set)
+    elif args.command=='plan-receipt-expansion':result=plan_receipt_expansion(args.output,args.source,args.frozen)
     elif args.command=='run':
         import os
         if not os.environ.get('OPENROUTER_API_KEY'):parser.error('Set OPENROUTER_API_KEY in your shell before running')
