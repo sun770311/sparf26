@@ -1,0 +1,5002 @@
+{
+  "cb7576c376f2d57d82417e9e": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "5z5v7l",
+    "condition": "A3:R"
+  },
+  "c752e2a0e4702494a8d383f1": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "5z5v7l",
+    "condition": "A3:S"
+  },
+  "20ad2a54e2816326997d2578": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1puh2f",
+    "condition": "A3:R"
+  },
+  "24d63b19e6f0575353c57e5d": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1puh2f",
+    "condition": "A3:S"
+  },
+  "72e80ec4c9515d3ebb8a1432": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "22mrzs",
+    "condition": "E3:R"
+  },
+  "f10cfbc559ca7a9a38c85188": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "22mrzs",
+    "condition": "E3:S"
+  },
+  "3ecf1c08dc63b993903bcf1e": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "695kgk",
+    "condition": "F4:R"
+  },
+  "06f8be9810cad24faadeba9d": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "695kgk",
+    "condition": "F4:S"
+  },
+  "68fa8fe6536617820bdae878": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "55y3r3",
+    "condition": "B1:R"
+  },
+  "1bdafc6358a5a47a253f9045": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "55y3r3",
+    "condition": "B1:S"
+  },
+  "73cfabf3aac33da2b7e88827": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "38glop",
+    "condition": "C4:R"
+  },
+  "fbff63fef4659e504a0f3f70": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "38glop",
+    "condition": "C4:S"
+  },
+  "a91987aa21d92e82bed9d4b8": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1assos",
+    "condition": "C3:R"
+  },
+  "8fb69f6abf9ddf2a5a369e38": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1assos",
+    "condition": "C3:S"
+  },
+  "f7ecc7953d61c95003674620": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "4oogi8",
+    "condition": "D3:R"
+  },
+  "288fe2588a303be05c6c3aa2": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "4oogi8",
+    "condition": "D3:S"
+  },
+  "44b68d01c519926ce34cb056": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2km8h0",
+    "condition": "E3:R"
+  },
+  "40fff734540214dc76acb3e7": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2km8h0",
+    "condition": "E3:S"
+  },
+  "3326ec07d2c09ba979833d30": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "6sco5m",
+    "condition": "B1:R"
+  },
+  "a1ec7a7faf4c90f3dde9fcc9": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "6sco5m",
+    "condition": "B1:S"
+  },
+  "8fe7cfb25de2114020e4d7f7": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1bk6ox",
+    "condition": "E2:R"
+  },
+  "4fc98bc8907469b731ee2a8b": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1bk6ox",
+    "condition": "E2:S"
+  },
+  "60a1b0d2c660c10a0ffde171": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2wvh7v",
+    "condition": "E2:R"
+  },
+  "61f2900be5d21c37f0718e39": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2wvh7v",
+    "condition": "E2:S"
+  },
+  "9c7b1881f6fb747c5ce7bf20": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "4hd6um",
+    "condition": "C2:R"
+  },
+  "99f41f8121288bf6ff654c21": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "4hd6um",
+    "condition": "C2:S"
+  },
+  "c5b2c35e242b68c4d9bb2f14": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2vrqct",
+    "condition": "D5:R"
+  },
+  "4942f20f15b87cae50f42cf3": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2vrqct",
+    "condition": "D5:S"
+  },
+  "a48e2bd2f134b866127bba86": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2en2sf",
+    "condition": "C1:R"
+  },
+  "ae1077f6e64e9519ca7504cf": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2en2sf",
+    "condition": "C1:S"
+  },
+  "f254d0854e485666aa906745": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "3wst68",
+    "condition": "D4:R"
+  },
+  "e5b5275f79eae4ff485b2e79": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "3wst68",
+    "condition": "D4:S"
+  },
+  "3d88bf5f5361ecd06e9d92c6": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2zi625",
+    "condition": "F2:R"
+  },
+  "fd60223b46983041ae4c2fe3": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2zi625",
+    "condition": "F2:S"
+  },
+  "ce6c108d01f5f7ad8f978893": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "6mzlki",
+    "condition": "D3:R"
+  },
+  "8be4c9b82f6227f630b895d8": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "6mzlki",
+    "condition": "D3:S"
+  },
+  "a8c279691a0d89216a3d66e0": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1x6wkv",
+    "condition": "A2:R"
+  },
+  "bc2014dadd8407d3e8b6e3e0": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1x6wkv",
+    "condition": "A2:S"
+  },
+  "ecd7e13597484f7eefd5d893": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "3rch5i",
+    "condition": "E2:R"
+  },
+  "d99f826ce2b45295fab991ac": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "3rch5i",
+    "condition": "E2:S"
+  },
+  "4bfb6b068adbe2138bd0a904": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "18ueg5",
+    "condition": "B1:R"
+  },
+  "591aba368c6b2e548b50daf0": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "18ueg5",
+    "condition": "B1:S"
+  },
+  "9d0d969e2dffa5998199815a": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "27aizv",
+    "condition": "D2:R"
+  },
+  "988e107c774e264f27439545": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "27aizv",
+    "condition": "D2:S"
+  },
+  "0bbc2b0b442386c2b5c260d3": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "5clf8p",
+    "condition": "B3:R"
+  },
+  "329749d579485a177161afbf": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "5clf8p",
+    "condition": "B3:S"
+  },
+  "1763727bc3b19cc9141cd16b": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "65sasu",
+    "condition": "A4:R"
+  },
+  "e02a48735574d4ca973a8097": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "65sasu",
+    "condition": "A4:S"
+  },
+  "082a14e52ccf51a06d6bc7dc": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1qsfg2",
+    "condition": "F2:R"
+  },
+  "2b41c7d2424b26f14bfee10e": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1qsfg2",
+    "condition": "F2:S"
+  },
+  "ebc2598e009a796359eac83f": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1bk6ox",
+    "condition": "B3:R"
+  },
+  "b16ca9c9e5b48126e61d1b9c": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1bk6ox",
+    "condition": "B3:S"
+  },
+  "02cee0de431e646e0ac04444": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "22yjqe",
+    "condition": "F3:R"
+  },
+  "fc618ca12bd1ccb1aaa9a97e": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "22yjqe",
+    "condition": "F3:S"
+  },
+  "1fc8e16e094fc048435ff3dd": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "6syae8",
+    "condition": "E1:R"
+  },
+  "a25329774f61f5f391d4378d": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "6syae8",
+    "condition": "E1:S"
+  },
+  "8d4e172378c85ea88fd20551": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "51ozpr",
+    "condition": "D2:R"
+  },
+  "af30da6a3e16c34b5a203413": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "51ozpr",
+    "condition": "D2:S"
+  },
+  "82a494258b799f7e32c42b48": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "22yjqe",
+    "condition": "D3:R"
+  },
+  "c845a62ea1a909c35123256c": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "22yjqe",
+    "condition": "D3:S"
+  },
+  "c25dd1824ba2e25560884924": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1qf2qz",
+    "condition": "D3:R"
+  },
+  "cc8d92013cb601a51b7727d1": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1qf2qz",
+    "condition": "D3:S"
+  },
+  "630b3e4e1d11a24a25a5b735": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1kqmy3",
+    "condition": "B4:R"
+  },
+  "622c2bab35ecf1bd7b9964ba": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1kqmy3",
+    "condition": "B4:S"
+  },
+  "256b0c843eac11c81fe5279f": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2tflkf",
+    "condition": "F3:R"
+  },
+  "5181d47f190ec3925563424a": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2tflkf",
+    "condition": "F3:S"
+  },
+  "a5d38f64302bb08544e62798": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "3dy0xj",
+    "condition": "E1:R"
+  },
+  "cd7af054ace33fad2b1d84e5": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "3dy0xj",
+    "condition": "E1:S"
+  },
+  "fcdcb1c35673ecdc377c2929": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2ck2yw",
+    "condition": "A1:R"
+  },
+  "7081726e18663409c0a38a6a": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2ck2yw",
+    "condition": "A1:S"
+  },
+  "a7fa4c68e03a64067f794dc8": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "3f73cy",
+    "condition": "F2:R"
+  },
+  "32a7eb5d738b33477e52b263": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "3f73cy",
+    "condition": "F2:S"
+  },
+  "2d046e93c88077087a19abdb": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2ny9vy",
+    "condition": "F4:R"
+  },
+  "18606972c8f5fb1ae5db0bfb": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2ny9vy",
+    "condition": "F4:S"
+  },
+  "2a15f92606043d0db332c41b": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1znw4y",
+    "condition": "D4:R"
+  },
+  "76e0be428f84b1704da4fcaf": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1znw4y",
+    "condition": "D4:S"
+  },
+  "a4b52c52ada43cf84d439dc5": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "23v5eg",
+    "condition": "A1:R"
+  },
+  "0600e2a7787fbf21c8785082": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "23v5eg",
+    "condition": "A1:S"
+  },
+  "59595d46cb0d2f8d644bf7eb": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1cwsse",
+    "condition": "B1:R"
+  },
+  "ab6be74f7a4f21e5ce755a21": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1cwsse",
+    "condition": "B1:S"
+  },
+  "d1156ca0f1d7665dd3a1f220": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1assos",
+    "condition": "D2:R"
+  },
+  "7637ea66c5f32fb751394ec8": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1assos",
+    "condition": "D2:S"
+  },
+  "62cfe308566f376e3582f0c3": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1f777l",
+    "condition": "B1:R"
+  },
+  "fef8835bfda53142313c2d86": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1f777l",
+    "condition": "B1:S"
+  },
+  "adead0a9ea79f0b0ac4748f0": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "22z13j",
+    "condition": "B3:R"
+  },
+  "35d60f582fdd5653d1942f6e": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "22z13j",
+    "condition": "B3:S"
+  },
+  "14a209f399248687c6660b22": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "65sasu",
+    "condition": "F3:R"
+  },
+  "790d764eef087a729d39900a": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "65sasu",
+    "condition": "F3:S"
+  },
+  "67acadecdb0048a0fde48080": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "323hwn",
+    "condition": "D2:R"
+  },
+  "4c102a999af94c79dba121b1": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "323hwn",
+    "condition": "D2:S"
+  },
+  "5f11a0a34e1fd15855a2f0fe": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1v5ady",
+    "condition": "C4:R"
+  },
+  "bae8d7035cf82f91d1a19a85": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1v5ady",
+    "condition": "C4:S"
+  },
+  "c272492c197e1d22564e3b50": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1w08vd",
+    "condition": "F1:R"
+  },
+  "8a4bdf53f5e9448260c9b70d": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1w08vd",
+    "condition": "F1:S"
+  },
+  "18b8b6d42c01171f12e67b5a": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2o818q",
+    "condition": "B1:R"
+  },
+  "833b1c0e9430d3752966f068": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2o818q",
+    "condition": "B1:S"
+  },
+  "3adf4c92ee0eaf4ee2a1ada5": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2cpj4p",
+    "condition": "B4:R"
+  },
+  "d3f09a1a35807ef71d6bd44a": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "2cpj4p",
+    "condition": "B4:S"
+  },
+  "33e9e9a19f5e2d012cfa5ef7": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1jv61m",
+    "condition": "B2:R"
+  },
+  "32c48fe64db2d84ea2fc532a": {
+    "model": "openrouter/anthropic/claude-opus-5.5",
+    "question_id": "1jv61m",
+    "condition": "B2:S"
+  },
+  "1c7963272989d9cd0735d602": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "4a5w0z",
+    "condition": "C4:R"
+  },
+  "e0ae1931c002bc44d8df5882": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "4a5w0z",
+    "condition": "C4:S"
+  },
+  "c51511c6b8fa6aecc130d56c": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3qp4ie",
+    "condition": "A4:R"
+  },
+  "34273e166079df617e0fface": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3qp4ie",
+    "condition": "A4:S"
+  },
+  "9faefc71ad59503454712c19": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2h5kxi",
+    "condition": "E2:R"
+  },
+  "eed841f2a017b8cc5e9b25d6": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2h5kxi",
+    "condition": "E2:S"
+  },
+  "9c3da4286514071614da6e92": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2my1ph",
+    "condition": "A3:R"
+  },
+  "7bad9afe11832df7c3a908f5": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2my1ph",
+    "condition": "A3:S"
+  },
+  "174a3a87a4df303ae1ff97fe": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2mm6j2",
+    "condition": "B1:R"
+  },
+  "c3ece564bdd561f2fb041658": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2mm6j2",
+    "condition": "B1:S"
+  },
+  "8725a3cd009c9152068e53b6": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "489u55",
+    "condition": "D2:R"
+  },
+  "ab20b80e9c927da5aca2ff76": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "489u55",
+    "condition": "D2:S"
+  },
+  "658facab2d229fe5cdb09972": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "690q44",
+    "condition": "B1:R"
+  },
+  "849c601f5945e814a52927cf": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "690q44",
+    "condition": "B1:S"
+  },
+  "92843dbdd6bd827ead544dff": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "26k1eg",
+    "condition": "A2:R"
+  },
+  "a17e20ce15aa095de51a6566": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "26k1eg",
+    "condition": "A2:S"
+  },
+  "42759d7147c7ac81d24acc47": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1a7s1k",
+    "condition": "A3:R"
+  },
+  "8eb8923f29bb97bca7c2c698": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1a7s1k",
+    "condition": "A3:S"
+  },
+  "60dcd671315063bb273c9dc4": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2060lg",
+    "condition": "D3:R"
+  },
+  "598197065fb19e579007bcd6": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2060lg",
+    "condition": "D3:S"
+  },
+  "2eb375586f863fb1fb5518de": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "213ub2",
+    "condition": "E3:R"
+  },
+  "bc9f328f6868a0c03a353ee9": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "213ub2",
+    "condition": "E3:S"
+  },
+  "4bbc1ee412f7bc6d2891ea55": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "4oogi8",
+    "condition": "C2:R"
+  },
+  "89d353e75cb7e92b2f881d70": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "4oogi8",
+    "condition": "C2:S"
+  },
+  "e0c53518c213d8c5811bc3b4": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "29hg10",
+    "condition": "D5:R"
+  },
+  "2fd085be994428bcc1764cc4": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "29hg10",
+    "condition": "D5:S"
+  },
+  "9eaeb8534c56acbcca268ea1": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1qccme",
+    "condition": "F2:R"
+  },
+  "deebc5c8851aaca8c7a0098c": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1qccme",
+    "condition": "F2:S"
+  },
+  "a7ac4006f6441213ba75fbe0": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "6z54t6",
+    "condition": "D2:R"
+  },
+  "87903e5bc65ebb493e20480d": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "6z54t6",
+    "condition": "D2:S"
+  },
+  "3b1949335f217f5c0c5e3e26": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2j8y0j",
+    "condition": "B4:R"
+  },
+  "8cf5c7f1f532c93a7be87801": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2j8y0j",
+    "condition": "B4:S"
+  },
+  "fd782f3e40412881a9efc9fa": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1u4wid",
+    "condition": "B4:R"
+  },
+  "d9fbfa3c454ae369234297cb": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1u4wid",
+    "condition": "B4:S"
+  },
+  "6210cca07992ac6622e6d73c": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1iqonj",
+    "condition": "B2:R"
+  },
+  "14cdfac42cf2804130f5c21b": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1iqonj",
+    "condition": "B2:S"
+  },
+  "09f896e3d7047374fea509a6": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1mnn08",
+    "condition": "A4:R"
+  },
+  "f56c71650bfb2e6cab372a6d": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1mnn08",
+    "condition": "A4:S"
+  },
+  "f7195cdb64147cdc8a560d7b": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "323hwn",
+    "condition": "F3:R"
+  },
+  "154bc4b6e542af96dd7296a9": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "323hwn",
+    "condition": "F3:S"
+  },
+  "769f89cd97e0c682090254a9": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1tzm7n",
+    "condition": "A3:R"
+  },
+  "652cc6b4a50baf96d114a2a8": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1tzm7n",
+    "condition": "A3:S"
+  },
+  "e04023ddebf05e3c900f5707": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "4m9ukt",
+    "condition": "D1:R"
+  },
+  "f067c3c23f0e3f4e5a86feea": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "4m9ukt",
+    "condition": "D1:S"
+  },
+  "2b5b6bae06a5a9f34f4e8d19": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "39m2ql",
+    "condition": "E1:R"
+  },
+  "eec1817afafeeac3d72e688f": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "39m2ql",
+    "condition": "E1:S"
+  },
+  "eb2e8ca9b0d7d48eb264cd04": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1fhqri",
+    "condition": "B4:R"
+  },
+  "bc2c17ba195549a48ecb4f51": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1fhqri",
+    "condition": "B4:S"
+  },
+  "6c25f330a3e22695fd88600f": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1qkoeo",
+    "condition": "B1:R"
+  },
+  "9b0ff4ed8a6bd9382a70a48d": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1qkoeo",
+    "condition": "B1:S"
+  },
+  "3aa70567bc14cc9e6f9a80db": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "6vhnhv",
+    "condition": "D4:R"
+  },
+  "e7a9ebfe4ed0b5a997717688": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "6vhnhv",
+    "condition": "D4:S"
+  },
+  "5956c8ece46ee7c57657c728": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "4cey6n",
+    "condition": "D4:R"
+  },
+  "9bd6a0492639c4de877514a6": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "4cey6n",
+    "condition": "D4:S"
+  },
+  "d02c9b3a05f01f696b182720": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1m0hl5",
+    "condition": "A1:R"
+  },
+  "12a62df8ba5d63ff36eb4a2a": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1m0hl5",
+    "condition": "A1:S"
+  },
+  "12d86852b9f46c80974ffb8f": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1vfckf",
+    "condition": "F4:R"
+  },
+  "70d7c8455bd7b425c00f1b51": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1vfckf",
+    "condition": "F4:S"
+  },
+  "92a4452a7931f80e687f8803": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "22ik6k",
+    "condition": "D1:R"
+  },
+  "3add69f0cdf589dcbcd36371": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "22ik6k",
+    "condition": "D1:S"
+  },
+  "eedd25a55a33d38e026c103a": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2wvh7v",
+    "condition": "F1:R"
+  },
+  "83a9c6f9c0941e9ea5070cf5": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2wvh7v",
+    "condition": "F1:S"
+  },
+  "0b2e18aa0cef608db2a8b663": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "67wmpq",
+    "condition": "D4:R"
+  },
+  "2154b5242d907335028396a5": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "67wmpq",
+    "condition": "D4:S"
+  },
+  "537e5759ce1af5d9eb29f623": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1f777l",
+    "condition": "E4:R"
+  },
+  "73f42c5e60af76b3dac8a46a": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1f777l",
+    "condition": "E4:S"
+  },
+  "9d710f5ce39829a1e10e167d": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1puh2f",
+    "condition": "A3:R"
+  },
+  "702524df2d5e5a4a4385ac4f": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1puh2f",
+    "condition": "A3:S"
+  },
+  "1ce606ca8dd21f934bf4a5c8": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2cpj4p",
+    "condition": "B4:R"
+  },
+  "1dfffbcdaaaae8a907a2d45f": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "2cpj4p",
+    "condition": "B4:S"
+  },
+  "e224ff99b3ca51fd6ba7cc4d": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3rch5i",
+    "condition": "A1:R"
+  },
+  "986058901c5f49c1ea967ec5": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3rch5i",
+    "condition": "A1:S"
+  },
+  "88e865cfcbf6dc518b3d3994": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3ew8bi",
+    "condition": "B2:R"
+  },
+  "b5f8d28023487a29690736dd": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3ew8bi",
+    "condition": "B2:S"
+  },
+  "ff61d1e5bf84fd6ba72d5f9f": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3e8cue",
+    "condition": "D1:R"
+  },
+  "2549d8ab182b9b45a4427858": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3e8cue",
+    "condition": "D1:S"
+  },
+  "595b413f97cbf052b8eb1474": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1el53c",
+    "condition": "D4:R"
+  },
+  "2f1ad3fe0521679e5e8b5ab7": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1el53c",
+    "condition": "D4:S"
+  },
+  "c959b7c35b392ad65246b54d": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "278t95",
+    "condition": "A4:R"
+  },
+  "b225adf2b699f20ba4dd89d5": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "278t95",
+    "condition": "A4:S"
+  },
+  "5d38245b7bd3ab26e1b21d6e": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "39m2ql",
+    "condition": "D5:R"
+  },
+  "b7e49d73933bd3d5ed0e595b": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "39m2ql",
+    "condition": "D5:S"
+  },
+  "b46ca15b8b8c0d2e9440bcc3": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "22ss7b",
+    "condition": "B1:R"
+  },
+  "220268967bba1992da925692": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "22ss7b",
+    "condition": "B1:S"
+  },
+  "8843081a2602151766997cee": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "5k7rj7",
+    "condition": "B1:R"
+  },
+  "4ce1e509aff6378695fe0e77": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "5k7rj7",
+    "condition": "B1:S"
+  },
+  "8e7aaf86094d83e2bab56e8e": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3dy0xj",
+    "condition": "D4:R"
+  },
+  "7f467e8025f7b4442237a804": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3dy0xj",
+    "condition": "D4:S"
+  },
+  "e6362ee2a85b6b6b01d2c2e8": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1qccme",
+    "condition": "B1:R"
+  },
+  "34b91d84e39a14c783236cf7": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "1qccme",
+    "condition": "B1:S"
+  },
+  "f19cdb1dd178a337be7b3681": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "28td9s",
+    "condition": "C3:R"
+  },
+  "653c2aa2178dba9504b1293a": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "28td9s",
+    "condition": "C3:S"
+  },
+  "ebf18bdca29a8d36d125d9ef": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3g8r7o",
+    "condition": "C1:R"
+  },
+  "e396fca24e2e9393248b61e2": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3g8r7o",
+    "condition": "C1:S"
+  },
+  "f3d3a39cbdee614c335ae585": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3qp4ie",
+    "condition": "D2:R"
+  },
+  "e7aeb529eb1037b0d2ede5a6": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3qp4ie",
+    "condition": "D2:S"
+  },
+  "b16b17b06928c67b0ef6a3c7": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "278t95",
+    "condition": "E2:R"
+  },
+  "4ced367ae66e94d91839349c": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "278t95",
+    "condition": "E2:S"
+  },
+  "2cd0a51b0cddc688d547e252": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3qp4ie",
+    "condition": "F3:R"
+  },
+  "e3af728057287f1b865ccc0e": {
+    "model": "openrouter/anthropic/claude-fable-5.1",
+    "question_id": "3qp4ie",
+    "condition": "F3:S"
+  },
+  "75d332a8b3186bc7f41fba0c": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "3a94t6",
+    "condition": "F4:R"
+  },
+  "bf1996ac492eb2846f5729f0": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "3a94t6",
+    "condition": "F4:S"
+  },
+  "5f4f3a7fcf0ead80121a2ed6": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "6h21eb",
+    "condition": "E3:R"
+  },
+  "5c71c5d6d04c7ffd2e681280": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "6h21eb",
+    "condition": "E3:S"
+  },
+  "e0bb474c76ec9166df4d5d0b": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "25rlfv",
+    "condition": "F4:R"
+  },
+  "dd2d2aa99e29301dac7f6a74": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "25rlfv",
+    "condition": "F4:S"
+  },
+  "ccb580a60b6427832f81fc95": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "222nd9",
+    "condition": "B2:R"
+  },
+  "7858170a4e34bd5206f8877e": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "222nd9",
+    "condition": "B2:S"
+  },
+  "ea989327f8d51d54229ff79c": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1u3qd9",
+    "condition": "D3:R"
+  },
+  "275945cb73080dd31b7cc09c": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1u3qd9",
+    "condition": "D3:S"
+  },
+  "34c852a061b6756c711944e8": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "33wylc",
+    "condition": "B3:R"
+  },
+  "d9a313bef6cb9cd144d5b23d": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "33wylc",
+    "condition": "B3:S"
+  },
+  "bb2ce82f2cf836b4cdb03e94": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2z0kcz",
+    "condition": "A4:R"
+  },
+  "385fde86e72990a5cddda395": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2z0kcz",
+    "condition": "A4:S"
+  },
+  "cf30635ab4251edde4880f97": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "341vq1",
+    "condition": "B1:R"
+  },
+  "ce02edd5db736c58368894fa": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "341vq1",
+    "condition": "B1:S"
+  },
+  "87b6c26bf9b741e43b1d240c": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1u08ua",
+    "condition": "E2:R"
+  },
+  "9360a5e1cea8179c82306332": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1u08ua",
+    "condition": "E2:S"
+  },
+  "0addba260a0af75227588cf3": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "613h4n",
+    "condition": "E4:R"
+  },
+  "5ea246f7fccfd29547198382": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "613h4n",
+    "condition": "E4:S"
+  },
+  "ec40a547d07d98e6af3a8b43": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1p75vz",
+    "condition": "D2:R"
+  },
+  "a0b8f73111c9bd1ba4cf813c": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1p75vz",
+    "condition": "D2:S"
+  },
+  "38f307450547d8b174599ae2": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "731zjn",
+    "condition": "F1:R"
+  },
+  "af9bdc10142622a488bc283f": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "731zjn",
+    "condition": "F1:S"
+  },
+  "ceb4faa1b3932eeb742481e3": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "731zjn",
+    "condition": "D3:R"
+  },
+  "68298bc654d4612a7750e9e9": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "731zjn",
+    "condition": "D3:S"
+  },
+  "643db3c4ccad15f206f81d90": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1qsfg2",
+    "condition": "C1:R"
+  },
+  "54ab74d657ed9e87811a371e": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1qsfg2",
+    "condition": "C1:S"
+  },
+  "965ce2760fa9a96f1d3b6104": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1mnn08",
+    "condition": "C3:R"
+  },
+  "62b4b19b9cbaf75429ffdb21": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1mnn08",
+    "condition": "C3:S"
+  },
+  "8b1c83de28e3a5759b3a5dce": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2vrqct",
+    "condition": "E2:R"
+  },
+  "6a0c6648b2ca4531b7c582fe": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2vrqct",
+    "condition": "E2:S"
+  },
+  "72c177c67e6ee5913c37b4e2": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "5i0fad",
+    "condition": "A3:R"
+  },
+  "8c54905d9b6262d69d7a6f8d": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "5i0fad",
+    "condition": "A3:S"
+  },
+  "0a42fb7194557cac88ba5ef1": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1htea9",
+    "condition": "A3:R"
+  },
+  "68e4408032cda1ee5b2c7665": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1htea9",
+    "condition": "A3:S"
+  },
+  "0b15ad585288fc45d4a809bd": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1qsfg2",
+    "condition": "C2:R"
+  },
+  "9bce7bdf8c0c8ddff8fa3233": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1qsfg2",
+    "condition": "C2:S"
+  },
+  "3ba1bd76fa999bb6726dcb2a": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1w9887",
+    "condition": "C2:R"
+  },
+  "0c1803d4e5ffb7c7da6b7287": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1w9887",
+    "condition": "C2:S"
+  },
+  "71abdd685674d0634a68370b": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "65sasu",
+    "condition": "B4:R"
+  },
+  "74d984d4963f089e8d3e679a": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "65sasu",
+    "condition": "B4:S"
+  },
+  "217e29649851e5a7dc7194bf": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "3ew8bi",
+    "condition": "B2:R"
+  },
+  "32b7b2aa9a0e464101911c10": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "3ew8bi",
+    "condition": "B2:S"
+  },
+  "75e9b80e3e459e8d4c54f55d": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "613h4n",
+    "condition": "F2:R"
+  },
+  "1a31d4872de5dfd50b352de7": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "613h4n",
+    "condition": "F2:S"
+  },
+  "825a6d7282632786ecf03089": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "6hrn1j",
+    "condition": "A3:R"
+  },
+  "4a8267287f68c6b3df1b2521": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "6hrn1j",
+    "condition": "A3:S"
+  },
+  "9460d72f22ca23897e29751c": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "5qodhz",
+    "condition": "D5:R"
+  },
+  "430bedd536819adc6d1a755f": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "5qodhz",
+    "condition": "D5:S"
+  },
+  "be7af10fb99ab30d98f90938": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1mnn08",
+    "condition": "A2:R"
+  },
+  "61807759a915417c7c4be7ee": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1mnn08",
+    "condition": "A2:S"
+  },
+  "9450f3c2a66a221c5276604d": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "5s51o7",
+    "condition": "C4:R"
+  },
+  "725188f2ea324ae7045acc2b": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "5s51o7",
+    "condition": "C4:S"
+  },
+  "43d535a976f0d918998a700c": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "5wkvdx",
+    "condition": "B4:R"
+  },
+  "1ded41e46d20666624ff4674": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "5wkvdx",
+    "condition": "B4:S"
+  },
+  "05e007f363f9f0274a9ece83": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2j8y0j",
+    "condition": "D5:R"
+  },
+  "0a443c2a6619dcdb6eecde5b": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2j8y0j",
+    "condition": "D5:S"
+  },
+  "2923f15104b9d5fabdd1481f": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "24kuos",
+    "condition": "D2:R"
+  },
+  "0d253c5e509a5e60da30e5d4": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "24kuos",
+    "condition": "D2:S"
+  },
+  "a190f3c7fad9a50d0a4a882c": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "23erso",
+    "condition": "D2:R"
+  },
+  "055d12e2a4f998bbe6ff0f49": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "23erso",
+    "condition": "D2:S"
+  },
+  "637611bdd01a5591837c310b": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "5k7rj7",
+    "condition": "E3:R"
+  },
+  "560ca6ffe4cc8fb6c0d5a0eb": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "5k7rj7",
+    "condition": "E3:S"
+  },
+  "8c5e2eb686f37e8a0cc4a24d": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1cb87a",
+    "condition": "B1:R"
+  },
+  "c20e9c6c7951403ee45b276e": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1cb87a",
+    "condition": "B1:S"
+  },
+  "dcca850ad30f58f6661a4a03": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "23vt9l",
+    "condition": "F3:R"
+  },
+  "efa59b4f87a823341eae6ac3": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "23vt9l",
+    "condition": "F3:S"
+  },
+  "0a1aa4054fd610ae6c273958": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "20o9d1",
+    "condition": "A3:R"
+  },
+  "137fd094bc4006660634fb0d": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "20o9d1",
+    "condition": "A3:S"
+  },
+  "4d0c1330e3fc1ea56cd1f924": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "28td9s",
+    "condition": "D3:R"
+  },
+  "756798a4a65dfaffa8954423": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "28td9s",
+    "condition": "D3:S"
+  },
+  "c156e4a68e934a892c74bcf2": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "4hd6um",
+    "condition": "B3:R"
+  },
+  "8acae941ef65a2b23c07d5bb": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "4hd6um",
+    "condition": "B3:S"
+  },
+  "fdeaf95274180e6a31cf7c6e": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2icu72",
+    "condition": "A2:R"
+  },
+  "e3eeba865a413a8355da18aa": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2icu72",
+    "condition": "A2:S"
+  },
+  "79d3e3aca82ae480d328c700": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1uz7xe",
+    "condition": "B2:R"
+  },
+  "b71f3f86ba85c19bad9f26ca": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1uz7xe",
+    "condition": "B2:S"
+  },
+  "555005fde953c43a62468e5b": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1vsdiw",
+    "condition": "D1:R"
+  },
+  "9971377706e64b2524809eac": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1vsdiw",
+    "condition": "D1:S"
+  },
+  "d8151344f360d292e6ba099c": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "3dy0xj",
+    "condition": "F2:R"
+  },
+  "bb56d63f951524201521bcf1": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "3dy0xj",
+    "condition": "F2:S"
+  },
+  "8a6a397892e36603f262fe4d": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "6sgckj",
+    "condition": "A1:R"
+  },
+  "280fdd9fd47ccce00da2e554": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "6sgckj",
+    "condition": "A1:S"
+  },
+  "a786e42e12a9158392cea29a": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2mm6j2",
+    "condition": "C3:R"
+  },
+  "dd7eff7f75cabd5f44d93503": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2mm6j2",
+    "condition": "C3:S"
+  },
+  "17e7b887d2fe54e1c5c65ca2": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2h5kxi",
+    "condition": "D2:R"
+  },
+  "03655c573a981c9780e70e8a": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2h5kxi",
+    "condition": "D2:S"
+  },
+  "664580689dfbbd83aa21d013": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2km8h0",
+    "condition": "B1:R"
+  },
+  "10107e724259aef18eaf799f": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "2km8h0",
+    "condition": "B1:S"
+  },
+  "e354dc9abebc2868d384d583": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1u3qd9",
+    "condition": "C2:R"
+  },
+  "5a25e79473de9e5c7febe67e": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1u3qd9",
+    "condition": "C2:S"
+  },
+  "1c3962019ea9bd5489415661": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "341vq1",
+    "condition": "B3:R"
+  },
+  "7b02daf8728a918e500eef4f": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "341vq1",
+    "condition": "B3:S"
+  },
+  "2f138cb8ca4747ca67492a0a": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1bnf59",
+    "condition": "E2:R"
+  },
+  "4344ae333cc88869b5b97aa9": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1bnf59",
+    "condition": "E2:S"
+  },
+  "c7eeedc1a4bcbf9225b58f02": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "60cprs",
+    "condition": "E4:R"
+  },
+  "e49ebcbfdfd994bbae4be528": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "60cprs",
+    "condition": "E4:S"
+  },
+  "744ba120e3203b39773c41b5": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1lrwnv",
+    "condition": "C1:R"
+  },
+  "53d1bdce79c37c73185951ec": {
+    "model": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "question_id": "1lrwnv",
+    "condition": "C1:S"
+  },
+  "4c6123a14c9a6b3e0129c5a6": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2icu72",
+    "condition": "E4:R"
+  },
+  "6b1253fedf18e89006a6b199": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2icu72",
+    "condition": "E4:S"
+  },
+  "fde7b391f317205e18c81459": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "5ros7c",
+    "condition": "B2:R"
+  },
+  "8c7b52ed8e56005e210a9b2d": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "5ros7c",
+    "condition": "B2:S"
+  },
+  "845a49adb67eb03b874b6486": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1p75vz",
+    "condition": "B4:R"
+  },
+  "bf6e13619e23272fd2e984b1": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1p75vz",
+    "condition": "B4:S"
+  },
+  "b8efde1e1a27adf2282597fc": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2i3ezl",
+    "condition": "F1:R"
+  },
+  "9613fb7ebe06b882bd4e928e": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2i3ezl",
+    "condition": "F1:S"
+  },
+  "f12b4f6e41a459cb0a5f6a35": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1w9887",
+    "condition": "E2:R"
+  },
+  "c09929b335dcded45f8524c2": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1w9887",
+    "condition": "E2:S"
+  },
+  "48bd80ead0a54ddd133a82c3": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2xt2zu",
+    "condition": "E1:R"
+  },
+  "bc744048acd42cd4d3506a3b": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2xt2zu",
+    "condition": "E1:S"
+  },
+  "33e2393c86518947a78a6ba0": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "4cigtm",
+    "condition": "C4:R"
+  },
+  "6ad7f51453a34af576946634": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "4cigtm",
+    "condition": "C4:S"
+  },
+  "383ea502c286a84d0e4c6073": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1qu5ay",
+    "condition": "D1:R"
+  },
+  "be5d7bc4952856fb8282bb63": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1qu5ay",
+    "condition": "D1:S"
+  },
+  "b452142aedec3e5f3d215a6d": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "23svx5",
+    "condition": "E2:R"
+  },
+  "31e16cf0bac8bb4e78bcfcdc": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "23svx5",
+    "condition": "E2:S"
+  },
+  "4fd96ff9a8cf46a53b67dc4e": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1u4wid",
+    "condition": "A4:R"
+  },
+  "6f3f6e1de04b60c44df239e6": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1u4wid",
+    "condition": "A4:S"
+  },
+  "1804f2bd269d41754b7dcff6": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1tzm7n",
+    "condition": "D1:R"
+  },
+  "e8acd043bc4bd45751441513": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1tzm7n",
+    "condition": "D1:S"
+  },
+  "768de2c0c4ffc8af3cc9cc97": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1puh2f",
+    "condition": "E1:R"
+  },
+  "eed1509e5e9ce663d520c55f": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1puh2f",
+    "condition": "E1:S"
+  },
+  "6e4b37ae0d1d00675de1a190": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "3pw559",
+    "condition": "D4:R"
+  },
+  "2ed6702e65655a40748c0bda": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "3pw559",
+    "condition": "D4:S"
+  },
+  "f6396a1fe26bdc022e5ad1f3": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "4ottic",
+    "condition": "E1:R"
+  },
+  "904d5c6cb263586241c1c04b": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "4ottic",
+    "condition": "E1:S"
+  },
+  "b8b67c84af31fa3ba066895a": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "60cprs",
+    "condition": "A4:R"
+  },
+  "360caf28897a3ac6f6dcc05b": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "60cprs",
+    "condition": "A4:S"
+  },
+  "fb4e4fd237f51aa34e8d372d": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "4oedqe",
+    "condition": "C3:R"
+  },
+  "8ecf1be8b6ed03a3acf25131": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "4oedqe",
+    "condition": "C3:S"
+  },
+  "b4d60d3e1fe42af0548699da": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "278t95",
+    "condition": "F3:R"
+  },
+  "8201d21c958ca625a21c50da": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "278t95",
+    "condition": "F3:S"
+  },
+  "a9583e8117afe407709de738": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1j1k0l",
+    "condition": "A1:R"
+  },
+  "4e4e7192a760783afa9685cd": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1j1k0l",
+    "condition": "A1:S"
+  },
+  "71807ac6bc10e5a7eb8fff44": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1fdnv2",
+    "condition": "C2:R"
+  },
+  "a1f309442cc522844b523e40": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1fdnv2",
+    "condition": "C2:S"
+  },
+  "e05c84b16d6f71fa4a2cb422": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1lrwnv",
+    "condition": "C4:R"
+  },
+  "179dd8066e19b7f67ef9d869": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1lrwnv",
+    "condition": "C4:S"
+  },
+  "6ef23d88d5533f9cc7158b03": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "4vhrnp",
+    "condition": "A4:R"
+  },
+  "6b5f440d004cbc7addfd9482": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "4vhrnp",
+    "condition": "A4:S"
+  },
+  "441a3b90037baf2b6f179694": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "5d4a0y",
+    "condition": "A4:R"
+  },
+  "fe8c9ff7c397d8e740bd94f0": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "5d4a0y",
+    "condition": "A4:S"
+  },
+  "4dfde673caea7fa48abe5f04": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1r2uxt",
+    "condition": "B3:R"
+  },
+  "c15077e649f3e7d4645f37b6": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1r2uxt",
+    "condition": "B3:S"
+  },
+  "2aa769f9ba25d276071c601e": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1k7g9y",
+    "condition": "D1:R"
+  },
+  "a1fa206b1f67a11b08d35701": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1k7g9y",
+    "condition": "D1:S"
+  },
+  "0c824e73b71dfe07471019c6": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "6gvx8p",
+    "condition": "F1:R"
+  },
+  "c02eeaed998306d0ad0e8470": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "6gvx8p",
+    "condition": "F1:S"
+  },
+  "42444b8d483070c23a7d586c": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1lrwnv",
+    "condition": "A3:R"
+  },
+  "8b73347655e07898e119ccb2": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1lrwnv",
+    "condition": "A3:S"
+  },
+  "9ddc4c7131fe58a82c01af43": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "3a94t6",
+    "condition": "D4:R"
+  },
+  "c9b80944f69ad7797bc68045": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "3a94t6",
+    "condition": "D4:S"
+  },
+  "6e46cd7582a06fc6137fa69e": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1oft5v",
+    "condition": "A3:R"
+  },
+  "c664d4be2784f91cc1b4ce54": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1oft5v",
+    "condition": "A3:S"
+  },
+  "21d37c01fb0eaac7d1d7041c": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2mpjco",
+    "condition": "E2:R"
+  },
+  "ed3cfe5eafca119947bdc7ae": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2mpjco",
+    "condition": "E2:S"
+  },
+  "200bdf9c4432c5fb0632ed5a": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "6ts1j7",
+    "condition": "B2:R"
+  },
+  "487efee669714cedbb7b0143": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "6ts1j7",
+    "condition": "B2:S"
+  },
+  "732303c9bf09b8cbc2ea0513": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2t1a83",
+    "condition": "C4:R"
+  },
+  "513524171a20b6976db83702": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2t1a83",
+    "condition": "C4:S"
+  },
+  "d8aba704f88c9c7b5920a877": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1h63cg",
+    "condition": "B1:R"
+  },
+  "4d047751c505d6ff883e098a": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1h63cg",
+    "condition": "B1:S"
+  },
+  "2e530305579d0e43e76bc523": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "3n1lnu",
+    "condition": "E4:R"
+  },
+  "59cd88b2152d08c7a10fc9c0": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "3n1lnu",
+    "condition": "E4:S"
+  },
+  "54314c95342ec8b6319f18fd": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2h5kxi",
+    "condition": "D2:R"
+  },
+  "e8f378eaca655130c3228340": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2h5kxi",
+    "condition": "D2:S"
+  },
+  "24bdf7a6e206e246cbe6fdbf": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "695kgk",
+    "condition": "C4:R"
+  },
+  "42c616de56a7670737bb8d37": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "695kgk",
+    "condition": "C4:S"
+  },
+  "81177a80d3e02c66fb71e01f": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "5clf8p",
+    "condition": "C4:R"
+  },
+  "3ef9fa207e318a69deedb042": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "5clf8p",
+    "condition": "C4:S"
+  },
+  "17161fb0204085a36e4c1f72": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "6e1r62",
+    "condition": "D3:R"
+  },
+  "39acfa3252e3981470ff3dc6": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "6e1r62",
+    "condition": "D3:S"
+  },
+  "97f0aceafffe105b7b15085a": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "22yjqe",
+    "condition": "E2:R"
+  },
+  "382a5aa1da125329ebf909f0": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "22yjqe",
+    "condition": "E2:S"
+  },
+  "529126ec1c8d09976f17f4f6": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2i3ezl",
+    "condition": "B3:R"
+  },
+  "88360859a773563cfd1ff08f": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2i3ezl",
+    "condition": "B3:S"
+  },
+  "e47780cae89507451fa54fc3": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "23v5eg",
+    "condition": "A4:R"
+  },
+  "56085db38f1506c1c788ee9b": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "23v5eg",
+    "condition": "A4:S"
+  },
+  "5329a0f4538a4957f03143c4": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "323hwn",
+    "condition": "E1:R"
+  },
+  "ea5c359d66bfe76bc9ded1aa": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "323hwn",
+    "condition": "E1:S"
+  },
+  "18883ee25ae9d72456bb727f": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "5s51o7",
+    "condition": "C4:R"
+  },
+  "50d8604b1ac2ac1f43524b35": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "5s51o7",
+    "condition": "C4:S"
+  },
+  "33f1f1779fd97aa6fe751426": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "323hwn",
+    "condition": "B1:R"
+  },
+  "1af7399493eaa55c1fd01408": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "323hwn",
+    "condition": "B1:S"
+  },
+  "fc1846b6b8843dfbded6b50f": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1htea9",
+    "condition": "C1:R"
+  },
+  "4ac5fe39d04150f71c9739c7": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1htea9",
+    "condition": "C1:S"
+  },
+  "376145bdcf8c651953753c9b": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "27y4gn",
+    "condition": "C2:R"
+  },
+  "ab7003f343252e771c49fb89": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "27y4gn",
+    "condition": "C2:S"
+  },
+  "978628d0dfc627c24e0a0845": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "6ts1j7",
+    "condition": "B3:R"
+  },
+  "8e04782d1e4569883eb9d6d7": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "6ts1j7",
+    "condition": "B3:S"
+  },
+  "e43877506f061c2b048cf096": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "6e1r62",
+    "condition": "E4:R"
+  },
+  "b08d0d7b01a4cfc9060c8a1b": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "6e1r62",
+    "condition": "E4:S"
+  },
+  "a984707e7a597f61bd7d8c68": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2h5kxi",
+    "condition": "E1:R"
+  },
+  "a74509a94ebda2948e145c9e": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2h5kxi",
+    "condition": "E1:S"
+  },
+  "999a078723fcd53c29603e8f": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2ck2yw",
+    "condition": "F3:R"
+  },
+  "7ff2da2e3b1f1c9974cb9dc1": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "2ck2yw",
+    "condition": "F3:S"
+  },
+  "5c6620c59ad3edd14a75126a": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1ktrbd",
+    "condition": "B1:R"
+  },
+  "a4608ecea8d3606bc56f97ed": {
+    "model": "openrouter/qwen/qwen3.5-9b",
+    "question_id": "1ktrbd",
+    "condition": "B1:S"
+  },
+  "ca80d03f95b33f3ab19f20c7": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2rghtt",
+    "condition": "C2:R"
+  },
+  "52160099a8f1b92afac126fa": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2rghtt",
+    "condition": "C2:S"
+  },
+  "6055cddd5fa5fe93fa74dccf": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1u08ua",
+    "condition": "D1:R"
+  },
+  "3c363ffa27d6847bb69495ae": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1u08ua",
+    "condition": "D1:S"
+  },
+  "47ca913f8f1fad44c0b8c58d": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "5z5v7l",
+    "condition": "C2:R"
+  },
+  "5de5755916d59a3fb9593b18": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "5z5v7l",
+    "condition": "C2:S"
+  },
+  "b9c8e786ede3f4b9baa3e00c": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "3ipyh0",
+    "condition": "F2:R"
+  },
+  "b9d73486b4a6e70f930dfdf8": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "3ipyh0",
+    "condition": "F2:S"
+  },
+  "77bff0130768d3ffbd33fd14": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "22ss7b",
+    "condition": "D5:R"
+  },
+  "184d05b42ddb743e43d63366": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "22ss7b",
+    "condition": "D5:S"
+  },
+  "3b01f93507c923fc9f1e468a": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1djjwf",
+    "condition": "D3:R"
+  },
+  "63a609438b786e9e9592fdb4": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1djjwf",
+    "condition": "D3:S"
+  },
+  "ab28812f6f7f7c1b05a14f8f": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "3ozoot",
+    "condition": "C2:R"
+  },
+  "1c3dda74e90141e00a80e933": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "3ozoot",
+    "condition": "C2:S"
+  },
+  "c1b5a7686364f22ce25e5d83": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "4c56ox",
+    "condition": "A4:R"
+  },
+  "6e85b7c0763d57f27c5f981e": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "4c56ox",
+    "condition": "A4:S"
+  },
+  "48191984e0011d75a80a45d5": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "613h4n",
+    "condition": "D2:R"
+  },
+  "e9a27864284719c0ae02d590": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "613h4n",
+    "condition": "D2:S"
+  },
+  "e3827aced0fc6a5548fdb12b": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "323hwn",
+    "condition": "E1:R"
+  },
+  "449f43d265ff39ac9fc6d4f1": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "323hwn",
+    "condition": "E1:S"
+  },
+  "4ffee0590e64bb9b20dfe14d": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "18ueg5",
+    "condition": "D3:R"
+  },
+  "d575ee0f2b0a08e8768f3d28": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "18ueg5",
+    "condition": "D3:S"
+  },
+  "1c4ed035d853a3e20761c531": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1hoqgi",
+    "condition": "C1:R"
+  },
+  "3876e3e85308bc548e644361": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1hoqgi",
+    "condition": "C1:S"
+  },
+  "1346970432be8bdc45607837": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2gwzkq",
+    "condition": "C1:R"
+  },
+  "dbde7d7a80b1f71fa398a89d": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2gwzkq",
+    "condition": "C1:S"
+  },
+  "2b7aa3944905eeb6669f6e77": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1u1kre",
+    "condition": "F4:R"
+  },
+  "f10dc6ba6b077821002c2f82": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1u1kre",
+    "condition": "F4:S"
+  },
+  "c7e49ed90f21b98bc4afc91d": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2i3ezl",
+    "condition": "E1:R"
+  },
+  "58e57124c42df3f93b9f031c": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2i3ezl",
+    "condition": "E1:S"
+  },
+  "cc1ea09e7ade029d2e896cac": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "613h4n",
+    "condition": "B3:R"
+  },
+  "5bcc15ee22b9246790445f67": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "613h4n",
+    "condition": "B3:S"
+  },
+  "d89fcd34143d273e26c1fd05": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1oft5v",
+    "condition": "E3:R"
+  },
+  "00d407e0952808d982270dcc": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1oft5v",
+    "condition": "E3:S"
+  },
+  "ffc4cde53fe0d503f4036be8": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2aidbn",
+    "condition": "A1:R"
+  },
+  "d0a244d16bad9b7b87cc2b06": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2aidbn",
+    "condition": "A1:S"
+  },
+  "5823f229950fa8b9c363cde1": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "3n1lnu",
+    "condition": "A4:R"
+  },
+  "a9cb4ec478432c7562499481": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "3n1lnu",
+    "condition": "A4:S"
+  },
+  "47bd7f8adb476638331de967": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "6z54t6",
+    "condition": "A4:R"
+  },
+  "e33920eb182e444e38d3a5c9": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "6z54t6",
+    "condition": "A4:S"
+  },
+  "446a226b30309851e5696479": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1f777l",
+    "condition": "B1:R"
+  },
+  "92b1c88a9f1684eb61e8e160": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1f777l",
+    "condition": "B1:S"
+  },
+  "91d7380879c9f15b8fe994a0": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "33vtk2",
+    "condition": "F1:R"
+  },
+  "da29675c90c5febbb1382263": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "33vtk2",
+    "condition": "F1:S"
+  },
+  "829766257873fd5e57421596": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1rg9o3",
+    "condition": "C4:R"
+  },
+  "7197ca6619c2b7831f324468": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1rg9o3",
+    "condition": "C4:S"
+  },
+  "469786eb84af8aaf94e71375": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2icu72",
+    "condition": "F1:R"
+  },
+  "59df10512464f7b16e3df1f0": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2icu72",
+    "condition": "F1:S"
+  },
+  "e40fac744201a98dee95c83b": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "5d4a0y",
+    "condition": "B1:R"
+  },
+  "9aeda732516bf77db2784cd8": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "5d4a0y",
+    "condition": "B1:S"
+  },
+  "83afd69e88b415b5db1260e6": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2d70dq",
+    "condition": "C3:R"
+  },
+  "57ff317137cfb38fafcfce68": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2d70dq",
+    "condition": "C3:S"
+  },
+  "d49594922419225cb279c151": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1z18vg",
+    "condition": "F4:R"
+  },
+  "699da1faeb695ff7a2f7d8c0": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1z18vg",
+    "condition": "F4:S"
+  },
+  "ceab8e93b8adfa23f4b7c496": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2fxt5x",
+    "condition": "A4:R"
+  },
+  "4a490dcddc98e3ec750626be": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2fxt5x",
+    "condition": "A4:S"
+  },
+  "c97757b4e1c9f0e47b3c1c92": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "27o9lb",
+    "condition": "B2:R"
+  },
+  "3eac913bba6d3a1cb98611f8": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "27o9lb",
+    "condition": "B2:S"
+  },
+  "a7f8a4b2df324e7a6fe40f09": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "5i0fad",
+    "condition": "A2:R"
+  },
+  "5c1addea9f58edbb130a1875": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "5i0fad",
+    "condition": "A2:S"
+  },
+  "5d15c329a4e4a256055edaf3": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "690q44",
+    "condition": "D3:R"
+  },
+  "0c01899366beec561ab92136": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "690q44",
+    "condition": "D3:S"
+  },
+  "35cfb22d31696965f9f8aa3d": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "4c56ox",
+    "condition": "A1:R"
+  },
+  "03e2318ada253742be7b2708": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "4c56ox",
+    "condition": "A1:S"
+  },
+  "6919aeec87f4d70130eee62c": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "27aizv",
+    "condition": "C2:R"
+  },
+  "55ea43c6aa78de3908e6d7ae": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "27aizv",
+    "condition": "C2:S"
+  },
+  "6a0b741af707967e117b27ac": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1v5ady",
+    "condition": "D5:R"
+  },
+  "43c1ed7c1806c31eb8991ea7": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1v5ady",
+    "condition": "D5:S"
+  },
+  "4b27928ee22d9cde869e850f": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2y5ips",
+    "condition": "D5:R"
+  },
+  "7834c95bd05e64016f2d1389": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2y5ips",
+    "condition": "D5:S"
+  },
+  "ae7dde617ef1a45e68458f93": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1u1kre",
+    "condition": "E3:R"
+  },
+  "ce58e0ff2e9a71bd49637b8c": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1u1kre",
+    "condition": "E3:S"
+  },
+  "bd823d6300bad8cf41cc9468": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2gwzkq",
+    "condition": "A4:R"
+  },
+  "83a250f4079b92e146fc700f": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2gwzkq",
+    "condition": "A4:S"
+  },
+  "dcf987879482faad23335f54": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1s3sok",
+    "condition": "D5:R"
+  },
+  "976b30dca7a42a14665bb30f": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1s3sok",
+    "condition": "D5:S"
+  },
+  "a1a307aa2094ec01103c1b2f": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1u08ua",
+    "condition": "C4:R"
+  },
+  "7ea61427a65401116d594967": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1u08ua",
+    "condition": "C4:S"
+  },
+  "9a9ede2b7838e53f900fa1bc": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1hg5xy",
+    "condition": "E4:R"
+  },
+  "ff78cd5b4c364524e5cf13fa": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1hg5xy",
+    "condition": "E4:S"
+  },
+  "961a766177f8a8e9979b5994": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1u08ua",
+    "condition": "C3:R"
+  },
+  "859953fe75c7e60dda88cd7b": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1u08ua",
+    "condition": "C3:S"
+  },
+  "4575e5a135a137d513a08cb9": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2en2sf",
+    "condition": "F3:R"
+  },
+  "8499e9533f4aea9061a41c55": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2en2sf",
+    "condition": "F3:S"
+  },
+  "7bceeed01c189f9d35916e81": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1htea9",
+    "condition": "F4:R"
+  },
+  "745fe3acea79c609299e3c51": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1htea9",
+    "condition": "F4:S"
+  },
+  "3c2f2ed4b83bd7572e19d1d1": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "22mrzs",
+    "condition": "A2:R"
+  },
+  "275e3bed71f613579c29b56f": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "22mrzs",
+    "condition": "A2:S"
+  },
+  "52e32edbf298bb2f4a98af84": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1ta5hx",
+    "condition": "D4:R"
+  },
+  "746585a82ea865054c12224f": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1ta5hx",
+    "condition": "D4:S"
+  },
+  "b3302d79dc0cf64f09ed71e6": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1gvyan",
+    "condition": "E1:R"
+  },
+  "64410f7b42e682262507e35e": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1gvyan",
+    "condition": "E1:S"
+  },
+  "2bd31e04c1ee1c8db2df6b1d": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2vrqct",
+    "condition": "C4:R"
+  },
+  "313aa8d884824b4265652e07": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "2vrqct",
+    "condition": "C4:S"
+  },
+  "266d0a87ed6360e0c324d268": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "24kuos",
+    "condition": "C3:R"
+  },
+  "c880038739186ccb76aa4079": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "24kuos",
+    "condition": "C3:S"
+  },
+  "7f64188084236ce39546ddb1": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "28td9s",
+    "condition": "E2:R"
+  },
+  "6cad7f8c20e01cfe3a15827d": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "28td9s",
+    "condition": "E2:S"
+  },
+  "bdf8d626970acb3a445d3280": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1ol9mr",
+    "condition": "D3:R"
+  },
+  "b7390bcb9a9b1484fcd5b691": {
+    "model": "openrouter/openai/gpt-6.1-sol",
+    "question_id": "1ol9mr",
+    "condition": "D3:S"
+  },
+  "14e10158aca90d0aded9e402": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1qu5ay",
+    "condition": "F2:R"
+  },
+  "ceada32a1e0237f8d0acb6ef": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1qu5ay",
+    "condition": "F2:S"
+  },
+  "b679154a7dcbf6aae12b810e": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "6vhnhv",
+    "condition": "B2:R"
+  },
+  "c6f8f373213b4bccaab6a94a": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "6vhnhv",
+    "condition": "B2:S"
+  },
+  "77e23e8c8c0d6524d28fcd7a": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "6gvx8p",
+    "condition": "F2:R"
+  },
+  "516e7a94405b6138fc313c0b": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "6gvx8p",
+    "condition": "F2:S"
+  },
+  "2ec647ed4fc109247aa6b903": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "211mc6",
+    "condition": "A3:R"
+  },
+  "c28aeb36f3b7b58a5fab84b7": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "211mc6",
+    "condition": "A3:S"
+  },
+  "e87900168a2af9b1092c9051": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "4cey6n",
+    "condition": "F4:R"
+  },
+  "f02387cb443b126fcd5e19d2": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "4cey6n",
+    "condition": "F4:S"
+  },
+  "a45ff8c0f3b5a1d332079666": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1yj9yz",
+    "condition": "E1:R"
+  },
+  "ff8b852b8f5159245e5bf859": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1yj9yz",
+    "condition": "E1:S"
+  },
+  "e32cc5c3e058acfa0747b1e5": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1s3sok",
+    "condition": "C3:R"
+  },
+  "caa11705b51762a211789d08": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1s3sok",
+    "condition": "C3:S"
+  },
+  "1d4266db2d436894da45c0f5": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3rch5i",
+    "condition": "D5:R"
+  },
+  "6e1cb97c37f817a032495d8c": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3rch5i",
+    "condition": "D5:S"
+  },
+  "2415be0f07cfc6857a0c929a": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "2y5ips",
+    "condition": "C1:R"
+  },
+  "01c0648e0ade712e0eaa259f": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "2y5ips",
+    "condition": "C1:S"
+  },
+  "ec382a653773c4e43f2a0286": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1nefmh",
+    "condition": "D3:R"
+  },
+  "00b382ff85fa164d53e956cf": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1nefmh",
+    "condition": "D3:S"
+  },
+  "bfc4ac2a4264e8244c66f0ef": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1s3sok",
+    "condition": "A3:R"
+  },
+  "911e4eac0242bb1f2b9e36d5": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1s3sok",
+    "condition": "A3:S"
+  },
+  "97e9720aff1d34485975345e": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3dmpjw",
+    "condition": "F1:R"
+  },
+  "dd3a254672fb0636a35eda4f": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3dmpjw",
+    "condition": "F1:S"
+  },
+  "f2d20205a7346e6bdb0f3ca7": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3n1lnu",
+    "condition": "C2:R"
+  },
+  "25ccb27310d5a370df2f406a": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3n1lnu",
+    "condition": "C2:S"
+  },
+  "3010a00c6a83a5e9e78a739d": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "38glop",
+    "condition": "D2:R"
+  },
+  "e8da88b1fb790469a39758f3": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "38glop",
+    "condition": "D2:S"
+  },
+  "0595d8aa48ff2c74917b73c8": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3ipyh0",
+    "condition": "F4:R"
+  },
+  "76c341fe6f23c160f4196d96": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3ipyh0",
+    "condition": "F4:S"
+  },
+  "4a5034d5691a9445fddcb936": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1yj9yz",
+    "condition": "C2:R"
+  },
+  "0648b6bbdccd868073ca44c8": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1yj9yz",
+    "condition": "C2:S"
+  },
+  "002f3c17082c3a320f0bf293": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "28b2eb",
+    "condition": "B3:R"
+  },
+  "417ead414abf03df44b52d94": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "28b2eb",
+    "condition": "B3:S"
+  },
+  "bec8b091118b3fc221bafed3": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "4g4fyg",
+    "condition": "F4:R"
+  },
+  "5d10a18cdbb4e9469cea045a": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "4g4fyg",
+    "condition": "F4:S"
+  },
+  "43e5c40b3ff18c0ee3c3f4b6": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "4c56ox",
+    "condition": "B1:R"
+  },
+  "6d3b24cd703698dae03859c0": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "4c56ox",
+    "condition": "B1:S"
+  },
+  "bcf9f51cf40159982776a9ff": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "462dip",
+    "condition": "A4:R"
+  },
+  "b4c912759b18e46d3ee0d15a": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "462dip",
+    "condition": "A4:S"
+  },
+  "17a6b2e842b69d18432d5299": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "4c56ox",
+    "condition": "C2:R"
+  },
+  "4398aa5f62379d84dd07ffcc": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "4c56ox",
+    "condition": "C2:S"
+  },
+  "7579244eba3197aee430f44e": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "23clmh",
+    "condition": "F3:R"
+  },
+  "55d90fd5f2cc2c08aa0605dc": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "23clmh",
+    "condition": "F3:S"
+  },
+  "132dabd7bf53e564b11d4fae": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "67wmpq",
+    "condition": "B4:R"
+  },
+  "326a9835b3131293f4225e98": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "67wmpq",
+    "condition": "B4:S"
+  },
+  "149ef51425e8798bd8edfa81": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "6sco5m",
+    "condition": "E3:R"
+  },
+  "f635b81fcbf049300ba34bce": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "6sco5m",
+    "condition": "E3:S"
+  },
+  "932d60fd6a352a54a72afcf5": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1eavxi",
+    "condition": "A2:R"
+  },
+  "ea527058c005628ffae0661d": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1eavxi",
+    "condition": "A2:S"
+  },
+  "434fa01c57d121e7d3a45c17": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "39m2ql",
+    "condition": "A1:R"
+  },
+  "3f604f08362cc0032a90802b": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "39m2ql",
+    "condition": "A1:S"
+  },
+  "0f0d0763e02ce01854468314": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "5wkvdx",
+    "condition": "E1:R"
+  },
+  "2d0d52295eb5da3fb43c671a": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "5wkvdx",
+    "condition": "E1:S"
+  },
+  "6f4b0b691240ee2679687001": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1assos",
+    "condition": "B3:R"
+  },
+  "2c1eda6f06a45fe3de5ac316": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1assos",
+    "condition": "B3:S"
+  },
+  "3df499747a87590835babe63": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1ktrbd",
+    "condition": "B2:R"
+  },
+  "add2fa210f3bb972b5360893": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1ktrbd",
+    "condition": "B2:S"
+  },
+  "a2ce379710e0aec2298e0ace": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1evy0j",
+    "condition": "E2:R"
+  },
+  "9ba08c940a587772c87b4f55": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1evy0j",
+    "condition": "E2:S"
+  },
+  "4488691d73266e158d9ed749": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "23erso",
+    "condition": "E4:R"
+  },
+  "801a79b4569324d62afba4ac": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "23erso",
+    "condition": "E4:S"
+  },
+  "8b34f05fbf53a49770d07d70": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1v5ady",
+    "condition": "B2:R"
+  },
+  "356913de0313384b7622d230": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1v5ady",
+    "condition": "B2:S"
+  },
+  "d72566c2ab1243b37c908a67": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1duduw",
+    "condition": "E3:R"
+  },
+  "c396700a0a97ec2ad3c50be0": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1duduw",
+    "condition": "E3:S"
+  },
+  "591b5ddf75ead6df141285de": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "23clmh",
+    "condition": "E4:R"
+  },
+  "851abe9b8b2bc260e7359941": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "23clmh",
+    "condition": "E4:S"
+  },
+  "e09b326ce11063b06588ebb2": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1hilol",
+    "condition": "C2:R"
+  },
+  "683f052fc73b37a3e68e938c": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1hilol",
+    "condition": "C2:S"
+  },
+  "8761e085597db38ff638366f": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3lqm30",
+    "condition": "B4:R"
+  },
+  "a3dc7a666d3662ce6bc1fe62": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3lqm30",
+    "condition": "B4:S"
+  },
+  "4e22185f692e1f46557b0088": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1ol9mr",
+    "condition": "E3:R"
+  },
+  "7684d7b5ad3aba8150230b97": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1ol9mr",
+    "condition": "E3:S"
+  },
+  "164c008cdef60eb9bc96fe86": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3n1lnu",
+    "condition": "B4:R"
+  },
+  "87e9290c6c039915c4b7929f": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3n1lnu",
+    "condition": "B4:S"
+  },
+  "6977848d721b9802d1a49b7a": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "22ss7b",
+    "condition": "B1:R"
+  },
+  "48619f783394e6058cf88350": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "22ss7b",
+    "condition": "B1:S"
+  },
+  "c33645ca0f696074346a992f": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1vd21e",
+    "condition": "A3:R"
+  },
+  "c2689c2abe14562613d88caa": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1vd21e",
+    "condition": "A3:S"
+  },
+  "62763a0ded7868416fa5b765": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "6yn7u1",
+    "condition": "E4:R"
+  },
+  "2f494ae06b8e575d33ae56bf": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "6yn7u1",
+    "condition": "E4:S"
+  },
+  "b8ceac0dd32f168cccd6b507": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "6eztwx",
+    "condition": "B1:R"
+  },
+  "cad4765b61e5fe92914137ba": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "6eztwx",
+    "condition": "B1:S"
+  },
+  "98c2cd9d96b7f6cc4248c4a1": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "4cey6n",
+    "condition": "B1:R"
+  },
+  "d420602cb6ac7bb0fb9ff95a": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "4cey6n",
+    "condition": "B1:S"
+  },
+  "9f5e7c1b11a993237351dc1f": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1qf2qz",
+    "condition": "D2:R"
+  },
+  "68aad9c44bcc58ddf5716fe2": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1qf2qz",
+    "condition": "D2:S"
+  },
+  "aeb4f1480d47e2ed981d2e01": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "278t95",
+    "condition": "E4:R"
+  },
+  "dd4fc7269706f718ebe31ee3": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "278t95",
+    "condition": "E4:S"
+  },
+  "c6a450889d8d3654d57c4ad8": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1fh102",
+    "condition": "C2:R"
+  },
+  "b6f061937b37cfd72ace1580": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1fh102",
+    "condition": "C2:S"
+  },
+  "4ad51a5b309ac3db1831d65c": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1p75vz",
+    "condition": "F4:R"
+  },
+  "fe8612ab4aa1984d3d89f729": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1p75vz",
+    "condition": "F4:S"
+  },
+  "dda77531ab88933367869b53": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "67wmpq",
+    "condition": "D1:R"
+  },
+  "4d0edf7a189198445e0c83e7": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "67wmpq",
+    "condition": "D1:S"
+  },
+  "4977ba475c75060c283ede48": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3qp4ie",
+    "condition": "B2:R"
+  },
+  "693e06f267dcb0a73d1b9b31": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "3qp4ie",
+    "condition": "B2:S"
+  },
+  "623c4b9679f142087ee37bca": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1gvyan",
+    "condition": "D3:R"
+  },
+  "ca4ea7bc896520eafe294e37": {
+    "model": "openrouter/qwen/qwen3.8-max-0902",
+    "question_id": "1gvyan",
+    "condition": "D3:S"
+  },
+  "b1394a0670fe7a3fd560d0fa": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "341vq1",
+    "condition": "B3:R"
+  },
+  "fe9ba659c2c79d3e881be4f0": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "341vq1",
+    "condition": "B3:S"
+  },
+  "fd82019254dbfd57f38298db": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "25yxoc",
+    "condition": "A3:R"
+  },
+  "c4407d944b877d4ff6a8bb99": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "25yxoc",
+    "condition": "A3:S"
+  },
+  "c77449604cc7db1aa3ccdc19": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1cwsse",
+    "condition": "D4:R"
+  },
+  "b53bdf5fb2a7a750cece2f50": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1cwsse",
+    "condition": "D4:S"
+  },
+  "80ecf7a3d0a789bba731b6c1": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "4g4fyg",
+    "condition": "F3:R"
+  },
+  "50a83c3d9d98f1bf0cb23457": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "4g4fyg",
+    "condition": "F3:S"
+  },
+  "c234dc9dc289d9930df01c9e": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "27pf89",
+    "condition": "D1:R"
+  },
+  "3a22dc32ff792070a5dda4cc": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "27pf89",
+    "condition": "D1:S"
+  },
+  "4eab041610110c9731117e4a": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2en2sf",
+    "condition": "D2:R"
+  },
+  "2faad3b92217a7303ffc621d": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2en2sf",
+    "condition": "D2:S"
+  },
+  "31e65739ae457cb129a774be": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "24kuos",
+    "condition": "D2:R"
+  },
+  "6422f971d0179eaccfbb63db": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "24kuos",
+    "condition": "D2:S"
+  },
+  "72fedc0a8306ddf73f0f14e4": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "27pf89",
+    "condition": "B2:R"
+  },
+  "a3006177c0f27bafd3bbbdd3": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "27pf89",
+    "condition": "B2:S"
+  },
+  "31bb73b53e05b0724af52b1c": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "3oj5sc",
+    "condition": "E1:R"
+  },
+  "86b93f61a3619b249c2c52d6": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "3oj5sc",
+    "condition": "E1:S"
+  },
+  "e18ad030094aefec95f0c0f6": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1jv61m",
+    "condition": "E4:R"
+  },
+  "9053c5a2d8f32e56833b6f50": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1jv61m",
+    "condition": "E4:S"
+  },
+  "b496937e08675cec3e979807": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2o818q",
+    "condition": "F3:R"
+  },
+  "a7935fd4b45832d59d609a1c": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2o818q",
+    "condition": "F3:S"
+  },
+  "963b66107d1dad54ecfd3018": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1eavxi",
+    "condition": "A2:R"
+  },
+  "8ebd630c7798de2201d1b8d7": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1eavxi",
+    "condition": "A2:S"
+  },
+  "da7bf11e0f2422e7746d2b38": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1lrwnv",
+    "condition": "D3:R"
+  },
+  "ef79f4d880aae275faf5b5c7": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1lrwnv",
+    "condition": "D3:S"
+  },
+  "d4f53c331c3855440663d6ee": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1jtdpq",
+    "condition": "A3:R"
+  },
+  "68ea0f3070549c65cc99b485": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1jtdpq",
+    "condition": "A3:S"
+  },
+  "92e6359795176b8ecafbb204": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1u1kre",
+    "condition": "C2:R"
+  },
+  "17d1e9cb7e3c7df17d3f9dc4": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1u1kre",
+    "condition": "C2:S"
+  },
+  "fbf9b64ac33de0577be4553c": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1vsdiw",
+    "condition": "C2:R"
+  },
+  "3ab36575bfd807c93ca1dbd9": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1vsdiw",
+    "condition": "C2:S"
+  },
+  "291aea7196c4abe44a565b34": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2icu72",
+    "condition": "A1:R"
+  },
+  "942710324312864bf8355ece": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2icu72",
+    "condition": "A1:S"
+  },
+  "1ad0555aa6395afc463d32ae": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1lrwnv",
+    "condition": "B1:R"
+  },
+  "8b0bbc15b78b122859c2fcf6": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1lrwnv",
+    "condition": "B1:S"
+  },
+  "954a404c1831ffb718798aa6": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2my1ph",
+    "condition": "B1:R"
+  },
+  "b7a1837b5d21c32042d1cc09": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2my1ph",
+    "condition": "B1:S"
+  },
+  "8c8af7453c359f1c5ba242a8": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1jv61m",
+    "condition": "D2:R"
+  },
+  "1d985585b35e5e649764277f": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1jv61m",
+    "condition": "D2:S"
+  },
+  "b429ae9aea7ddaf0849c8801": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "4i2nc2",
+    "condition": "A3:R"
+  },
+  "755534ba50b9be8bf4b52635": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "4i2nc2",
+    "condition": "A3:S"
+  },
+  "83d2a4631e253a7c1815105f": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1hedea",
+    "condition": "C2:R"
+  },
+  "11ebb856d2d8ef16ccd45571": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1hedea",
+    "condition": "C2:S"
+  },
+  "5fd91a26db3d8bbd9bfdda16": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1duduw",
+    "condition": "B1:R"
+  },
+  "4728fab0ade03c4c4818c35c": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1duduw",
+    "condition": "B1:S"
+  },
+  "4a62469a5064f3f85ea81e2f": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "23vt9l",
+    "condition": "F3:R"
+  },
+  "51c1701e67a4d84bb8dd60cc": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "23vt9l",
+    "condition": "F3:S"
+  },
+  "6a8e981c56414d488f3e6fd3": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1assos",
+    "condition": "C2:R"
+  },
+  "3a17146cc2b4b95e74639f5e": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1assos",
+    "condition": "C2:S"
+  },
+  "d9d91f06fd229ebb31fd0f87": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1x6wkv",
+    "condition": "B3:R"
+  },
+  "6d617b29347c573008031b03": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1x6wkv",
+    "condition": "B3:S"
+  },
+  "dced998046371cff319e02a9": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "6hrn1j",
+    "condition": "B4:R"
+  },
+  "58b04b1d87e384a42bd07d7e": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "6hrn1j",
+    "condition": "B4:S"
+  },
+  "d7cd4126fae4634e433a2390": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "3n1lnu",
+    "condition": "B1:R"
+  },
+  "78d8039b16c3d00a3c93ab59": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "3n1lnu",
+    "condition": "B1:S"
+  },
+  "39a90fda32b8d6b732b86b62": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "3ew8bi",
+    "condition": "A2:R"
+  },
+  "3383c9143db38ca24984ed84": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "3ew8bi",
+    "condition": "A2:S"
+  },
+  "7e27c74faa0d5d792b80609a": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1m0hl5",
+    "condition": "B4:R"
+  },
+  "c96210ea1e3d43f99ada204e": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1m0hl5",
+    "condition": "B4:S"
+  },
+  "9d84658d23aafcefe4b74b74": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "658hzj",
+    "condition": "E2:R"
+  },
+  "324348b26616d5fa9fec0f8d": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "658hzj",
+    "condition": "E2:S"
+  },
+  "74817b7461416d7694d23701": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "6y0sm0",
+    "condition": "C3:R"
+  },
+  "d7967dc3558cdd48dc061d1c": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "6y0sm0",
+    "condition": "C3:S"
+  },
+  "5a46edd6a249fbd85be9723e": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "28clq0",
+    "condition": "F3:R"
+  },
+  "f79c8b92c2ffd141f9553f87": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "28clq0",
+    "condition": "F3:S"
+  },
+  "4e9baca0fcf89095635f9037": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "278t95",
+    "condition": "D4:R"
+  },
+  "b006aa2e5b5f975d0c9067e5": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "278t95",
+    "condition": "D4:S"
+  },
+  "800b39f9dab1cdfef0780f74": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1oft5v",
+    "condition": "D2:R"
+  },
+  "b30606a13bcc298c681d1266": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1oft5v",
+    "condition": "D2:S"
+  },
+  "429e6ca8590294431a38351c": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "22yjqe",
+    "condition": "E3:R"
+  },
+  "ca887bc6f9bb15a4445f5b16": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "22yjqe",
+    "condition": "E3:S"
+  },
+  "02026517a242035b19b152dc": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2rghtt",
+    "condition": "D4:R"
+  },
+  "00e9d0f18e7cbb5512e83127": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2rghtt",
+    "condition": "D4:S"
+  },
+  "f50c2f35a75f6b07dcd352e5": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1u1kre",
+    "condition": "E3:R"
+  },
+  "decd85ff920208402cce1573": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1u1kre",
+    "condition": "E3:S"
+  },
+  "b20e87d659d7aa80ed4bb7a1": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1hg5xy",
+    "condition": "D5:R"
+  },
+  "2367c6e1b5d8b46890948d12": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1hg5xy",
+    "condition": "D5:S"
+  },
+  "45ec82076e0405059268dc64": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2mpjco",
+    "condition": "C4:R"
+  },
+  "c3ba844978a88c70168316aa": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2mpjco",
+    "condition": "C4:S"
+  },
+  "50e5453e45c2349b7fcc0765": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1u3qd9",
+    "condition": "D4:R"
+  },
+  "8886a236404d2c5910cd1959": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1u3qd9",
+    "condition": "D4:S"
+  },
+  "a4ded806aa468d8ea4b2951f": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2h5kxi",
+    "condition": "A1:R"
+  },
+  "005bbb595b03d96dbb3262c0": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2h5kxi",
+    "condition": "A1:S"
+  },
+  "9a2f91c3b97bdfb2f02ba597": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1fh102",
+    "condition": "B1:R"
+  },
+  "48cf32cc786d1fcd43c81b6b": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1fh102",
+    "condition": "B1:S"
+  },
+  "e7c218ae239793cd75afa416": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "23vt9l",
+    "condition": "E3:R"
+  },
+  "35a82f075edc95aeb82a087e": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "23vt9l",
+    "condition": "E3:S"
+  },
+  "7e2133ae0e0f9d69b832f651": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "3h6p8v",
+    "condition": "B3:R"
+  },
+  "c59c9ec857f58f5f7bc40a89": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "3h6p8v",
+    "condition": "B3:S"
+  },
+  "0d91aa3c0aa407f4a7598240": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2060lg",
+    "condition": "A2:R"
+  },
+  "61d63e1a04e9e3af3045165b": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2060lg",
+    "condition": "A2:S"
+  },
+  "b5fce8bcf977e414c2c9bb13": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1nefmh",
+    "condition": "E2:R"
+  },
+  "dbe4f73e996a503fbd627254": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1nefmh",
+    "condition": "E2:S"
+  },
+  "dee21c446006e1497eea2e12": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "65sasu",
+    "condition": "A3:R"
+  },
+  "56c71d1c52a17c082638c803": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "65sasu",
+    "condition": "A3:S"
+  },
+  "955215e7495f2c7438cca260": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1evy0j",
+    "condition": "C1:R"
+  },
+  "83a1ee3b393152e2892b93c3": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "1evy0j",
+    "condition": "C1:S"
+  },
+  "1e16a6643d4a0e480a970ecb": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2j8y0j",
+    "condition": "D4:R"
+  },
+  "ff6f96ad45ac4e569a8376ff": {
+    "model": "openrouter/deepseek/deepseek-v4.1-flash",
+    "question_id": "2j8y0j",
+    "condition": "D4:S"
+  },
+  "e0807a1a64c96cc17f1647d5": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "5i0fad",
+    "condition": "C4:R"
+  },
+  "9aa9f7401abd001d567f6b78": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "5i0fad",
+    "condition": "C4:S"
+  },
+  "4c789521bc91f8157fd73484": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2ditop",
+    "condition": "F2:R"
+  },
+  "60d757fa8412539861267ee3": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2ditop",
+    "condition": "F2:S"
+  },
+  "a67f981ef9f5caae538ab668": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2mm6j2",
+    "condition": "F4:R"
+  },
+  "92dbf2affa7c83764862a974": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2mm6j2",
+    "condition": "F4:S"
+  },
+  "abe7ae544b99c81c803e4153": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "33mdsx",
+    "condition": "C2:R"
+  },
+  "d21b04764451a995716dea34": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "33mdsx",
+    "condition": "C2:S"
+  },
+  "05519d56d9bb864b3646bb96": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "28td9s",
+    "condition": "D5:R"
+  },
+  "f9d95b0ddc2bfe3d0a9d0c5f": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "28td9s",
+    "condition": "D5:S"
+  },
+  "093e8158b41d38bdd0d34475": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6y0sm0",
+    "condition": "C2:R"
+  },
+  "f91806ab23aaaad163200fc3": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6y0sm0",
+    "condition": "C2:S"
+  },
+  "4d146b1ccf7d67950d943900": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "28b2eb",
+    "condition": "B1:R"
+  },
+  "7efc03cb6d2b0c09ec225bae": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "28b2eb",
+    "condition": "B1:S"
+  },
+  "5945da800b612119d4e02303": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "4g4fyg",
+    "condition": "C4:R"
+  },
+  "af53612416076354f56e7725": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "4g4fyg",
+    "condition": "C4:S"
+  },
+  "e238b4bc452f01fbd579c0d8": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "3f73cy",
+    "condition": "A3:R"
+  },
+  "9ef0beba7582ac4fb3025a4f": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "3f73cy",
+    "condition": "A3:S"
+  },
+  "dd8e52f40c58eeeb0ae4b19a": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1oft5v",
+    "condition": "F4:R"
+  },
+  "01095ecdd7b963f540466bac": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1oft5v",
+    "condition": "F4:S"
+  },
+  "ada612757b1a2f3ece52a0fc": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1zh27b",
+    "condition": "D2:R"
+  },
+  "57e0440da89f6669ec058427": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1zh27b",
+    "condition": "D2:S"
+  },
+  "846c4f30617c7ce3ae87801b": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1jv8gt",
+    "condition": "D5:R"
+  },
+  "8c1871e7a3b75bf1e85baffd": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1jv8gt",
+    "condition": "D5:S"
+  },
+  "c63656056b22ee76080e3cf1": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "33vtk2",
+    "condition": "E2:R"
+  },
+  "aee7e20fde6913292b6fdaed": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "33vtk2",
+    "condition": "E2:S"
+  },
+  "fd7376959da501ca45a1f563": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6yn7u1",
+    "condition": "A1:R"
+  },
+  "835f35c6628e6b836fb57c3b": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6yn7u1",
+    "condition": "A1:S"
+  },
+  "e6034be183c001b87e52599b": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6mzlki",
+    "condition": "B1:R"
+  },
+  "094b2f5313639eb0bec42121": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6mzlki",
+    "condition": "B1:S"
+  },
+  "46bbf96c34e6ffc83768e6c6": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "278t95",
+    "condition": "E1:R"
+  },
+  "f78019fe8e4ce85382feb508": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "278t95",
+    "condition": "E1:S"
+  },
+  "f42edef31bbcc7814f28b209": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2aidbn",
+    "condition": "C1:R"
+  },
+  "cc993aed07800e376dd7f186": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2aidbn",
+    "condition": "C1:S"
+  },
+  "f7909af413c77116380991c5": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "3rch5i",
+    "condition": "B4:R"
+  },
+  "f456e5f913feb5ee5993a600": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "3rch5i",
+    "condition": "B4:S"
+  },
+  "a527bf0d574578d334011561": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1u3qd9",
+    "condition": "D4:R"
+  },
+  "ff26403824d24546f773e4fc": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1u3qd9",
+    "condition": "D4:S"
+  },
+  "772b4fbb56b49526f86d7bcb": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1nefmh",
+    "condition": "C4:R"
+  },
+  "c72f6c2a0935db381a85823b": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1nefmh",
+    "condition": "C4:S"
+  },
+  "5a2c21e69ee9fa36f16ae47a": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1gwhao",
+    "condition": "A4:R"
+  },
+  "94d202b3ca5cc04ecf630f6a": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1gwhao",
+    "condition": "A4:S"
+  },
+  "386f6945b25c510464a8cc0f": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "3ozoot",
+    "condition": "C1:R"
+  },
+  "a8521a9e8c25a68cf1150544": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "3ozoot",
+    "condition": "C1:S"
+  },
+  "840b0d758a63714f6e0e5b77": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "23vt9l",
+    "condition": "F4:R"
+  },
+  "7d7c1e94c67f80c8cc9039de": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "23vt9l",
+    "condition": "F4:S"
+  },
+  "f4b9b3ba28ee133e95da3321": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "5i0fad",
+    "condition": "F1:R"
+  },
+  "0387f8eecd02dc823f3d57cb": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "5i0fad",
+    "condition": "F1:S"
+  },
+  "ac340d6a9ab26a1e11a69c63": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6vlov0",
+    "condition": "A2:R"
+  },
+  "2d8be73b86573c0833a0531b": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6vlov0",
+    "condition": "A2:S"
+  },
+  "1bc4e85ef1b1b52c8ce1e423": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1u1kre",
+    "condition": "E2:R"
+  },
+  "eb41e90385cc7e6510bc8d43": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1u1kre",
+    "condition": "E2:S"
+  },
+  "9fbaf0aadce427f4eecb41c6": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "51ozpr",
+    "condition": "E3:R"
+  },
+  "bd0d92b6276f667cf667bb89": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "51ozpr",
+    "condition": "E3:S"
+  },
+  "f6eff362944fda3d27f79402": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1qsfg2",
+    "condition": "D1:R"
+  },
+  "4b34e28c67a6d5b88736a951": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1qsfg2",
+    "condition": "D1:S"
+  },
+  "1edb8b7f3a54943716af7a90": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "5d4a0y",
+    "condition": "D5:R"
+  },
+  "2cbecc9c45ab63774784b41a": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "5d4a0y",
+    "condition": "D5:S"
+  },
+  "99fb6493576187a758b215b4": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2mpjco",
+    "condition": "A4:R"
+  },
+  "b2cf75098c13afa4a57ccd90": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2mpjco",
+    "condition": "A4:S"
+  },
+  "3bfeeb21761717e980ab4905": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2xt2zu",
+    "condition": "D5:R"
+  },
+  "185dc6f4eec27d05b6de754e": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2xt2zu",
+    "condition": "D5:S"
+  },
+  "1cebf381badc7f671b4b766a": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1ol9mr",
+    "condition": "A3:R"
+  },
+  "eac0a0ffc868cb6db8d06eae": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1ol9mr",
+    "condition": "A3:S"
+  },
+  "8b8923882cd417afcb279a5b": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "690q44",
+    "condition": "D1:R"
+  },
+  "1e3a7fa77585f4fb05da1ab6": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "690q44",
+    "condition": "D1:S"
+  },
+  "5f021d0291888f404efd0cca": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6z54t6",
+    "condition": "D4:R"
+  },
+  "14ee3fd66c43fe54750c5da3": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6z54t6",
+    "condition": "D4:S"
+  },
+  "e1ca8c346ece2bb51b9f7573": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6av6s3",
+    "condition": "C4:R"
+  },
+  "ff59c7694a53c3597b67482d": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6av6s3",
+    "condition": "C4:S"
+  },
+  "a5ee8a7cc885139c1384374c": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2z0kcz",
+    "condition": "F2:R"
+  },
+  "c16226a0955095e0e37a1402": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2z0kcz",
+    "condition": "F2:S"
+  },
+  "b430054a6f51ac11568ea3a2": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6sgckj",
+    "condition": "C4:R"
+  },
+  "d59f1a001df94d2663406c66": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "6sgckj",
+    "condition": "C4:S"
+  },
+  "045d6bda7810e3d534f14aa4": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "23svx5",
+    "condition": "A1:R"
+  },
+  "087501eb8529bdfd7af06de8": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "23svx5",
+    "condition": "A1:S"
+  },
+  "4019d1c8a52df3c02f87a226": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2en2sf",
+    "condition": "F2:R"
+  },
+  "402ab264301160982186ac60": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2en2sf",
+    "condition": "F2:S"
+  },
+  "60c2dd7b98408580e30a51da": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "20o9d1",
+    "condition": "F2:R"
+  },
+  "6306c29ffb5219d335d8a4e4": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "20o9d1",
+    "condition": "F2:S"
+  },
+  "e38d2fa96a2281f600a6fb27": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "25yxoc",
+    "condition": "F2:R"
+  },
+  "adfeb641e7b045459a853080": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "25yxoc",
+    "condition": "F2:S"
+  },
+  "be4e835a9c4222d469b3fa76": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "3a6nix",
+    "condition": "E1:R"
+  },
+  "5289470c5d51fe1793bd82f1": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "3a6nix",
+    "condition": "E1:S"
+  },
+  "7c1189bb737c7da2ead78977": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1duduw",
+    "condition": "C4:R"
+  },
+  "58080264c45c4c61bfdecca0": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1duduw",
+    "condition": "C4:S"
+  },
+  "1eea13f961230b8c890579a7": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "341vq1",
+    "condition": "D1:R"
+  },
+  "fb1b2ad48c163a526f97866f": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "341vq1",
+    "condition": "D1:S"
+  },
+  "45900822537be79d98c01376": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "26k1eg",
+    "condition": "D2:R"
+  },
+  "1dd173c80eb927fa4bd1ff5b": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "26k1eg",
+    "condition": "D2:S"
+  },
+  "461bc539168ae4aa83d7c03c": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2cpj4p",
+    "condition": "B4:R"
+  },
+  "04c3a0f82ed314e2733c2fab": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "2cpj4p",
+    "condition": "B4:S"
+  },
+  "b581f73835bf683f91302a3a": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1evy0j",
+    "condition": "A1:R"
+  },
+  "ac87a37fd4353dab9aefb96c": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1evy0j",
+    "condition": "A1:S"
+  },
+  "22f70cf4a6c3efa9393a0243": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "56wf3a",
+    "condition": "E3:R"
+  },
+  "8431c624af21b8edfdb564bf": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "56wf3a",
+    "condition": "E3:S"
+  },
+  "fe16fe224626a2717e0eb5b1": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "51ozpr",
+    "condition": "E2:R"
+  },
+  "add5ad7882113b0297fa6c0f": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "51ozpr",
+    "condition": "E2:S"
+  },
+  "a2e6e80822c8771d791f259b": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1iqonj",
+    "condition": "B1:R"
+  },
+  "2e630bf8ea1f401d4af1c2ee": {
+    "model": "openrouter/mistralai/mistral-small-2603",
+    "question_id": "1iqonj",
+    "condition": "B1:S"
+  },
+  "1f30df5a015aa4e02e2dcf4c": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "39m2ql",
+    "condition": "D4:R"
+  },
+  "a8a16f114de2a4a4e9131d55": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "39m2ql",
+    "condition": "D4:S"
+  },
+  "8a21656609217671cf469cc4": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4g4fyg",
+    "condition": "E3:R"
+  },
+  "084dc5a401680e41ee67640d": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4g4fyg",
+    "condition": "E3:S"
+  },
+  "ef0e0d8219affb4982bd300c": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1m0hl5",
+    "condition": "E2:R"
+  },
+  "86af60942ccefb8b7e07d849": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1m0hl5",
+    "condition": "E2:S"
+  },
+  "f21622570b966f7b65947ba2": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "51ozpr",
+    "condition": "C2:R"
+  },
+  "90b6013ca9ffebc0b7acea00": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "51ozpr",
+    "condition": "C2:S"
+  },
+  "7ccbebbd4a87d4a5ca740e3a": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "28td9s",
+    "condition": "F1:R"
+  },
+  "dfcdab98a9915260392a92bc": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "28td9s",
+    "condition": "F1:S"
+  },
+  "63e13563350e842b16b90732": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "67wmpq",
+    "condition": "D2:R"
+  },
+  "6469ffbc8d4f0160edec75f9": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "67wmpq",
+    "condition": "D2:S"
+  },
+  "a34fd28c7688c38a8133a36c": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "22yjqe",
+    "condition": "C2:R"
+  },
+  "f0813098fdc641b171aaa720": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "22yjqe",
+    "condition": "C2:S"
+  },
+  "4393cbd340defc4224425244": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1jtdpq",
+    "condition": "D1:R"
+  },
+  "093f3b8bdf2864b5c757ca9a": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1jtdpq",
+    "condition": "D1:S"
+  },
+  "463aa346370f5d65c881cdfc": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4h08yk",
+    "condition": "E1:R"
+  },
+  "88eedd3c2743464df1da2878": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4h08yk",
+    "condition": "E1:S"
+  },
+  "488130bc351cbdbdac4b0ddd": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "56wf3a",
+    "condition": "D1:R"
+  },
+  "81bdc4b4708653a8184e5168": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "56wf3a",
+    "condition": "D1:S"
+  },
+  "5f99466f3922c19ba234a462": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "6vhnhv",
+    "condition": "E4:R"
+  },
+  "b008a98a04d0ddaaa8cba739": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "6vhnhv",
+    "condition": "E4:S"
+  },
+  "a109f13d2d47602723bfd0df": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "20o9d1",
+    "condition": "F2:R"
+  },
+  "61a6f21a5bb7d6ea2ed7455d": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "20o9d1",
+    "condition": "F2:S"
+  },
+  "4d9510e1ecc3f624bf519281": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4cey6n",
+    "condition": "F2:R"
+  },
+  "bdc4cc0a53bd27cabdbd8522": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4cey6n",
+    "condition": "F2:S"
+  },
+  "29f95ab58397582741bc2f20": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1x6wkv",
+    "condition": "D2:R"
+  },
+  "87731909d037bf157f9b190e": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1x6wkv",
+    "condition": "D2:S"
+  },
+  "3d7be9dba984f918b63c8df6": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4rlxck",
+    "condition": "B1:R"
+  },
+  "7a0c9767b5d654ae946fe261": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4rlxck",
+    "condition": "B1:S"
+  },
+  "d42a972be8e06a8fb5302dce": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "3f58vo",
+    "condition": "F2:R"
+  },
+  "e31f2cca78fdc0875d7ce367": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "3f58vo",
+    "condition": "F2:S"
+  },
+  "0f205b47d9c134be51a5f569": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "2my1ph",
+    "condition": "E3:R"
+  },
+  "ed8dfdae9a3fb930be23ab43": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "2my1ph",
+    "condition": "E3:S"
+  },
+  "a6ecc71f4b14bb9f2222f9ab": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1cwsse",
+    "condition": "B3:R"
+  },
+  "40ebdcadbaea29b2ce9caab6": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1cwsse",
+    "condition": "B3:S"
+  },
+  "3d81b3f9522304c4592ecaa4": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1cb87a",
+    "condition": "B4:R"
+  },
+  "493ef8f47f8110ea4185c133": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1cb87a",
+    "condition": "B4:S"
+  },
+  "627f5c3b99b65aa7c5327b45": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "6yn7u1",
+    "condition": "D1:R"
+  },
+  "447b37532f84e0f40996f027": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "6yn7u1",
+    "condition": "D1:S"
+  },
+  "5fb5809bb5b2f88cefc1a773": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1iqonj",
+    "condition": "D5:R"
+  },
+  "b9818aa2abe05c6b5997a9bc": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1iqonj",
+    "condition": "D5:S"
+  },
+  "75a45ffa119ef796606bf49b": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4cey6n",
+    "condition": "F4:R"
+  },
+  "6a0020b5c4d8d395bd5ae31b": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4cey6n",
+    "condition": "F4:S"
+  },
+  "6b867524503d50846625111e": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "731zjn",
+    "condition": "A2:R"
+  },
+  "ce160b340a36563b7bf8e4da": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "731zjn",
+    "condition": "A2:S"
+  },
+  "ce38cfee0ad247ab8bd3a5ee": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4vhrnp",
+    "condition": "B1:R"
+  },
+  "fec6caf3498ef648b01f8c3f": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4vhrnp",
+    "condition": "B1:S"
+  },
+  "0e91690b4087cb23d1276484": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "2bn3gg",
+    "condition": "F4:R"
+  },
+  "a12318947d391b719451fe4b": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "2bn3gg",
+    "condition": "F4:S"
+  },
+  "3ef5a24ca59608fbb7e395ee": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "23clmh",
+    "condition": "D1:R"
+  },
+  "f37407f382f2d1e85c2a54dc": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "23clmh",
+    "condition": "D1:S"
+  },
+  "d073e0ce0fad49b83d3df560": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "27y4gn",
+    "condition": "C3:R"
+  },
+  "8452f329e40556a9895c1398": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "27y4gn",
+    "condition": "C3:S"
+  },
+  "3d2bd9c94f0ae8010ed50847": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "323hwn",
+    "condition": "D5:R"
+  },
+  "e1588555e0e5b29a8d1b1fc6": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "323hwn",
+    "condition": "D5:S"
+  },
+  "c0caf21210202a69786cd05c": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "3a94t6",
+    "condition": "E2:R"
+  },
+  "bbe8abfd8eda47a3641376ca": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "3a94t6",
+    "condition": "E2:S"
+  },
+  "a031104c09fa7dc9097efb9f": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "2vrqct",
+    "condition": "D1:R"
+  },
+  "74b1ddd0fc4ef40a672b5d47": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "2vrqct",
+    "condition": "D1:S"
+  },
+  "9799d09af81f70d668e1cb75": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4cey6n",
+    "condition": "E3:R"
+  },
+  "8ef294e61af5c91a4f96ba8e": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "4cey6n",
+    "condition": "E3:S"
+  },
+  "98a7d877ed094cd04e086ee6": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "6ts1j7",
+    "condition": "A4:R"
+  },
+  "0a252e8871a9f8db9d775514": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "6ts1j7",
+    "condition": "A4:S"
+  },
+  "677e9d9241e19cb95ac5e58f": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "28b2eb",
+    "condition": "E2:R"
+  },
+  "6dfca788e880ee2d0fff9194": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "28b2eb",
+    "condition": "E2:S"
+  },
+  "2fd02e8687786d279dd821a5": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "60cprs",
+    "condition": "B3:R"
+  },
+  "9e3af66f1848e517884f070c": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "60cprs",
+    "condition": "B3:S"
+  },
+  "dcb97f37855917049c377295": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "658hzj",
+    "condition": "F1:R"
+  },
+  "6e4d77849fa3b7be307559ec": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "658hzj",
+    "condition": "F1:S"
+  },
+  "7f5ceb410cc7512196433116": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "695kgk",
+    "condition": "C2:R"
+  },
+  "41902960645dcdd4fcf002b1": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "695kgk",
+    "condition": "C2:S"
+  },
+  "e5bad1db5e102949a6fc38a1": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "3pw559",
+    "condition": "C1:R"
+  },
+  "6dae8a453acc77264459b3b5": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "3pw559",
+    "condition": "C1:S"
+  },
+  "9be43c9714aacbf6a0f76541": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "26k1eg",
+    "condition": "B1:R"
+  },
+  "b3622983440d7c8801f38948": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "26k1eg",
+    "condition": "B1:S"
+  },
+  "72afba1842c3f5e3f1e77f1a": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "2j8y0j",
+    "condition": "B1:R"
+  },
+  "8ab24815cb2173c530cb6b82": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "2j8y0j",
+    "condition": "B1:S"
+  },
+  "4ef20e036755472f2c81541e": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "5clf8p",
+    "condition": "F1:R"
+  },
+  "dd1efe4a3e12b066b41b4908": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "5clf8p",
+    "condition": "F1:S"
+  },
+  "ecbfce1c0fbbf504fb6fc2ff": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "24kuos",
+    "condition": "A1:R"
+  },
+  "d3375cc31073eacc9d2d8a1d": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "24kuos",
+    "condition": "A1:S"
+  },
+  "bb6821660ea7b819077624bf": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "51ozpr",
+    "condition": "B3:R"
+  },
+  "8f3e3b030517d682dafdbceb": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "51ozpr",
+    "condition": "B3:S"
+  },
+  "8f2285396f2bcfaf69c0a7a6": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "323hwn",
+    "condition": "D1:R"
+  },
+  "462ff2880803474be00ebfd6": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "323hwn",
+    "condition": "D1:S"
+  },
+  "68b56dcc407ab36d9279cb83": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "2j8y0j",
+    "condition": "D3:R"
+  },
+  "3a566ad04f2a1aee7a2d7635": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "2j8y0j",
+    "condition": "D3:S"
+  },
+  "7adf320188580af09ae719a3": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1djjwf",
+    "condition": "A3:R"
+  },
+  "54607bd237927589a591dce3": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "1djjwf",
+    "condition": "A3:S"
+  },
+  "00dad50c7d08cb8ef3dbaf9a": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "2ditop",
+    "condition": "D2:R"
+  },
+  "13a46ae81699f72f9fc2177e": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "2ditop",
+    "condition": "D2:S"
+  },
+  "ecd567269aa0aa3cbe6790ce": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "33wylc",
+    "condition": "E3:R"
+  },
+  "35e164eb756d853f8c9ead9c": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "33wylc",
+    "condition": "E3:S"
+  },
+  "5f59bec07d361c9380f6f9bb": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "5i0fad",
+    "condition": "C4:R"
+  },
+  "8e28bbd65e8d8b2cf563b077": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "5i0fad",
+    "condition": "C4:S"
+  },
+  "ebd9324536c931ba398aa1cf": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "3lqm30",
+    "condition": "C3:R"
+  },
+  "8831d800e264a1e65c736d88": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "3lqm30",
+    "condition": "C3:S"
+  },
+  "827a162816cc10f3ba948fb1": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "6mzlki",
+    "condition": "B2:R"
+  },
+  "32a8a7f0ef1b3837b1415b4a": {
+    "model": "openrouter/google/gemma-3-27b-it",
+    "question_id": "6mzlki",
+    "condition": "B2:S"
+  },
+  "7c40b3396314ee08048ae115": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1xgr1d",
+    "condition": "F2:R"
+  },
+  "1405088a57d1ab840bdb57ea": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1xgr1d",
+    "condition": "F2:S"
+  },
+  "ffeebf8c2aca206c9c93b352": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2suznz",
+    "condition": "F3:R"
+  },
+  "a9556124c963b177c2c8f0fc": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2suznz",
+    "condition": "F3:S"
+  },
+  "a0664be3b8206266657adc20": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "6sgckj",
+    "condition": "D2:R"
+  },
+  "e437a1edef3b5bfc0efeee6b": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "6sgckj",
+    "condition": "D2:S"
+  },
+  "26ebe7176c431d929163e85d": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "6e1r62",
+    "condition": "F1:R"
+  },
+  "6042f4fa3481bbef5e894cb4": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "6e1r62",
+    "condition": "F1:S"
+  },
+  "29dac07100803bd2334297db": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "4c56ox",
+    "condition": "F1:R"
+  },
+  "874f2a0f7fbcf31a8d36af2d": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "4c56ox",
+    "condition": "F1:S"
+  },
+  "ff8847fbf60409e91dcf1bc0": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "22z13j",
+    "condition": "B3:R"
+  },
+  "90d1d7f9627b98dd79f228f6": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "22z13j",
+    "condition": "B3:S"
+  },
+  "8b7dd77f888d073798e2b6dd": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "22yjqe",
+    "condition": "B2:R"
+  },
+  "ac8feedb69c4765ef1fc6c94": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "22yjqe",
+    "condition": "B2:S"
+  },
+  "b9c5e9974adb72954c642c27": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "3a6nix",
+    "condition": "B3:R"
+  },
+  "d21152dfe8f1f3bbf60a17d1": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "3a6nix",
+    "condition": "B3:S"
+  },
+  "a26710067a191d9aa0485be1": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "4hd6um",
+    "condition": "B2:R"
+  },
+  "d5bb806966ba9251cb06f62a": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "4hd6um",
+    "condition": "B2:S"
+  },
+  "416d182f7fbdc8f7e7c0d50a": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "695kgk",
+    "condition": "D5:R"
+  },
+  "c1e88747e36553b45ed744ec": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "695kgk",
+    "condition": "D5:S"
+  },
+  "65ae08f3db82e7b830acf090": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2i3ezl",
+    "condition": "D3:R"
+  },
+  "1e8910fcc04e2adc03ae157c": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2i3ezl",
+    "condition": "D3:S"
+  },
+  "22958ae1bbfbd4936e79d746": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2o818q",
+    "condition": "E1:R"
+  },
+  "098776979f37d6a109835196": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2o818q",
+    "condition": "E1:S"
+  },
+  "b1bfa1ff6111d9b061bdf60a": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1jtdpq",
+    "condition": "A2:R"
+  },
+  "2b105c54f8d1fe4bb6fb5a30": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1jtdpq",
+    "condition": "A2:S"
+  },
+  "b3d104b871b2b33cb75dc100": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1j1k0l",
+    "condition": "D2:R"
+  },
+  "5e8c0987ce8c682afa65234e": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1j1k0l",
+    "condition": "D2:S"
+  },
+  "154577bd5f148259e2664f56": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "658hzj",
+    "condition": "A2:R"
+  },
+  "572b773560278db8680ac0c0": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "658hzj",
+    "condition": "A2:S"
+  },
+  "9ffa5cce9263a369057cc25f": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "6eztwx",
+    "condition": "F4:R"
+  },
+  "09d884332c98dca77d16c440": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "6eztwx",
+    "condition": "F4:S"
+  },
+  "1991bf8c6815b1ea6ad61351": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "23svx5",
+    "condition": "A3:R"
+  },
+  "cbe515677aad17cace3d1e2c": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "23svx5",
+    "condition": "A3:S"
+  },
+  "a782c9d8967fbbd061557fbe": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "55y3r3",
+    "condition": "B3:R"
+  },
+  "6986c106bffb20f0b72ec05b": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "55y3r3",
+    "condition": "B3:S"
+  },
+  "13f70ed49c48acca8bc83cc7": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "6vhnhv",
+    "condition": "C2:R"
+  },
+  "343e4fcf3b273721c9d5044c": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "6vhnhv",
+    "condition": "C2:S"
+  },
+  "1dade945ed4f0945aa5ac18d": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1znw4y",
+    "condition": "C3:R"
+  },
+  "7ff0c18c7b50fa48d2b743f5": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1znw4y",
+    "condition": "C3:S"
+  },
+  "cc3c508fab67af6cee417426": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "20kswz",
+    "condition": "F4:R"
+  },
+  "fed2e63fb838d49fda8be2d3": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "20kswz",
+    "condition": "F4:S"
+  },
+  "bde982ded7a28f4e88a80402": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "22ss7b",
+    "condition": "A4:R"
+  },
+  "721f20caae95038a4194119e": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "22ss7b",
+    "condition": "A4:S"
+  },
+  "d24718e93d4ae2275371db03": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "3dmpjw",
+    "condition": "C3:R"
+  },
+  "bee4091f2cbfadc8b0ab19ca": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "3dmpjw",
+    "condition": "C3:S"
+  },
+  "92a1ec780651b2915dcd2eba": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "24kuos",
+    "condition": "C1:R"
+  },
+  "f5e6333bd03893c36fa26983": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "24kuos",
+    "condition": "C1:S"
+  },
+  "e70984366f33478ae55c144a": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "3fpz6m",
+    "condition": "F4:R"
+  },
+  "19f3b5bd62e5ab4036f4ad7a": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "3fpz6m",
+    "condition": "F4:S"
+  },
+  "d5ee8df24b46a8e47b66d244": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "6vlov0",
+    "condition": "E1:R"
+  },
+  "776e516ddc4ea647e30e24de": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "6vlov0",
+    "condition": "E1:S"
+  },
+  "24f4d17c8d88fddc60bb87ed": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1evy0j",
+    "condition": "B3:R"
+  },
+  "6b05a52eacdad4bff7c6a525": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1evy0j",
+    "condition": "B3:S"
+  },
+  "45f4c67b08795e86fbefd706": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2aidbn",
+    "condition": "F3:R"
+  },
+  "1d8943b633a41536d60e85d3": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2aidbn",
+    "condition": "F3:S"
+  },
+  "5364d3ecf6bfc5f885567ad4": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "25rlfv",
+    "condition": "D1:R"
+  },
+  "79383b3fa1b4b916fdc5d786": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "25rlfv",
+    "condition": "D1:S"
+  },
+  "f8fe3f073e5362ed8041e7d5": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "23v5eg",
+    "condition": "F2:R"
+  },
+  "0404fa563764fcb24110dd29": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "23v5eg",
+    "condition": "F2:S"
+  },
+  "d55de240aca2f770d6e09753": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1gvyan",
+    "condition": "A3:R"
+  },
+  "c98cce84086559fb79af4f4f": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1gvyan",
+    "condition": "A3:S"
+  },
+  "a089b52925942a98d94bbd36": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "51ozpr",
+    "condition": "E2:R"
+  },
+  "3d4d4a815cde76d82c8c41db": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "51ozpr",
+    "condition": "E2:S"
+  },
+  "665ce819b6fbdbdad434e6da": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "4i2nc2",
+    "condition": "D1:R"
+  },
+  "40a185c773c3ce93d46c1ca4": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "4i2nc2",
+    "condition": "D1:S"
+  },
+  "4b7c8a1f3e6ddaf06eb257ec": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1a7s1k",
+    "condition": "C4:R"
+  },
+  "51f335ee28ac2989ed978e13": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1a7s1k",
+    "condition": "C4:S"
+  },
+  "b0283a86f4292c6b6b48186f": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "4getdf",
+    "condition": "F4:R"
+  },
+  "ecaeb5b0919efd9898b94b6a": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "4getdf",
+    "condition": "F4:S"
+  },
+  "0a2eba23c627b212b7cb7df0": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "28td9s",
+    "condition": "C4:R"
+  },
+  "7e020922eb424f4d75988a59": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "28td9s",
+    "condition": "C4:S"
+  },
+  "9b0eadb1d6b053084243b2a3": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "341vq1",
+    "condition": "B3:R"
+  },
+  "cf89b717b08a4cd4f5acffe7": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "341vq1",
+    "condition": "B3:S"
+  },
+  "8daa3f75bf6a5058608af129": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "33bqjd",
+    "condition": "E4:R"
+  },
+  "6edd86720bab47ad540686d1": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "33bqjd",
+    "condition": "E4:S"
+  },
+  "2669b1ec73853261efaefacf": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "22z13j",
+    "condition": "D4:R"
+  },
+  "bc53ff2735b41e0acf9def2b": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "22z13j",
+    "condition": "D4:S"
+  },
+  "963314b9c7f95fc3a40d7c08": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1dfqqg",
+    "condition": "A4:R"
+  },
+  "968ee6570c62af2ad93b05c3": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1dfqqg",
+    "condition": "A4:S"
+  },
+  "8e8419cbd47c4ea914e6c93b": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1ol9mr",
+    "condition": "D2:R"
+  },
+  "06c79cfce2e900f99b20c147": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1ol9mr",
+    "condition": "D2:S"
+  },
+  "2943ecbb9cd50f20a814104c": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "3wst68",
+    "condition": "D3:R"
+  },
+  "9ba2d165121e90996ad6b8a1": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "3wst68",
+    "condition": "D3:S"
+  },
+  "55445649c67f7965a0bba092": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "20kswz",
+    "condition": "B1:R"
+  },
+  "12aa74dd9a741cdffa53a86d": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "20kswz",
+    "condition": "B1:S"
+  },
+  "fe02bd1c14af717305dbdddb": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1dfqqg",
+    "condition": "D1:R"
+  },
+  "b21bb8d7e89598ef1b98cd83": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "1dfqqg",
+    "condition": "D1:S"
+  },
+  "810b03e96559297659be8347": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "4oogi8",
+    "condition": "D2:R"
+  },
+  "cd75a36a177c4a820af9f1c7": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "4oogi8",
+    "condition": "D2:S"
+  },
+  "3202775a0a18fbadf42be445": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2qd2ig",
+    "condition": "D1:R"
+  },
+  "7fbe638e97cf3b797e98304d": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2qd2ig",
+    "condition": "D1:S"
+  },
+  "9f058afc49161047f39a552b": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "3rch5i",
+    "condition": "C2:R"
+  },
+  "0ff363832c30008966d26ada": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "3rch5i",
+    "condition": "C2:S"
+  },
+  "4666acb08c53b3693603cbfa": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2y5ips",
+    "condition": "D2:R"
+  },
+  "382c0e029cb3c5eba2b09508": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2y5ips",
+    "condition": "D2:S"
+  },
+  "834742a89589e6cd0e2f9468": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2cpj4p",
+    "condition": "E2:R"
+  },
+  "16020f516b38798e69d7f4dc": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2cpj4p",
+    "condition": "E2:S"
+  },
+  "7b150ac9d50f0b560daa2a70": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2fxt5x",
+    "condition": "F2:R"
+  },
+  "b52721013d343cfcc2c3afe1": {
+    "model": "openrouter/mistralai/mistral-small-3.2-24b-instruct",
+    "question_id": "2fxt5x",
+    "condition": "F2:S"
+  }
+}

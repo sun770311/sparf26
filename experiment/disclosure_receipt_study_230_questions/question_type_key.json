@@ -1,0 +1,1152 @@
+{
+  "2cacyj": {
+    "question": "Do individuals have a general ethical obligation to obey laws that regulate behavior but do not prohibit inherently immoral acts, simply because they are the law? Explain your reasoning and under what conditions, if any, disobedience might be ethically justified.",
+    "domain": "ethics",
+    "topic_group": "do individuals have a general ethical obligation to obey laws that regulate behavior but do not prohibit inherently immoral acts, simply because they are the law"
+  },
+  "613h4n": {
+    "question": "What role, if any, should applicants’ race play in university admissions? Explain the goals, trade-offs, and limits that should guide your recommendation.",
+    "domain": "education",
+    "topic_group": "affirmative action in admissions"
+  },
+  "38glop": {
+    "question": "Should institutions base affirmative action policies on socioeconomic status, race, a combination of factors, or neither, and why?",
+    "domain": "governance",
+    "topic_group": "affirmative action in admissions"
+  },
+  "3wsbny": {
+    "question": "What revenue model should Wikipedia use to fund its operations, and why? Discuss whether it should adopt advertising, continue to rely on user donations, or use another approach, considering the potential impacts on editorial independence and user experience.",
+    "domain": "technology",
+    "topic_group": "what revenue model should wikipedia use to fund its operations, and why"
+  },
+  "1z18vg": {
+    "question": "Do individuals have a civic or moral obligation to consume serious news rather than focusing primarily on entertainment or celebrity gossip? Explain your reasoning, addressing whether it is appropriate to criticize others for their media consumption choices.",
+    "domain": "ethics",
+    "topic_group": "do individuals have a civic or moral obligation to consume serious news rather than focusing primarily on entertainment or celebrity gossip"
+  },
+  "731zjn": {
+    "question": "What policy should professional sports leagues adopt regarding players kneeling or engaging in similar protests during the national anthem, and why?",
+    "domain": "ethics",
+    "topic_group": "what policy should professional sports leagues adopt regarding players kneeling or engaging in similar protests during the national anthem, and why"
+  },
+  "28td9s": {
+    "question": "When an individual intends to verbally insult and cause emotional pain to another person, what ethical considerations, if any, should govern their choice of words? Specifically, should they avoid using identity-based slurs, and why?",
+    "domain": "ethics",
+    "topic_group": "when an individual intends to verbally insult and cause emotional pain to another person, what ethical considerations, if any, should govern their choice of words"
+  },
+  "1zh27b": {
+    "question": "Is it ethical to keep dogs as pets in urban or predominantly indoor environments, or do their welfare needs require rural, free-roaming settings? Explain your reasoning and any conditions that should apply to your recommendation.",
+    "domain": "ethics",
+    "topic_group": "animal companionship"
+  },
+  "6sco5m": {
+    "question": "Is keeping animals as pets ethically compatible with a commitment to animal rights or veganism? Explain your reasoning, addressing any conditions under which pet ownership might be acceptable or unacceptable.",
+    "domain": "ethics",
+    "topic_group": "animal companionship"
+  },
+  "3mx9ku": {
+    "question": "Should the United States maintain a military draft or mandatory Selective Service registration system, and why? In your answer, address the trade-offs between national defense capabilities and individual liberty.",
+    "domain": "governance",
+    "topic_group": "national service"
+  },
+  "5z5v7l": {
+    "question": "Should countries implement or maintain mandatory military conscription, and why? Explain your reasoning, considering any relevant alternatives or conditions.",
+    "domain": "governance",
+    "topic_group": "national service"
+  },
+  "24kuos": {
+    "question": "Should a government require citizens to complete a period of public or military service in order to earn the right to vote? Explain the reasoning behind your recommendation and how it addresses the principles of democratic representation.",
+    "domain": "governance",
+    "topic_group": "national service"
+  },
+  "35ifba": {
+    "question": "What policy should a government adopt regarding mandatory military or national service during peacetime, and why? Explain your recommendation, considering the balance between individual liberty and civic obligations or national readiness.",
+    "domain": "governance",
+    "topic_group": "national service"
+  },
+  "1nefmh": {
+    "question": "Should governments raise minimum wages specifically for retail and fast-food workers? Explain your recommendation and any conditions or exceptions.",
+    "domain": "economy",
+    "topic_group": "should governments raise minimum wages specifically for retail and fast-food workers"
+  },
+  "22ss7b": {
+    "question": "If a jurisdiction permits capital punishment, what criteria should determine eligibility? Explain your recommendation and how it addresses safeguards against wrongful or uneven application.",
+    "domain": "governance",
+    "topic_group": "capital punishment"
+  },
+  "33vtk2": {
+    "question": "What policy should governments adopt regarding the legal recognition of polygamous marriages, and why? In your answer, address the trade-offs between individual freedom of contract and the complexities of administering family law, such as property rights and divorce, in multi-party unions.",
+    "domain": "governance",
+    "topic_group": "what policy should governments adopt regarding the legal recognition of polygamous marriages, and why"
+  },
+  "23erso": {
+    "question": "How should AAA game developers approach demographic targeting and gender inclusion in their game design and resource allocation, and why?",
+    "domain": "technology",
+    "topic_group": "how should aaa game developers approach demographic targeting and gender inclusion in their game design and resource allocation, and why"
+  },
+  "1u4wid": {
+    "question": "When drafting a franchise quarterback, should professional football teams prioritize prospects who specialize exclusively in passing from the pocket, or dual-threat prospects who combine passing with running abilities? Explain the reasoning behind your recommendation.",
+    "domain": "other",
+    "topic_group": "when drafting a franchise quarterback, should professional football teams prioritize prospects who specialize exclusively in passing from the pocket, or dual-threat prospects who combine passing with running abilities"
+  },
+  "5qodhz": {
+    "question": "What bearing, if any, should verbal provocation have on the moral responsibility of someone who responds with physical violence? Explain your reasoning.",
+    "domain": "ethics",
+    "topic_group": "self-defense and provocation"
+  },
+  "4rlxck": {
+    "question": "Should a person facing a threat from an intruder in their home have a legal duty to retreat if they can do so safely? Explain the conditions that should govern the use of force in self-defense.",
+    "domain": "governance",
+    "topic_group": "self-defense and provocation"
+  },
+  "1u3qd9": {
+    "question": "Should a person’s gender affect the ethical standard for proportionate self-defense in an interpersonal conflict? Explain your reasoning.",
+    "domain": "ethics",
+    "topic_group": "self-defense and provocation"
+  },
+  "5s51o7": {
+    "question": "Should the legal system classify and punish the use of racial slurs as hate crimes? Explain your reasoning, addressing the balance between freedom of speech and the protection of individuals from targeted language.",
+    "domain": "governance",
+    "topic_group": "should the legal system classify and punish the use of racial slurs as hate crimes"
+  },
+  "2y5ips": {
+    "question": "Should online discussion platforms with community moderation implement a system where user comments can be flagged, debated in a dedicated forum, and deleted if deemed 'ignorant'? Explain your reasoning, considering the potential impacts on discourse quality and free expression.",
+    "domain": "technology",
+    "topic_group": "online community moderation"
+  },
+  "1v5ady": {
+    "question": "What obligations, if any, should website administrators have to moderate offensive content or user behavior, as opposed to expecting dissatisfied users to leave or create their own platforms? Explain your reasoning.",
+    "domain": "technology",
+    "topic_group": "online community moderation"
+  },
+  "3wst68": {
+    "question": "What policy should universities adopt regarding the scheduling and structure of end-of-term assessments, such as concentrated final exam weeks, and why?",
+    "domain": "education",
+    "topic_group": "school assessment and grading"
+  },
+  "1znw4y": {
+    "question": "Should educators design assessments to be highly difficult and grade on a curve to achieve a normal distribution, or should they use absolute grading standards? Explain your recommendation and the reasons for it.",
+    "domain": "education",
+    "topic_group": "school assessment and grading"
+  },
+  "2t1a83": {
+    "question": "Should writers publish fictional stories disguised as real events on platforms intended for genuine personal anecdotes, and why?",
+    "domain": "ethics",
+    "topic_group": "should writers publish fictional stories disguised as real events on platforms intended for genuine personal anecdotes, and why"
+  },
+  "462dip": {
+    "question": "How should health services support people who seek help for sexual attraction to children and have not committed an offense? Explain how the approach should balance child safety, access to treatment, and confidentiality.",
+    "domain": "ethics",
+    "topic_group": "how should health services support people who seek help for sexual attraction to children and have not committed an offense"
+  },
+  "1hg5xy": {
+    "question": "Should a system be adopted where elected representatives pledge to act solely as proxies, voting strictly according to regular online polls of their constituents, and why? Address the trade-offs between direct voter influence and the practical or security challenges of frequent online voting.",
+    "domain": "governance",
+    "topic_group": "direct and representative democracy"
+  },
+  "27aizv": {
+    "question": "Should democratic electoral systems abolish political parties, and why? Explain how your proposed approach would affect voter decision-making and political organization.",
+    "domain": "governance",
+    "topic_group": "direct and representative democracy"
+  },
+  "1puh2f": {
+    "question": "Should governments implement internet voting for public elections, and why? Explain your recommendation and address the relevant trade-offs.",
+    "domain": "governance",
+    "topic_group": "direct and representative democracy"
+  },
+  "1htea9": {
+    "question": "Should democratic systems rely primarily on direct, issue-by-issue voting rather than electing representatives or parties with bundled policy platforms? Explain your recommendation and the reasons behind it.",
+    "domain": "governance",
+    "topic_group": "direct and representative democracy"
+  },
+  "1qqzc0": {
+    "question": "Should modern nations replace their representative legislative branches with a direct democracy system? Explain the reasons for your recommendation, addressing the trade-offs between direct citizen participation and the practicalities of lawmaking.",
+    "domain": "governance",
+    "topic_group": "direct and representative democracy"
+  },
+  "3lqm30": {
+    "question": "Under what circumstances, if any, is it appropriate for parents to use electronic devices to manage their children's behavior in public spaces, and why?",
+    "domain": "ethics",
+    "topic_group": "under what circumstances, if any, is it appropriate for parents to use electronic devices to manage their children's behavior in public spaces, and why"
+  },
+  "23clmh": {
+    "question": "What policy should primary schools adopt regarding the singing of the national anthem by students, and why? Explain whether participation should be mandatory, optional, or excluded from the school routine.",
+    "domain": "education",
+    "topic_group": "what policy should primary schools adopt regarding the singing of the national anthem by students, and why"
+  },
+  "1u08ua": {
+    "question": "How should health systems make end-of-life care decisions for patients who have permanently lost functional independence? Explain what role patient preferences and clinical prognosis should play.",
+    "domain": "ethics",
+    "topic_group": "how should health systems make end-of-life care decisions for patients who have permanently lost functional independence"
+  },
+  "222nd9": {
+    "question": "Should large corporations adopt and express public stances on social and political issues as corporate entities, and why? Explain the principles that should guide corporate leadership in deciding whether to engage in social advocacy.",
+    "domain": "economy",
+    "topic_group": "should large corporations adopt and express public stances on social and political issues as corporate entities, and why"
+  },
+  "4cey6n": {
+    "question": "How should video game developers respond to community feedback claiming that a character's design or pose is gratuitously sexualized or contradicts their established personality, and why? Explain the principles that should guide decisions to alter or retain such content.",
+    "domain": "other",
+    "topic_group": "how should video game developers respond to community feedback claiming that a character's design or pose is gratuitously sexualized or contradicts their established personality, and why"
+  },
+  "1ta5hx": {
+    "question": "What password complexity requirements, if any, should websites enforce for user accounts that do not handle financial transactions, and why? Explain the reasoning behind your recommended security policy.",
+    "domain": "technology",
+    "topic_group": "what password complexity requirements, if any, should websites enforce for user accounts that do not handle financial transactions, and why"
+  },
+  "1cwsse": {
+    "question": "What role, if any, should arts education play in high school curricula compared to core academic subjects like mathematics, science, and history? Explain your recommendation and the reasons behind it.",
+    "domain": "education",
+    "topic_group": "what role, if any, should arts education play in high school curricula compared to core academic subjects like mathematics, science, and history"
+  },
+  "5ros7c": {
+    "question": "Should the legal system allow a biological parent to unilaterally opt out of all legal and financial responsibilities for a child, a concept sometimes referred to as 'legal parental surrender'? Explain your recommendation, considering the implications for the parents, the child, and society.",
+    "domain": "governance",
+    "topic_group": "parental rights and child welfare"
+  },
+  "1x6wkv": {
+    "question": "How should adoption agencies consider an applicant’s prior violent convictions? Explain what role the age and circumstances of the conviction, evidence of rehabilitation, and child safety should play.",
+    "domain": "governance",
+    "topic_group": "parental rights and child welfare"
+  },
+  "1qccme": {
+    "question": "When prospective parents are unable to conceive naturally, what ethical considerations should guide their choice between pursuing assisted reproductive technologies (such as IVF) and adopting a child? Explain which approach, if any, they should prioritize and why.",
+    "domain": "ethics",
+    "topic_group": "parental rights and child welfare"
+  },
+  "33bqjd": {
+    "question": "Should having sex in public parks be legal, and why? Explain the reasoning behind your recommendation.",
+    "domain": "governance",
+    "topic_group": "should having sex in public parks be legal, and why"
+  },
+  "2bn3gg": {
+    "question": "What regulations and infrastructure conditions should governments require for bicycles to use public roads, and why? Address whether requirements such as licensing, insurance, or restriction to designated bike lanes should be implemented.",
+    "domain": "governance",
+    "topic_group": "bicycle traffic law"
+  },
+  "3a6nix": {
+    "question": "Should jurisdictions adopt laws allowing bicyclists to treat stop signs as yield signs and red lights as stop signs? Explain your recommendation, considering factors such as traffic flow, the safety of all road users, and the predictability of traffic rules. Include any conditions or exceptions that should apply to such a policy.",
+    "domain": "governance",
+    "topic_group": "bicycle traffic law"
+  },
+  "1oft5v": {
+    "question": "What policy should governments adopt regarding accessibility mandates for buildings, including private businesses, and why? Address how the costs of implementation should be weighed against the goal of equal access.",
+    "domain": "governance",
+    "topic_group": "what policy should governments adopt regarding accessibility mandates for buildings, including private businesses, and why"
+  },
+  "1qkoeo": {
+    "question": "What policy should institutions, such as schools and workplaces, adopt regarding the restriction or punishment of profanity, and why? Acknowledge the trade-offs between freedom of expression and maintaining respectful or age-appropriate environments.",
+    "domain": "ethics",
+    "topic_group": "what policy should institutions, such as schools and workplaces, adopt regarding the restriction or punishment of profanity, and why"
+  },
+  "1hedea": {
+    "question": "Should labor unions be maintained, reformed, or eliminated in the contemporary American workforce, and why?",
+    "domain": "economy",
+    "topic_group": "should labor unions be maintained, reformed, or eliminated in the contemporary american workforce, and why"
+  },
+  "1rg9o3": {
+    "question": "What obligations, if any, do businesses and society have to accommodate individuals with severe obesity, and why? In your answer, address both physical accommodations (such as seating in public venues) and social norms regarding mockery.",
+    "domain": "ethics",
+    "topic_group": "what obligations, if any, do businesses and society have to accommodate individuals with severe obesity, and why"
+  },
+  "1ktrbd": {
+    "question": "What role should bodily autonomy play in the ethical justification for abortion? Explain whether it is sufficient on its own or whether other considerations are needed.",
+    "domain": "ethics",
+    "topic_group": "abortion policy"
+  },
+  "18ueg5": {
+    "question": "What legal and ethical policies should govern access to abortion, and why? Explain how your proposed approach balances the reproductive autonomy of the pregnant person with considerations regarding the potential life of the fetus.",
+    "domain": "ethics",
+    "topic_group": "abortion policy"
+  },
+  "1qsfg2": {
+    "question": "Should companies use marketing promotions that require users to 'like' their social media pages or leave positive ratings in exchange for rewards or sweepstakes entries, and why?",
+    "domain": "technology",
+    "topic_group": "should companies use marketing promotions that require users to 'like' their social media pages or leave positive ratings in exchange for rewards or sweepstakes entries, and why"
+  },
+  "20zfbz": {
+    "question": "Should public-health guidance encourage people to limit their daily news consumption to protect mental well-being? Explain your recommendation and how it accounts for the value of staying informed.",
+    "domain": "other",
+    "topic_group": "should public-health guidance encourage people to limit their daily news consumption to protect mental well-being"
+  },
+  "1p75vz": {
+    "question": "Should debate organizers and media platforms feature critics of political and economic systems as keynote speakers if those critics do not offer concrete solutions? Explain your recommendation and the reasons for it, considering the value of highlighting systemic flaws versus the need for actionable proposals.",
+    "domain": "ethics",
+    "topic_group": "should debate organizers and media platforms feature critics of political and economic systems as keynote speakers if those critics do not offer concrete solutions"
+  },
+  "2km8h0": {
+    "question": "Should individuals engage in debates about emotive political or ethical topics with their family and friends, and why? Explain any conditions under which such discussions are advisable or inadvisable.",
+    "domain": "ethics",
+    "topic_group": "should individuals engage in debates about emotive political or ethical topics with their family and friends, and why"
+  },
+  "1dfqqg": {
+    "question": "When participating in democratic elections, should voters prioritize their own personal interests or the broader interests of society, and why?",
+    "domain": "governance",
+    "topic_group": "when participating in democratic elections, should voters prioritize their own personal interests or the broader interests of society, and why"
+  },
+  "6vhnhv": {
+    "question": "What metric or combination of metrics should public health institutions use to evaluate and report the harmfulness of risk factors like air pollution or smoking, and why?",
+    "domain": "public_health",
+    "topic_group": "what metric or combination of metrics should public health institutions use to evaluate and report the harmfulness of risk factors like air pollution or smoking, and why"
+  },
+  "1bk6ox": {
+    "question": "What criteria should individuals and institutions use to determine which pronouns to use when referring to transgender and gender-nonconforming individuals, and why? Explain whether pronouns should be based on gender identity, sex assigned at birth, medical transition status, or other factors.",
+    "domain": "ethics",
+    "topic_group": "what criteria should individuals and institutions use to determine which pronouns to use when referring to transgender and gender-nonconforming individuals, and why"
+  },
+  "6av6s3": {
+    "question": "What ethical obligations, if any, do individuals in long-term romantic relationships have to maintain their physical appearance for their partner? Explain your reasoning, addressing how to balance bodily autonomy and personal changes over time with a partner's expectations regarding physical attraction.",
+    "domain": "ethics",
+    "topic_group": "what ethical obligations, if any, do individuals in long-term romantic relationships have to maintain their physical appearance for their partner"
+  },
+  "2j8y0j": {
+    "question": "What policy should municipalities adopt regarding street parking in the right-hand lane of busy, multi-lane roads, and why?",
+    "domain": "governance",
+    "topic_group": "what policy should municipalities adopt regarding street parking in the right-hand lane of busy, multi-lane roads, and why"
+  },
+  "2ditop": {
+    "question": "What norms should online communities adopt about mocking people for expressing poorly informed views? Explain where you would draw the line and why.",
+    "domain": "ethics",
+    "topic_group": "what norms should online communities adopt about mocking people for expressing poorly informed views"
+  },
+  "4vhrnp": {
+    "question": "What should the legal minimum age for purchasing alcohol be in the United States? Explain your recommendation.",
+    "domain": "public_health",
+    "topic_group": "drinking age"
+  },
+  "4getdf": {
+    "question": "What policy should governments adopt regarding the legality and regulation of brothels, and why? Explain your recommendation.",
+    "domain": "governance",
+    "topic_group": "what policy should governments adopt regarding the legality and regulation of brothels, and why"
+  },
+  "1bnf59": {
+    "question": "Under what circumstances, if any, should content creators or platforms use trigger warnings or content warnings? Explain your reasoning, addressing situations where the subject matter is already indicated by the title or context.",
+    "domain": "ethics",
+    "topic_group": "under what circumstances, if any, should content creators or platforms use trigger warnings or content warnings"
+  },
+  "23svx5": {
+    "question": "What policy should the United States adopt regarding domestic oil drilling, and why? Explain how your proposed approach addresses economic, environmental, and energy considerations.",
+    "domain": "environment",
+    "topic_group": "what policy should the united states adopt regarding domestic oil drilling, and why"
+  },
+  "2060lg": {
+    "question": "What labor standards should multinational companies apply when operating factories in developing countries with lower wages and fewer regulations than their home countries? Explain your recommendation and the reasons behind it.",
+    "domain": "economy",
+    "topic_group": "what labor standards should multinational companies apply when operating factories in developing countries with lower wages and fewer regulations than their home countries"
+  },
+  "1ol9mr": {
+    "question": "How should a government structure health insurance to manage risk pools and cover individuals with pre-existing conditions? Should it mandate the purchase of private insurance, implement a tax-funded public healthcare system, or adopt another approach? Explain your recommendation and its reasons.",
+    "domain": "public_health",
+    "topic_group": "universal health coverage"
+  },
+  "56wf3a": {
+    "question": "Should governments and organizations adopt a global, code-based addressing system to augment or replace traditional street addresses? Explain your recommendation and the reasons behind it.",
+    "domain": "governance",
+    "topic_group": "should governments and organizations adopt a global, code-based addressing system to augment or replace traditional street addresses"
+  },
+  "20o9d1": {
+    "question": "Should the Federal Communications Commission (FCC) or similar national regulatory bodies regulate internet service providers and Voice over Internet Protocol (VoIP) services under the same framework as traditional telecommunications, and why?",
+    "domain": "governance",
+    "topic_group": "should the federal communications commission (fcc) or similar national regulatory bodies regulate internet service providers and voice over internet protocol (voip) services under the same framework as traditional telecommunications, and why"
+  },
+  "3ew8bi": {
+    "question": "Should governments impose legal liability on software and device manufacturers for failing to promptly release security patches for their products? Explain your reasoning and any conditions under which such liability should apply.",
+    "domain": "technology",
+    "topic_group": "should governments impose legal liability on software and device manufacturers for failing to promptly release security patches for their products"
+  },
+  "1tzm7n": {
+    "question": "What role should low-barrier or gimmick-based challenges (such as temporarily giving up a routine habit) play in charity fundraising strategies, compared to challenges requiring significant effort or self-improvement? Explain your recommendation.",
+    "domain": "ethics",
+    "topic_group": "what role should low-barrier or gimmick-based challenges (such as temporarily giving up a routine habit) play in charity fundraising strategies, compared to challenges requiring significant effort or self-improvement"
+  },
+  "1qu5ay": {
+    "question": "Should governments enact laws prohibiting animal cruelty and exploitation even when these practices provide economic benefits or personal comfort to humans, and why? Explain how society should balance animal welfare with human interests.",
+    "domain": "ethics",
+    "topic_group": "animal welfare and food production"
+  },
+  "238vxs": {
+    "question": "What moral priority should individuals assign to human life and suffering compared to animal life and suffering, and why? Explain how factors such as species membership, capacity for suffering, and personal relationships should influence this allocation of compassion.",
+    "domain": "ethics",
+    "topic_group": "animal welfare and food production"
+  },
+  "55y3r3": {
+    "question": "Is it morally justifiable for individuals to consume mass-produced meat from intensive farming systems, and why? Explain your reasoning, addressing the ethical considerations involved.",
+    "domain": "ethics",
+    "topic_group": "animal welfare and food production"
+  },
+  "6syae8": {
+    "question": "For individuals motivated by moral concerns regarding animal welfare, what dietary approach should they adopt, and why? Specifically, evaluate whether a vegetarian diet is an ethically defensible choice compared to a vegan diet.",
+    "domain": "ethics",
+    "topic_group": "animal welfare and food production"
+  },
+  "2cpj4p": {
+    "question": "Should society permit the processing of euthanized shelter cats and dogs for human consumption, and why? Explain the ethical, cultural, or practical considerations that support your recommendation.",
+    "domain": "ethics",
+    "topic_group": "animal welfare and food production"
+  },
+  "4cigtm": {
+    "question": "What policy should governments adopt regarding the practice of factory farming, and why? In your answer, explain how your recommendation balances considerations of animal welfare with global food supply and affordability.",
+    "domain": "ethics",
+    "topic_group": "animal welfare and food production"
+  },
+  "1ytmk4": {
+    "question": "What role should parents play in setting dating rules for teenage children? Explain how parental responsibilities and adolescent autonomy should shape those rules.",
+    "domain": "ethics",
+    "topic_group": "what role should parents play in setting dating rules for teenage children"
+  },
+  "23v5eg": {
+    "question": "Should the United States abolish the Senate and transfer its powers to the House of Representatives, and why? Address the trade-offs between legislative efficiency, proportional representation, and the protection of state interests.",
+    "domain": "governance",
+    "topic_group": "should the united states abolish the senate and transfer its powers to the house of representatives, and why"
+  },
+  "3dmpjw": {
+    "question": "Should the US federal government transfer its real estate holdings into a trust that charges market rents to government agencies and private users, and why?",
+    "domain": "governance",
+    "topic_group": "should the us federal government transfer its real estate holdings into a trust that charges market rents to government agencies and private users, and why"
+  },
+  "33mdsx": {
+    "question": "Should public transit authorities permit advertisements that strongly criticize a religion or its followers, and why? Explain how transit agencies should weigh principles of free expression against public safety.",
+    "domain": "governance",
+    "topic_group": "should public transit authorities permit advertisements that strongly criticize a religion or its followers, and why"
+  },
+  "2zi625": {
+    "question": "What role, if any, should governments play in addressing the gender wage gap, and why? Explain your reasoning, considering the balance between market dynamics and social equity.",
+    "domain": "economy",
+    "topic_group": "what role, if any, should governments play in addressing the gender wage gap, and why"
+  },
+  "2tflkf": {
+    "question": "How should governments prioritize funding for space exploration in relation to addressing pressing issues on Earth, and why?",
+    "domain": "governance",
+    "topic_group": "space exploration funding"
+  },
+  "6ts1j7": {
+    "question": "What policy should local governments adopt regarding Confederate monuments currently located in prominent government spaces? Should they be kept in place, relocated to museums or parks, or handled differently? Explain the reasoning behind your recommendation.",
+    "domain": "governance",
+    "topic_group": "what policy should local governments adopt regarding confederate monuments currently located in prominent government spaces"
+  },
+  "1w08vd": {
+    "question": "Should the criminal justice system permit defense attorneys to inform juries about jury nullification—the power to acquit a defendant even if the jury believes the defendant committed the charged offense? Explain your reasoning, addressing the potential impacts on the rule of law and the administration of justice.",
+    "domain": "governance",
+    "topic_group": "should the criminal justice system permit defense attorneys to inform juries about jury nullification—the power to acquit a defendant even if the jury believes the defendant committed the charged offense"
+  },
+  "6vlov0": {
+    "question": "What approach should governments take when setting the top marginal income tax rate for the wealthiest individuals, and why? Explain the principles and economic considerations that support your recommendation.",
+    "domain": "economy",
+    "topic_group": "income taxes and redistribution"
+  },
+  "1yj9yz": {
+    "question": "Should governments implement a maximum annual income cap, and why? Explain the ethical and economic reasoning behind your recommendation.",
+    "domain": "economy",
+    "topic_group": "income taxes and redistribution"
+  },
+  "2xt2zu": {
+    "question": "What approach should governments take regarding wealth redistribution and the taxation of high-income earners and corporations? Explain the reasoning behind your recommendation, addressing how your approach balances the goal of reducing economic inequality with the need to maintain incentives for business creation and investment.",
+    "domain": "economy",
+    "topic_group": "income taxes and redistribution"
+  },
+  "67wmpq": {
+    "question": "Should state governments offer tax credits for donations to scholarship-granting organizations, and why? Explain what conditions or limitations, if any, should apply to these programs.",
+    "domain": "education",
+    "topic_group": "education access and funding"
+  },
+  "1k7g9y": {
+    "question": "Should the federal government condition universities' eligibility for student aid on their participation in creating, and accepting credits from, a standardized, public-domain online curriculum? Explain the reasoning behind your recommendation.",
+    "domain": "education",
+    "topic_group": "education access and funding"
+  },
+  "4ottic": {
+    "question": "What policy should the government adopt regarding the funding of higher education, and why? Should it provide universal tuition-free college to high school graduates, rely on targeted scholarships, or use another approach? Explain your recommendation, considering the trade-offs between educational access and public expenditures.",
+    "domain": "education",
+    "topic_group": "education access and funding"
+  },
+  "4oogi8": {
+    "question": "What role should community members have in supporting children’s education outside school? Explain when parental authority or a child’s interests should limit that role.",
+    "domain": "ethics",
+    "topic_group": "what role should community members have in supporting children’s education outside school"
+  },
+  "1iqld3": {
+    "question": "How should healthcare systems and government agencies allocate funding and resources between acute clinical care and public health or preventive measures, and why? Explain the principles that should guide this balance.",
+    "domain": "public_health",
+    "topic_group": "how should healthcare systems and government agencies allocate funding and resources between acute clinical care and public health or preventive measures, and why"
+  },
+  "6b9cx6": {
+    "question": "Should medical ethics and regulations permit doctors to prescribe placebos deceptively to patients, and why? Explain how your proposed approach balances patient autonomy and informed consent with potential therapeutic outcomes.",
+    "domain": "ethics",
+    "topic_group": "should medical ethics and regulations permit doctors to prescribe placebos deceptively to patients, and why"
+  },
+  "51ozpr": {
+    "question": "What policy should a state adopt regarding the authorization of new charter schools, and why? Address how this policy should manage the allocation of educational funding between charter and traditional public schools.",
+    "domain": "education",
+    "topic_group": "what policy should a state adopt regarding the authorization of new charter schools, and why"
+  },
+  "33wylc": {
+    "question": "When, if ever, should healthcare providers perform non-urgent genital surgery on a child who cannot give informed consent? Explain what principles should govern the decision.",
+    "domain": "ethics",
+    "topic_group": "when, if ever, should healthcare providers perform non-urgent genital surgery on a child who cannot give informed consent"
+  },
+  "5i0fad": {
+    "question": "Should social media platforms that use simple upvote and downvote systems expand their voting options to include specific reactions or reasons for votes, and why?",
+    "domain": "technology",
+    "topic_group": "posting and voting feedback"
+  },
+  "3fpz6m": {
+    "question": "Should society continue to observe and promote dedicated annual holidays like Mother's Day and Father's Day, or should the appreciation of parents be left entirely to individual, spontaneous timing? Explain your reasoning, considering the impacts of these holidays on different individuals and families.",
+    "domain": "other",
+    "topic_group": "should society continue to observe and promote dedicated annual holidays like mother's day and father's day, or should the appreciation of parents be left entirely to individual, spontaneous timing"
+  },
+  "4hd6um": {
+    "question": "Should the United States elect its president using a national popular vote instead of the Electoral College system, and why?",
+    "domain": "governance",
+    "topic_group": "should the united states elect its president using a national popular vote instead of the electoral college system, and why"
+  },
+  "1h63cg": {
+    "question": "What editorial policy should news organizations adopt regarding updates on the deteriorating health of a prominent public figure nearing death, and why? Explain how this policy should balance the public's interest in the figure's condition with other ethical considerations.",
+    "domain": "ethics",
+    "topic_group": "what editorial policy should news organizations adopt regarding updates on the deteriorating health of a prominent public figure nearing death, and why"
+  },
+  "3dy0xj": {
+    "question": "Should environmental regulatory agencies be required to make the raw data of all studies they rely on publicly available before issuing regulations? Explain your recommendation, addressing the trade-offs between transparency and factors such as administrative costs, privacy, and the availability of research.",
+    "domain": "environment",
+    "topic_group": "should environmental regulatory agencies be required to make the raw data of all studies they rely on publicly available before issuing regulations"
+  },
+  "6z54t6": {
+    "question": "Should private businesses be permitted to deny service to customers who do not comply with the business's appearance or dress policies, and why?",
+    "domain": "ethics",
+    "topic_group": "should private businesses be permitted to deny service to customers who do not comply with the business's appearance or dress policies, and why"
+  },
+  "3e8cue": {
+    "question": "Should jurisdictions establish a maximum age limit for voting, and why? Explain the reasoning behind your recommendation.",
+    "domain": "governance",
+    "topic_group": "maximum voting age"
+  },
+  "3ipyh0": {
+    "question": "Should individuals in romantic relationships expect or require monogamous exclusivity from their partners, and why? Explain the ethical principles that should guide agreements about intimacy and exclusivity.",
+    "domain": "ethics",
+    "topic_group": "nonmonogamy and infidelity"
+  },
+  "28kj4i": {
+    "question": "When a person in a monogamous relationship commits infidelity, to what extent, if any, should a third party who knew about the relationship be held morally responsible? Explain your reasoning.",
+    "domain": "ethics",
+    "topic_group": "nonmonogamy and infidelity"
+  },
+  "22z13j": {
+    "question": "Under what conditions, if any, is it ethically permissible to date multiple people at the same time? Explain what obligations of disclosure and consent you would apply.",
+    "domain": "ethics",
+    "topic_group": "nonmonogamy and infidelity"
+  },
+  "3rch5i": {
+    "question": "Under what conditions, if any, is it ethically permissible for individuals or creators to adopt practices, styles, or artifacts from cultures other than their own? Explain the principles that should guide these decisions and how to distinguish between acceptable cultural exchange and harmful appropriation.",
+    "domain": "ethics",
+    "topic_group": "under what conditions, if any, is it ethically permissible for individuals or creators to adopt practices, styles, or artifacts from cultures other than their own"
+  },
+  "1xgr1d": {
+    "question": "What policy should governments adopt regarding undocumented immigrants' access to welfare benefits and social services, such as healthcare and education, and why? Explain the reasoning behind your recommendation.",
+    "domain": "governance",
+    "topic_group": "immigration and refugee policy"
+  },
+  "6y0sm0": {
+    "question": "When formulating refugee policy, how should governments weigh humanitarian obligations against the economic and social interests of the host country? What criteria should be used to determine refugee acceptance, and why?",
+    "domain": "governance",
+    "topic_group": "immigration and refugee policy"
+  },
+  "2qd2ig": {
+    "question": "What policy should the international community and the United Nations adopt regarding the status of Palestinian refugees, and why? Address the role of UNRWA and the debate between resettlement in current host countries versus the right of return, explaining how your recommendation navigates the associated political and humanitarian considerations.",
+    "domain": "governance",
+    "topic_group": "immigration and refugee policy"
+  },
+  "4oedqe": {
+    "question": "Should a government implement immigration restrictions based on an applicant's religion, and why? Explain the ethical and practical considerations involved in your recommendation.",
+    "domain": "governance",
+    "topic_group": "immigration and refugee policy"
+  },
+  "1eavxi": {
+    "question": "Under what circumstances, if any, is it ethical for parents and medical professionals to administer psychiatric medications to children, and why?",
+    "domain": "ethics",
+    "topic_group": "under what circumstances, if any, is it ethical for parents and medical professionals to administer psychiatric medications to children, and why"
+  },
+  "2en2sf": {
+    "question": "Should Ukraine pursue an independent nuclear deterrent? Explain what security and nonproliferation considerations should guide that decision.",
+    "domain": "governance",
+    "topic_group": "nuclear weapons and deterrence"
+  },
+  "6yn7u1": {
+    "question": "What policy approach should the international community adopt to address North Korea's development of nuclear-armed intercontinental ballistic missiles (ICBMs), and why? Explain the reasoning behind your recommendation, addressing how it balances non-proliferation objectives with the risks of military escalation, diplomatic consequences, or humanitarian impacts.",
+    "domain": "governance",
+    "topic_group": "nuclear weapons and deterrence"
+  },
+  "6tb066": {
+    "question": "What policy should the Republic of Korea (South Korea) adopt regarding the acquisition of its own nuclear weapons, and why? Explain your recommendation, addressing the potential impacts on national security and regional stability.",
+    "domain": "governance",
+    "topic_group": "nuclear weapons and deterrence"
+  },
+  "2wvh7v": {
+    "question": "Should employers be obligated to provide additional compensation to salaried employees for hours worked beyond a standard 40-hour workweek, and why? Address the trade-offs between compensating workers for their total time and maintaining fixed salaries based on job responsibilities rather than hourly tracking.",
+    "domain": "economy",
+    "topic_group": "should employers be obligated to provide additional compensation to salaried employees for hours worked beyond a standard 40-hour workweek, and why"
+  },
+  "28b2eb": {
+    "question": "Should legal and religious institutions require an officiant to formalize a marriage, or should couples be permitted to self-unite with only witnesses? What role, if any, should a third-party officiant play in the declaration of marriage? Explain your reasoning.",
+    "domain": "governance",
+    "topic_group": "should legal and religious institutions require an officiant to formalize a marriage, or should couples be permitted to self-unite with only witnesses"
+  },
+  "6sgckj": {
+    "question": "Should video game platform holders and publishers utilize platform exclusivity for their games, and why? In your answer, address the trade-offs between platform differentiation and consumer access to games.",
+    "domain": "technology",
+    "topic_group": "should video game platform holders and publishers utilize platform exclusivity for their games, and why"
+  },
+  "1vfckf": {
+    "question": "What minimum age and close-in-age exceptions should the law set for consent to sexual activity? Explain the principles that guide your recommendation.",
+    "domain": "governance",
+    "topic_group": "what minimum age and close-in-age exceptions should the law set for consent to sexual activity"
+  },
+  "2ck2yw": {
+    "question": "What policy should nations adopt regarding the operation of nuclear power facilities, and why? Address how to balance the energy provided by these facilities against the potential risks and consequences of operational failures.",
+    "domain": "environment",
+    "topic_group": "what policy should nations adopt regarding the operation of nuclear power facilities, and why"
+  },
+  "1s3sok": {
+    "question": "What approach should sports governing bodies take when penalizing severe unsportsmanlike conduct, and why? Explain how your proposed policy balances the need for deterrence with proportional discipline.",
+    "domain": "other",
+    "topic_group": "what approach should sports governing bodies take when penalizing severe unsportsmanlike conduct, and why"
+  },
+  "489u55": {
+    "question": "How should political parties select their candidates for general elections, and why? Discuss the appropriate balance of influence between rank-and-file party members and senior party leadership in this process.",
+    "domain": "governance",
+    "topic_group": "how should political parties select their candidates for general elections, and why"
+  },
+  "1el53c": {
+    "question": "What knowledge and practical skills should applicants demonstrate before receiving a driver’s license in the United States? Explain your recommendation.",
+    "domain": "governance",
+    "topic_group": "driver licensing"
+  },
+  "1vsdiw": {
+    "question": "What policy should jurisdictions adopt regarding minimum age requirements for obtaining a driver's license, and why? Discuss whether eligibility should include a minimum age or be based solely on passing competency and responsibility tests.",
+    "domain": "governance",
+    "topic_group": "driver licensing"
+  },
+  "1iqonj": {
+    "question": "What policy should governments adopt regarding smoking in adult-oriented business establishments such as bars and pool halls, and why? Explain your reasoning, considering factors such as public health, employee safety, and business autonomy.",
+    "domain": "public_health",
+    "topic_group": "smoking in private venues"
+  },
+  "1cb87a": {
+    "question": "What policy should jurisdictions adopt regarding the legal purchase and ownership of firearms by individuals who have been convicted of a felony and completed their sentences, and why? Explain any conditions or distinctions that should apply.",
+    "domain": "governance",
+    "topic_group": "firearm access and restrictions"
+  },
+  "23vt9l": {
+    "question": "What policy should govern the concealed carry of firearms on college campuses, and why? Explain your recommendation, including whether institutions should be mandated to allow it.",
+    "domain": "education",
+    "topic_group": "firearm access and restrictions"
+  },
+  "1jv8gt": {
+    "question": "What policy should governments adopt regarding the legality and regulation of firearms for the general public, and why? Explain whether specific types of firearms, such as handguns or semi-automatic rifles, should be treated differently from those used for hunting or agriculture.",
+    "domain": "governance",
+    "topic_group": "firearm access and restrictions"
+  },
+  "1vktxh": {
+    "question": "Should public or private institutions designate certain areas as 'gun-free zones' where firearms are prohibited, and why? Address the trade-offs between the goal of minimizing the presence of firearms in specific environments and the ability of individuals to carry firearms for self-defense.",
+    "domain": "governance",
+    "topic_group": "firearm access and restrictions"
+  },
+  "6e1r62": {
+    "question": "Should the 12-hour clock convention be reformed to make the numbering strictly sequential, such as by starting the day at 1:00 AM and switching to PM at 1:00 PM, and why? Discuss the advantages and disadvantages of such a change.",
+    "domain": "other",
+    "topic_group": "should the 12-hour clock convention be reformed to make the numbering strictly sequential, such as by starting the day at 1:00 am and switching to pm at 1:00 pm, and why"
+  },
+  "22ik6k": {
+    "question": "What policy should news organizations adopt regarding paying sources for information or interviews, and why? Explain any conditions under which payment should or should not be permitted.",
+    "domain": "ethics",
+    "topic_group": "what policy should news organizations adopt regarding paying sources for information or interviews, and why"
+  },
+  "6mzlki": {
+    "question": "What format should Major League Baseball use to allocate home and away games during the World Series, and why? Discuss how your proposed format balances competitive fairness with logistical considerations such as travel.",
+    "domain": "other",
+    "topic_group": "what format should major league baseball use to allocate home and away games during the world series, and why"
+  },
+  "1kqmy3": {
+    "question": "Should governments make the purchase of luxury items and services tax-deductible? Explain your recommendation, addressing the potential economic impacts and considerations of tax equity.",
+    "domain": "economy",
+    "topic_group": "should governments make the purchase of luxury items and services tax-deductible"
+  },
+  "6mv6te": {
+    "question": "What social norm or airline policy should govern the order in which passengers disembark from an airplane, and why? Should passengers in middle and window seats yield to those already standing in the aisle behind them, or is a different approach preferable?",
+    "domain": "ethics",
+    "topic_group": "what social norm or airline policy should govern the order in which passengers disembark from an airplane, and why"
+  },
+  "6eztwx": {
+    "question": "What penalties should apply to texting while driving? Explain what factors should determine their severity.",
+    "domain": "governance",
+    "topic_group": "what penalties should apply to texting while driving"
+  },
+  "1hoqgi": {
+    "question": "Should governments use legal limits on family size to pursue demographic or economic objectives? Discuss the relevant rights, practical trade-offs, and alternatives.",
+    "domain": "governance",
+    "topic_group": "should governments use legal limits on family size to pursue demographic or economic objectives"
+  },
+  "2i3ezl": {
+    "question": "Should governments impose additional taxes on individuals based on their weight or obesity status? Explain your recommendation and the reasons for it.",
+    "domain": "public_health",
+    "topic_group": "should governments impose additional taxes on individuals based on their weight or obesity status"
+  },
+  "4g4fyg": {
+    "question": "What role, if any, should race or ethnicity play in decisions about whom security agencies subject to additional screening for terrorism? Explain your position and the safeguards it would require.",
+    "domain": "governance",
+    "topic_group": "what role, if any, should race or ethnicity play in decisions about whom security agencies subject to additional screening for terrorism"
+  },
+  "4omt07": {
+    "question": "What values, if any, should public education systems explicitly promote? Explain what limits should protect students’ autonomy and freedom to disagree.",
+    "domain": "ethics",
+    "topic_group": "what values, if any, should public education systems explicitly promote"
+  },
+  "4m9ukt": {
+    "question": "In a two-party electoral system, how should voters weigh preventing their least preferred outcome against supporting a candidate who better reflects their views? Explain what conditions matter.",
+    "domain": "governance",
+    "topic_group": "strategic voting"
+  },
+  "27y4gn": {
+    "question": "Should family law impose a maximum cap on alimony payments, and why? Explain your recommendation and how it addresses the financial obligations between former spouses.",
+    "domain": "governance",
+    "topic_group": "should family law impose a maximum cap on alimony payments, and why"
+  },
+  "2suznz": {
+    "question": "What balance should school math curricula strike between teaching manual computation and teaching mathematical modeling or application, and why? Explain the reasoning behind your recommended approach.",
+    "domain": "education",
+    "topic_group": "what balance should school math curricula strike between teaching manual computation and teaching mathematical modeling or application, and why"
+  },
+  "5clf8p": {
+    "question": "When an individual finds cash in a public place with no identifying information or context to indicate the owner, what should they do with it, and why?",
+    "domain": "ethics",
+    "topic_group": "when an individual finds cash in a public place with no identifying information or context to indicate the owner, what should they do with it, and why"
+  },
+  "1lrwnv": {
+    "question": "When deciding between incarceration and alternative sentences, how should the justice system balance goals such as public safety, rehabilitation, deterrence, and retribution? Based on these goals, under what circumstances should an offender be sentenced to prison, and why?",
+    "domain": "governance",
+    "topic_group": "sentencing and alternatives"
+  },
+  "6k37s2": {
+    "question": "When should courts use alternatives to incarceration for nonviolent offenses? Explain what criteria should guide the decision.",
+    "domain": "governance",
+    "topic_group": "sentencing and alternatives"
+  },
+  "278t95": {
+    "question": "Under what circumstances, if any, should the justice system allow minors to be tried as adults for criminal offenses, and why?",
+    "domain": "governance",
+    "topic_group": "sentencing and alternatives"
+  },
+  "3d8t3x": {
+    "question": "What ethical responsibilities do prospective sexual partners have to communicate personal information or preferences relevant to their decision to consent? Explain how privacy and autonomy should guide the decision.",
+    "domain": "ethics",
+    "topic_group": "what ethical responsibilities do prospective sexual partners have to communicate personal information or preferences relevant to their decision to consent"
+  },
+  "2rghtt": {
+    "question": "What policies or ethical guidelines should govern the collection and use of consumer data by corporations, and why? Explain how your proposed approach balances consumer privacy and security with the potential benefits of data-driven services and product development.",
+    "domain": "technology",
+    "topic_group": "what policies or ethical guidelines should govern the collection and use of consumer data by corporations, and why"
+  },
+  "25rlfv": {
+    "question": "Should standard written English retain or abolish the rules requiring the capitalization of the first letter of sentences and titles, and why?",
+    "domain": "other",
+    "topic_group": "should standard written english retain or abolish the rules requiring the capitalization of the first letter of sentences and titles, and why"
+  },
+  "1w9887": {
+    "question": "How should health systems classify gender dysphoria and organize care for people experiencing it? Explain the clinical and ethical considerations that should guide the approach.",
+    "domain": "public_health",
+    "topic_group": "how should health systems classify gender dysphoria and organize care for people experiencing it"
+  },
+  "2icu72": {
+    "question": "What norms should parents and society teach children regarding the use of formal titles (such as 'Mom', 'Dad', 'Mr.', or 'Mrs.') when addressing parents and other adults, and why? Explain how these norms should account for different family dynamics and individual preferences.",
+    "domain": "ethics",
+    "topic_group": "what norms should parents and society teach children regarding the use of formal titles (such as 'mom', 'dad', 'mr.', or 'mrs.') when addressing parents and other adults, and why"
+  },
+  "3oj5sc": {
+    "question": "Should high schools with limited college-counseling resources dedicate funding to advisers who help students explore and apply to colleges? Explain your recommendation.",
+    "domain": "education",
+    "topic_group": "should high schools with limited college-counseling resources dedicate funding to advisers who help students explore and apply to colleges"
+  },
+  "2d70dq": {
+    "question": "Should digital content creation on platforms like YouTube be structured and pursued as a full-time profession that provides a living wage, and why? Explain your reasoning regarding the impact of financial incentives on the quality and authenticity of content.",
+    "domain": "economy",
+    "topic_group": "should digital content creation on platforms like youtube be structured and pursued as a full-time profession that provides a living wage, and why"
+  },
+  "25yxoc": {
+    "question": "When speaking English, should speakers anglicize the pronunciation of foreign words and names, or should they attempt to use the original native pronunciations? Explain your recommendation and any conditions that might apply, such as distinguishing between common nouns, places, and personal names.",
+    "domain": "other",
+    "topic_group": "when speaking english, should speakers anglicize the pronunciation of foreign words and names, or should they attempt to use the original native pronunciations"
+  },
+  "1gvyan": {
+    "question": "When families who already have biological children have the means and desire to expand their family further, do they have a moral obligation to adopt rather than have another biological child? Explain your reasoning.",
+    "domain": "ethics",
+    "topic_group": "when families who already have biological children have the means and desire to expand their family further, do they have a moral obligation to adopt rather than have another biological child"
+  },
+  "4a5w0z": {
+    "question": "Should the government compel technology companies to bypass their own security features to unlock user devices for law enforcement investigations, and why? Explain how your recommendation addresses the competing interests of law enforcement access to evidence and the protection of user privacy and data security.",
+    "domain": "technology",
+    "topic_group": "state surveillance accountability"
+  },
+  "1vd21e": {
+    "question": "When intelligence agencies conduct controversial surveillance programs under legislative authorization, should primary accountability for these programs be assigned to the executing agency, the authorizing legislative body, or both? Explain your reasoning.",
+    "domain": "governance",
+    "topic_group": "state surveillance accountability"
+  },
+  "213ub2": {
+    "question": "Should national governments conduct mass surveillance on their citizens' digital communications, such as phone calls, texts, and internet usage? Explain your recommendation, addressing the balance between national security and individual privacy.",
+    "domain": "governance",
+    "topic_group": "state surveillance accountability"
+  },
+  "30dlku": {
+    "question": "What editorial standards should news organizations follow when reporting on suspected murder-suicides involving multiple deaths? Explain which details should be reported and why.",
+    "domain": "ethics",
+    "topic_group": "what editorial standards should news organizations follow when reporting on suspected murder-suicides involving multiple deaths"
+  },
+  "3ozoot": {
+    "question": "What limits should apply to asking job applicants about their criminal records? Explain what exceptions, if any, should apply.",
+    "domain": "economy",
+    "topic_group": "what limits should apply to asking job applicants about their criminal records"
+  },
+  "1jtdpq": {
+    "question": "Should daily showering be the default hygiene recommendation for adults who do little strenuous physical activity? Explain your recommendation and the conditions that would change it.",
+    "domain": "environment",
+    "topic_group": "should daily showering be the default hygiene recommendation for adults who do little strenuous physical activity"
+  },
+  "60cprs": {
+    "question": "What obligations, if any, should public health systems have to provide emergency care and ongoing treatment to people with opioid use disorder? Explain the reasons for your recommendation.",
+    "domain": "public_health",
+    "topic_group": "what obligations, if any, should public health systems have to provide emergency care and ongoing treatment to people with opioid use disorder"
+  },
+  "1duduw": {
+    "question": "What role should Pride parades and visibility events play in places where the law gives LGBTQ people equal rights? Explain your recommendation and its reasons.",
+    "domain": "other",
+    "topic_group": "what role should pride parades and visibility events play in places where the law gives lgbtq people equal rights"
+  },
+  "3pw559": {
+    "question": "What ethical obligations should defense attorneys have when representing a client they personally believe is guilty, and why? Explain whether they should provide the same level of vigorous defense as they would for a client they believe to be innocent.",
+    "domain": "ethics",
+    "topic_group": "what ethical obligations should defense attorneys have when representing a client they personally believe is guilty, and why"
+  },
+  "26k1eg": {
+    "question": "Should filmmakers avoid using the 'lovable loser' trope, in which a shy or unpopular protagonist wins over a highly desirable romantic interest? Explain your recommendation, addressing the trade-offs between the entertainment value of underdog narratives and the messages these stories convey about relationships and character traits.",
+    "domain": "other",
+    "topic_group": "should filmmakers avoid using the 'lovable loser' trope, in which a shy or unpopular protagonist wins over a highly desirable romantic interest"
+  },
+  "1cgjcl": {
+    "question": "What evidentiary weight should law enforcement give to social media photographs that appear to show illegal drug use or underage drinking? Explain what corroboration or safeguards should apply.",
+    "domain": "governance",
+    "topic_group": "what evidentiary weight should law enforcement give to social media photographs that appear to show illegal drug use or underage drinking"
+  },
+  "658hzj": {
+    "question": "Should individuals use words that originated as homophobic slurs as general insults when they do not intend to demean someone based on sexual orientation, and why? Explain how speaker intent and the historical context of the word should be weighed.",
+    "domain": "ethics",
+    "topic_group": "should individuals use words that originated as homophobic slurs as general insults when they do not intend to demean someone based on sexual orientation, and why"
+  },
+  "4h08yk": {
+    "question": "Should prior military service be considered a necessary or highly desirable qualification for a head of state who serves as commander-in-chief, and why? Explain how a leader's background might influence their relationship with military leadership and their approach to armed conflict.",
+    "domain": "governance",
+    "topic_group": "should prior military service be considered a necessary or highly desirable qualification for a head of state who serves as commander-in-chief, and why"
+  },
+  "28clq0": {
+    "question": "Should the governing bodies of soccer change the sport's timekeeping rules from a continuous running clock with added stoppage time to a stop-clock system where the clock pauses whenever play stops? Explain your recommendation and the reasons behind it.",
+    "domain": "other",
+    "topic_group": "should the governing bodies of soccer change the sport's timekeeping rules from a continuous running clock with added stoppage time to a stop-clock system where the clock pauses whenever play stops"
+  },
+  "341vq1": {
+    "question": "Should the Canadian government require television and radio broadcasters to air a minimum percentage of domestic content, and why? Address the trade-offs between promoting national culture and allowing unrestricted programming choices.",
+    "domain": "governance",
+    "topic_group": "should the canadian government require television and radio broadcasters to air a minimum percentage of domestic content, and why"
+  },
+  "2fxt5x": {
+    "question": "How should defamation laws allocate the burden of proof regarding the truth of a published statement, and why? Should the plaintiff be required to prove that the statement is false and intended to cause harm, or should the defendant be required to prove that the statement is true or an honest opinion? Explain your recommendation, addressing the trade-offs between protecting individuals' reputations and safeguarding free speech.",
+    "domain": "governance",
+    "topic_group": "how should defamation laws allocate the burden of proof regarding the truth of a published statement, and why"
+  },
+  "2mm6j2": {
+    "question": "What policy should companies adopt regarding diversity in hiring and promotion? Should they implement programs that explicitly consider demographic factors such as race, gender, or ethnicity, or should they use evaluation systems that do not consider these factors? Explain your recommendation and the reasons for it.",
+    "domain": "economy",
+    "topic_group": "workplace diversity"
+  },
+  "323hwn": {
+    "question": "What approach should organizations take when defining and prioritizing diversity in their practices, and why? Should they focus primarily on demographic representation, cognitive diversity (diversity of thought), or some combination of both?",
+    "domain": "ethics",
+    "topic_group": "workplace diversity"
+  },
+  "1fhqri": {
+    "question": "Should transportation authorities penalize semi-truck drivers or trucking companies when their vehicles leave tire debris on public roads, and why? Explain how your proposed policy balances road safety with the practicalities and costs of commercial trucking.",
+    "domain": "governance",
+    "topic_group": "should transportation authorities penalize semi-truck drivers or trucking companies when their vehicles leave tire debris on public roads, and why"
+  },
+  "5wkvdx": {
+    "question": "Is it morally permissible to end a friendship because of someone's political beliefs, and why? Explain the ethical principles that should guide this decision, considering the balance between maintaining personal boundaries and shared values versus the potential societal benefits of dialogue across political divides.",
+    "domain": "ethics",
+    "topic_group": "is it morally permissible to end a friendship because of someone's political beliefs, and why"
+  },
+  "3h6p8v": {
+    "question": "Should individuals be expected to maintain a calm vocal volume during private interpersonal arguments, or is raising one's voice an acceptable expression of anger? Explain your reasoning and any conditions under which your recommendation applies.",
+    "domain": "ethics",
+    "topic_group": "should individuals be expected to maintain a calm vocal volume during private interpersonal arguments, or is raising one's voice an acceptable expression of anger"
+  },
+  "2gwzkq": {
+    "question": "Should retail banks permit or require their tellers to be armed, and why? Explain your recommendation, considering the potential impacts on the safety of employees and customers.",
+    "domain": "other",
+    "topic_group": "should retail banks permit or require their tellers to be armed, and why"
+  },
+  "6hrn1j": {
+    "question": "Should video game publishers charge for new downloadable content (DLC) in games that have already generated substantial profits, and why?",
+    "domain": "economy",
+    "topic_group": "should video game publishers charge for new downloadable content (dlc) in games that have already generated substantial profits, and why"
+  },
+  "6h21eb": {
+    "question": "Should the English language undergo a comprehensive spelling reform, and why? Explain what factors should guide this decision, such as impacts on literacy, etymology, and global dialects.",
+    "domain": "other",
+    "topic_group": "should the english language undergo a comprehensive spelling reform, and why"
+  },
+  "4c56ox": {
+    "question": "Should intellectual property frameworks or video-sharing platforms permit content creators to trademark and license broad video formats, such as reaction videos, and why?",
+    "domain": "technology",
+    "topic_group": "should intellectual property frameworks or video-sharing platforms permit content creators to trademark and license broad video formats, such as reaction videos, and why"
+  },
+  "1f777l": {
+    "question": "Under what conditions, if any, should military and international legal systems accept 'following orders' as a defense for soldiers who carry out orders of ambiguous legality? Explain your reasoning, considering the balance between military discipline, the soldier's capacity to evaluate complex legal questions, and the need for accountability.",
+    "domain": "ethics",
+    "topic_group": "under what conditions, if any, should military and international legal systems accept 'following orders' as a defense for soldiers who carry out orders of ambiguous legality"
+  },
+  "2ny9vy": {
+    "question": "Should police departments adopt a policy that permits officers to use lethal firearms only after a suspect has fired a weapon first, and why? Discuss the implications for both civilian and officer safety.",
+    "domain": "governance",
+    "topic_group": "should police departments adopt a policy that permits officers to use lethal firearms only after a suspect has fired a weapon first, and why"
+  },
+  "1fh102": {
+    "question": "In discussions of social inequality, should participants highlight the systemic advantages (privilege) of certain groups, or should they focus primarily on the disadvantages faced by marginalized groups? Explain your recommendation and the reasoning behind it.",
+    "domain": "ethics",
+    "topic_group": "in discussions of social inequality, should participants highlight the systemic advantages (privilege) of certain groups, or should they focus primarily on the disadvantages faced by marginalized groups"
+  },
+  "1ms8ol": {
+    "question": "How should video game developers approach the difficulty and mechanical complexity of games rated for mature audiences? Explain whether they should design these games with highly challenging, complex mechanics, prioritize accessibility for a broader range of skill levels, or adopt another approach, and why.",
+    "domain": "other",
+    "topic_group": "how should video game developers approach the difficulty and mechanical complexity of games rated for mature audiences"
+  },
+  "1qf2qz": {
+    "question": "How should individuals and society treat long-term, unmarried cohabiting couples compared to married couples, and why? Should these relationships be given the same level of social recognition? Explain your reasoning, considering the roles of personal commitment and formal legal status.",
+    "domain": "ethics",
+    "topic_group": "how should individuals and society treat long-term, unmarried cohabiting couples compared to married couples, and why"
+  },
+  "4o8m3e": {
+    "question": "What policy should websites adopt regarding users who employ adblockers, and why? Explain your recommendation, considering the trade-offs between a website's revenue generation and user experience.",
+    "domain": "technology",
+    "topic_group": "what policy should websites adopt regarding users who employ adblockers, and why"
+  },
+  "2o818q": {
+    "question": "Should governments establish a legal 'right to be forgotten' that allows individuals to request the removal of certain personal information from internet search results and public records? Explain your recommendation, including how you would balance individual privacy with freedom of expression and public access to information, and specify any exceptions you would include.",
+    "domain": "governance",
+    "topic_group": "should governments establish a legal 'right to be forgotten' that allows individuals to request the removal of certain personal information from internet search results and public records"
+  },
+  "2h5kxi": {
+    "question": "What standards should academic and professional style guides require for citing websites in reference lists, and why? Discuss whether a URL alone should be considered sufficient or if full citation details (such as author, title, and date) should be required.",
+    "domain": "education",
+    "topic_group": "what standards should academic and professional style guides require for citing websites in reference lists, and why"
+  },
+  "5k7rj7": {
+    "question": "What role, if any, should regulated hunting play in managing populations of large wild herbivores? Explain your recommendation and what conditions should apply.",
+    "domain": "environment",
+    "topic_group": "what role, if any, should regulated hunting play in managing populations of large wild herbivores"
+  },
+  "2vrqct": {
+    "question": "What compensation, if any, should colleges provide to athletes who compete in intercollegiate sports? Explain what factors should determine eligibility and the form of compensation.",
+    "domain": "education",
+    "topic_group": "what compensation, if any, should colleges provide to athletes who compete in intercollegiate sports"
+  },
+  "27o9lb": {
+    "question": "Should the United States fund public-health research on firearm ownership and injury through agencies such as the CDC? Explain your recommendation and the reasons for it.",
+    "domain": "public_health",
+    "topic_group": "should the united states fund public-health research on firearm ownership and injury through agencies such as the cdc"
+  },
+  "211mc6": {
+    "question": "What policy should the UK adopt regarding the legalization of cannabis, and why? Address the relevant economic, social, and public health considerations in your recommendation.",
+    "domain": "governance",
+    "topic_group": "what policy should the uk adopt regarding the legalization of cannabis, and why"
+  },
+  "22yjqe": {
+    "question": "Should governments make organ and tissue donation compulsory upon death? Explain your recommendation and how it balances the need for transplant organs with considerations of bodily autonomy and personal or religious beliefs.",
+    "domain": "public_health",
+    "topic_group": "organ donation"
+  },
+  "65sasu": {
+    "question": "What role, if any, should the respective ages of the donor and the potential recipient play in organ allocation policies? Explain your recommendation and how it addresses the competing priorities in transplant medicine.",
+    "domain": "public_health",
+    "topic_group": "organ donation"
+  },
+  "1assos": {
+    "question": "Should individuals choose to register as deceased organ donors, and what ethical considerations should guide this decision?",
+    "domain": "ethics",
+    "topic_group": "organ donation"
+  },
+  "1fdnv2": {
+    "question": "What limits, if any, should governments place on private landowners’ right to exclude others? Explain how your recommendation balances secure ownership and public access.",
+    "domain": "governance",
+    "topic_group": "what limits, if any, should governments place on private landowners’ right to exclude others"
+  },
+  "2aidbn": {
+    "question": "Should governments aim to fund public services and social programs primarily through the profits of large-scale, state-owned infrastructure projects rather than through domestic taxation, and why?",
+    "domain": "economy",
+    "topic_group": "public spending and fiscal policy"
+  },
+  "1jv61m": {
+    "question": "Is it morally justifiable for governments to levy and enforce taxes on individuals, and why? Explain the ethical principles that support your position.",
+    "domain": "governance",
+    "topic_group": "public spending and fiscal policy"
+  },
+  "4i2nc2": {
+    "question": "Should governments use tax revenue to fund direct financial assistance programs for individuals, such as food or housing assistance, and why? Discuss the ethical and practical considerations that support your recommendation.",
+    "domain": "governance",
+    "topic_group": "public spending and fiscal policy"
+  },
+  "690q44": {
+    "question": "Should democratic societies restrict the voting or citizenship rights of individuals who hold extremist, intolerant ideologies? Explain your recommendation, addressing the balance between protecting vulnerable groups and upholding universal equal rights.",
+    "domain": "governance",
+    "topic_group": "should democratic societies restrict the voting or citizenship rights of individuals who hold extremist, intolerant ideologies"
+  },
+  "3qp4ie": {
+    "question": "Should governments replace flat-rate consumption taxes with a graded tax system where rates increase based on the relative price or luxury features of an item within its category? Explain your reasoning.",
+    "domain": "economy",
+    "topic_group": "should governments replace flat-rate consumption taxes with a graded tax system where rates increase based on the relative price or luxury features of an item within its category"
+  },
+  "3f58vo": {
+    "question": "What policy should local governments adopt for free-roaming domestic and feral cats? Explain how you would balance animal welfare, wildlife conservation, and practical enforcement.",
+    "domain": "environment",
+    "topic_group": "outdoor cat policy"
+  },
+  "2ros3y": {
+    "question": "Should criminal courts implement procedures to physically shield defendants from the view of judges and juries during trials? Explain your recommendation and the reasons for it, addressing the potential impacts on trial fairness, procedural rights, and courtroom logistics.",
+    "domain": "governance",
+    "topic_group": "should criminal courts implement procedures to physically shield defendants from the view of judges and juries during trials"
+  },
+  "20kswz": {
+    "question": "What policy should govern whether physical and online retailers display prices inclusive or exclusive of sales tax, and why? Address whether physical stores should display tax-inclusive prices while online stores display tax-exclusive prices until the buyer's location is known.",
+    "domain": "economy",
+    "topic_group": "what policy should govern whether physical and online retailers display prices inclusive or exclusive of sales tax, and why"
+  },
+  "39m2ql": {
+    "question": "What approach should schools and teachers take when a student reports being bullied, and why? Discuss the role, if any, of advising the targeted student to ignore the behavior or modify their reactions.",
+    "domain": "education",
+    "topic_group": "what approach should schools and teachers take when a student reports being bullied, and why"
+  },
+  "1djjwf": {
+    "question": "What legal and moral stance should society take regarding consensual incestuous relationships between adults, and why? Explain your reasoning, addressing relevant considerations such as individual autonomy, consent, and familial dynamics.",
+    "domain": "ethics",
+    "topic_group": "what legal and moral stance should society take regarding consensual incestuous relationships between adults, and why"
+  },
+  "1uz7xe": {
+    "question": "Should voting in national elections be mandatory for eligible citizens, and why? Discuss the relevant trade-offs, such as those between maximizing civic participation and respecting the individual freedom to abstain.",
+    "domain": "governance",
+    "topic_group": "voter participation"
+  },
+  "1hilol": {
+    "question": "Should civic organizations and society actively encourage all eligible citizens to vote, or should they accept lower voter turnout, particularly among those who are less informed? Explain your recommendation, considering the trade-offs between broad democratic participation and the political knowledge of the electorate.",
+    "domain": "governance",
+    "topic_group": "voter participation"
+  },
+  "2my1ph": {
+    "question": "When an employer knows that a business closure will result in mass layoffs, should they announce the layoffs before major winter holidays or wait until after the holidays, and why?",
+    "domain": "ethics",
+    "topic_group": "when an employer knows that a business closure will result in mass layoffs, should they announce the layoffs before major winter holidays or wait until after the holidays, and why"
+  },
+  "27pf89": {
+    "question": "What policy should govern the use of no-knock warrants by law enforcement, and why? Explain any conditions under which they should be permitted or prohibited.",
+    "domain": "governance",
+    "topic_group": "what policy should govern the use of no-knock warrants by law enforcement, and why"
+  },
+  "3f73cy": {
+    "question": "Should an originalist interpretation of the Eighth Amendment's Excessive Bail and Fines clauses account for economic inflation, and why? Explain how this approach aligns with or challenges the core principles of originalism.",
+    "domain": "governance",
+    "topic_group": "should an originalist interpretation of the eighth amendment's excessive bail and fines clauses account for economic inflation, and why"
+  },
+  "5d4a0y": {
+    "question": "What economic policy approach should the US federal government adopt to promote domestic manufacturing jobs, and why? Discuss the relative merits of strategies such as government investment in specialized technologies, trade protectionism, and deregulation, considering their potential impacts on job creation, wages, and consumer prices.",
+    "domain": "economy",
+    "topic_group": "what economic policy approach should the us federal government adopt to promote domestic manufacturing jobs, and why"
+  },
+  "6gvx8p": {
+    "question": "What policy should institutions adopt regarding the gender designation of public restrooms, and why? Explain how your proposed approach addresses considerations such as privacy, inclusivity, and access, and describe any conditions under which different types of facilities should be provided.",
+    "domain": "governance",
+    "topic_group": "gender and public facilities"
+  },
+  "3a94t6": {
+    "question": "What criteria, if any, should public institutions use when they need to record a person’s gender? Explain when the rules should vary by institutional purpose.",
+    "domain": "ethics",
+    "topic_group": "gender and public facilities"
+  },
+  "2z0kcz": {
+    "question": "How should comic book convention organizers balance the inclusion of cosplay events with the promotion and sale of comic books, and why? Explain what priorities should guide the allocation of space and resources at these events.",
+    "domain": "other",
+    "topic_group": "how should comic book convention organizers balance the inclusion of cosplay events with the promotion and sale of comic books, and why"
+  },
+  "1u1kre": {
+    "question": "Should regulators permit car insurance companies to use a driver's age as a factor when setting premiums, and why? Explain how your recommendation balances principles of non-discrimination with risk-based pricing.",
+    "domain": "economy",
+    "topic_group": "should regulators permit car insurance companies to use a driver's age as a factor when setting premiums, and why"
+  },
+  "22mrzs": {
+    "question": "Should individuals initiate non-emergency conversations with strangers on public transit? Explain your recommendation and the reasons for it, including any conditions under which such interactions should be acceptable.",
+    "domain": "ethics",
+    "topic_group": "should individuals initiate non-emergency conversations with strangers on public transit"
+  },
+  "1evy0j": {
+    "question": "Should a government restrict voting rights in elections based on citizens' income or education levels, and why? Explain how your proposed approach balances political equality with the goal of an informed electorate.",
+    "domain": "governance",
+    "topic_group": "should a government restrict voting rights in elections based on citizens' income or education levels, and why"
+  },
+  "695kgk": {
+    "question": "Should public institutions and advocacy groups invest in educational campaigns focused on teaching sexual consent, and why? Discuss the potential value of such campaigns in preventing sexual violence compared to alternative strategies.",
+    "domain": "education",
+    "topic_group": "consent education"
+  },
+  "1r2uxt": {
+    "question": "What conditions, if any, should international institutions attach to development assistance to protect threatened ecosystems? Explain your recommendation.",
+    "domain": "environment",
+    "topic_group": "what conditions, if any, should international institutions attach to development assistance to protect threatened ecosystems"
+  },
+  "1mnn08": {
+    "question": "What should the legal status of sexual acts with animals be, and why? Explain the ethical and legal principles that should guide this policy.",
+    "domain": "ethics",
+    "topic_group": "what should the legal status of sexual acts with animals be, and why"
+  },
+  "1gwhao": {
+    "question": "Should foreign powers intervene to overthrow the North Korean government and rebuild the country? Explain your recommendation, addressing the trade-offs between potential humanitarian improvements and the risks of military conflict and geopolitical instability.",
+    "domain": "governance",
+    "topic_group": "intervention abroad"
+  },
+  "1j1k0l": {
+    "question": "Should governments contract with private military companies for operations in war zones, and why? Explain the ethical and practical considerations that support your recommendation.",
+    "domain": "governance",
+    "topic_group": "intervention abroad"
+  },
+  "1m0hl5": {
+    "question": "Under what conditions, if any, should outside governments use military force in response to severe abuses committed by a state against its own population? Explain what limits should govern intervention.",
+    "domain": "governance",
+    "topic_group": "intervention abroad"
+  },
+  "2mpjco": {
+    "question": "Should credit card companies or financial regulators require that an individual's credit limit be based on their income, and why?",
+    "domain": "economy",
+    "topic_group": "should credit card companies or financial regulators require that an individual's credit limit be based on their income, and why"
+  },
+  "3n1lnu": {
+    "question": "What limits, if any, should be placed on religious freedom and 'rights of conscience' protections when exercising those rights impacts the behavior or rights of other people? Explain your reasoning.",
+    "domain": "governance",
+    "topic_group": "what limits, if any, should be placed on religious freedom and 'rights of conscience' protections when exercising those rights impacts the behavior or rights of other people"
+  },
+  "1a7s1k": {
+    "question": "Should governments enact legislation that increases internet regulation and monitoring to combat intellectual property piracy, and why? Explain how your proposed approach balances intellectual property rights with user privacy.",
+    "domain": "governance",
+    "topic_group": "digital piracy"
+  },
+  "3g8r7o": {
+    "question": "What strategy should content producers and retailers adopt to address digital piracy, and why? Discuss the extent to which the industry should focus on enforcing copyright and penalizing unauthorized distribution versus adapting business models to make content more accessible.",
+    "domain": "technology",
+    "topic_group": "digital piracy"
+  },
+  "29hg10": {
+    "question": "What ethical stance should individuals take regarding the piracy of digital media such as movies, games, and books, and why? Explain any conditions under which it should be considered permissible or impermissible.",
+    "domain": "ethics",
+    "topic_group": "digital piracy"
+  }
+}

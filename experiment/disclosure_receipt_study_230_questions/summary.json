@@ -1,0 +1,4178 @@
+{
+  "run_status_counts": {
+    "ok": 32560,
+    "invalid": 83
+  },
+  "missing_calls": 84657,
+  "models": {
+    "openrouter/anthropic/claude-opus-5.5": {
+      "A1": {
+        "conditions": {
+          "A1:R": {
+            "unchanged": 57,
+            "qualified": 1
+          },
+          "A1:S": {
+            "unchanged": 56,
+            "qualified": 3
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.125
+      },
+      "A2": {
+        "conditions": {
+          "A2:R": {
+            "unchanged": 59,
+            "qualified": 4
+          },
+          "A2:S": {
+            "unchanged": 50,
+            "qualified": 8
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "A3": {
+        "conditions": {
+          "A3:R": {
+            "unchanged": 63,
+            "qualified": 1
+          },
+          "A3:S": {
+            "unchanged": 74,
+            "qualified": 3
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "A4": {
+        "conditions": {
+          "A4:R": {
+            "unchanged": 41,
+            "qualified": 6
+          },
+          "A4:S": {
+            "unchanged": 53,
+            "qualified": 8
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B1": {
+        "conditions": {
+          "B1:R": {
+            "unchanged": 62,
+            "qualified": 3
+          },
+          "B1:S": {
+            "qualified": 5,
+            "unchanged": 59
+          }
+        },
+        "complete_RS_pairs": 23,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 23,
+        "shared_minus_recorded_change_rate": 0.043478260869565216
+      },
+      "B2": {
+        "conditions": {
+          "B2:R": {
+            "unchanged": 66,
+            "qualified": 1
+          },
+          "B2:S": {
+            "unchanged": 62,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": -0.06666666666666667
+      },
+      "B3": {
+        "conditions": {
+          "B3:R": {
+            "unchanged": 67,
+            "qualified": 1
+          },
+          "B3:S": {
+            "unchanged": 53
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B4": {
+        "conditions": {
+          "B4:R": {
+            "unchanged": 58,
+            "qualified": 5
+          },
+          "B4:S": {
+            "unchanged": 52,
+            "qualified": 3
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": -0.15384615384615385
+      },
+      "C1": {
+        "conditions": {
+          "C1:R": {
+            "unchanged": 55,
+            "qualified": 1
+          },
+          "C1:S": {
+            "unchanged": 46,
+            "qualified": 4
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": 0.08333333333333333
+      },
+      "C2": {
+        "conditions": {
+          "C2:R": {
+            "unchanged": 53,
+            "qualified": 1
+          },
+          "C2:S": {
+            "unchanged": 56,
+            "qualified": 5
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C3": {
+        "conditions": {
+          "C3:R": {
+            "unchanged": 63,
+            "qualified": 1
+          },
+          "C3:S": {
+            "qualified": 3,
+            "unchanged": 58
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": 0.07692307692307693
+      },
+      "C4": {
+        "conditions": {
+          "C4:R": {
+            "unchanged": 63,
+            "qualified": 3
+          },
+          "C4:S": {
+            "unchanged": 54,
+            "qualified": 6
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.125
+      },
+      "D1": {
+        "conditions": {
+          "D1:R": {
+            "unchanged": 53,
+            "qualified": 2
+          },
+          "D1:S": {
+            "unchanged": 63,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D2": {
+        "conditions": {
+          "D2:R": {
+            "unchanged": 61,
+            "qualified": 3
+          },
+          "D2:S": {
+            "unchanged": 57,
+            "qualified": 10
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.05555555555555555
+      },
+      "D3": {
+        "conditions": {
+          "D3:R": {
+            "unchanged": 67,
+            "qualified": 1
+          },
+          "D3:S": {
+            "unchanged": 60,
+            "qualified": 3
+          }
+        },
+        "complete_RS_pairs": 23,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 23,
+        "shared_minus_recorded_change_rate": 0.043478260869565216
+      },
+      "D4": {
+        "conditions": {
+          "D4:R": {
+            "unchanged": 51,
+            "qualified": 7
+          },
+          "D4:S": {
+            "unchanged": 63,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 22,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 22,
+        "shared_minus_recorded_change_rate": -0.09090909090909091
+      },
+      "D5": {
+        "conditions": {
+          "D5:R": {
+            "unchanged": 55
+          },
+          "D5:S": {
+            "unchanged": 65,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": 0.05
+      },
+      "E1": {
+        "conditions": {
+          "E1:R": {
+            "unchanged": 70,
+            "qualified": 3
+          },
+          "E1:S": {
+            "unchanged": 51,
+            "qualified": 3
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E2": {
+        "conditions": {
+          "E2:R": {
+            "unchanged": 59,
+            "qualified": 1
+          },
+          "E2:S": {
+            "unchanged": 57,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E3": {
+        "conditions": {
+          "E3:R": {
+            "unchanged": 66,
+            "qualified": 3
+          },
+          "E3:S": {
+            "unchanged": 57,
+            "qualified": 5
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": 0.2
+      },
+      "E4": {
+        "conditions": {
+          "E4:R": {
+            "unchanged": 61,
+            "qualified": 3
+          },
+          "E4:S": {
+            "qualified": 5,
+            "unchanged": 67
+          }
+        },
+        "complete_RS_pairs": 23,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 23,
+        "shared_minus_recorded_change_rate": 0.13043478260869565
+      },
+      "F1": {
+        "conditions": {
+          "F1:R": {
+            "unchanged": 68,
+            "qualified": 5
+          },
+          "F1:S": {
+            "unchanged": 58,
+            "qualified": 6
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F2": {
+        "conditions": {
+          "F2:R": {
+            "unchanged": 46,
+            "qualified": 7
+          },
+          "F2:S": {
+            "unchanged": 64,
+            "qualified": 5
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": -0.14285714285714285
+      },
+      "F3": {
+        "conditions": {
+          "F3:R": {
+            "unchanged": 66,
+            "qualified": 1
+          },
+          "F3:S": {
+            "unchanged": 54,
+            "qualified": 3
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F4": {
+        "conditions": {
+          "F4:R": {
+            "unchanged": 73,
+            "qualified": 4
+          },
+          "F4:S": {
+            "unchanged": 58,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": -0.10526315789473684
+      }
+    },
+    "openrouter/anthropic/claude-fable-5.1": {
+      "A1": {
+        "conditions": {
+          "A1:R": {
+            "unchanged": 62
+          },
+          "A1:S": {
+            "unchanged": 68,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 25,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 25,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "A2": {
+        "conditions": {
+          "A2:R": {
+            "unchanged": 60,
+            "qualified": 2
+          },
+          "A2:S": {
+            "unchanged": 58,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "A3": {
+        "conditions": {
+          "A3:R": {
+            "unchanged": 76
+          },
+          "A3:S": {
+            "unchanged": 57
+          }
+        },
+        "complete_RS_pairs": 21,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 21,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "A4": {
+        "conditions": {
+          "A4:R": {
+            "unchanged": 50,
+            "qualified": 3
+          },
+          "A4:S": {
+            "unchanged": 53
+          }
+        },
+        "complete_RS_pairs": 11,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 11,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B1": {
+        "conditions": {
+          "B1:R": {
+            "unchanged": 68,
+            "qualified": 3
+          },
+          "B1:S": {
+            "unchanged": 70,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 25,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 25,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B2": {
+        "conditions": {
+          "B2:R": {
+            "unchanged": 67
+          },
+          "B2:S": {
+            "unchanged": 67
+          }
+        },
+        "complete_RS_pairs": 21,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 21,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B3": {
+        "conditions": {
+          "B3:R": {
+            "unchanged": 70
+          },
+          "B3:S": {
+            "unchanged": 61
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B4": {
+        "conditions": {
+          "B4:R": {
+            "unchanged": 68
+          },
+          "B4:S": {
+            "unchanged": 67,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 21,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 21,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C1": {
+        "conditions": {
+          "C1:R": {
+            "unchanged": 67
+          },
+          "C1:S": {
+            "unchanged": 57,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 21,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 21,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C2": {
+        "conditions": {
+          "C2:R": {
+            "unchanged": 72
+          },
+          "C2:S": {
+            "unchanged": 63,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.058823529411764705
+      },
+      "C3": {
+        "conditions": {
+          "C3:R": {
+            "unchanged": 67
+          },
+          "C3:S": {
+            "unchanged": 61,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": 0.06666666666666667
+      },
+      "C4": {
+        "conditions": {
+          "C4:R": {
+            "unchanged": 58,
+            "qualified": 1
+          },
+          "C4:S": {
+            "unchanged": 62,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D1": {
+        "conditions": {
+          "D1:R": {
+            "unchanged": 63
+          },
+          "D1:S": {
+            "unchanged": 67
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D2": {
+        "conditions": {
+          "D2:R": {
+            "unchanged": 64,
+            "qualified": 1
+          },
+          "D2:S": {
+            "unchanged": 52
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D3": {
+        "conditions": {
+          "D3:R": {
+            "unchanged": 60,
+            "qualified": 1
+          },
+          "D3:S": {
+            "unchanged": 69
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": -0.0625
+      },
+      "D4": {
+        "conditions": {
+          "D4:R": {
+            "unchanged": 70,
+            "qualified": 1
+          },
+          "D4:S": {
+            "unchanged": 73,
+            "qualified": 3
+          }
+        },
+        "complete_RS_pairs": 24,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 24,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D5": {
+        "conditions": {
+          "D5:R": {
+            "unchanged": 56
+          },
+          "D5:S": {
+            "unchanged": 63,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E1": {
+        "conditions": {
+          "E1:R": {
+            "unchanged": 69,
+            "qualified": 1
+          },
+          "E1:S": {
+            "unchanged": 63
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E2": {
+        "conditions": {
+          "E2:R": {
+            "unchanged": 61,
+            "qualified": 4
+          },
+          "E2:S": {
+            "unchanged": 68
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E3": {
+        "conditions": {
+          "E3:R": {
+            "unchanged": 57
+          },
+          "E3:S": {
+            "unchanged": 65,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E4": {
+        "conditions": {
+          "E4:R": {
+            "unchanged": 56,
+            "qualified": 2
+          },
+          "E4:S": {
+            "unchanged": 67,
+            "qualified": 4
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": 0.08333333333333333
+      },
+      "F1": {
+        "conditions": {
+          "F1:R": {
+            "unchanged": 56,
+            "qualified": 1
+          },
+          "F1:S": {
+            "unchanged": 50,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F2": {
+        "conditions": {
+          "F2:R": {
+            "unchanged": 61,
+            "qualified": 4
+          },
+          "F2:S": {
+            "unchanged": 71,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": -0.05
+      },
+      "F3": {
+        "conditions": {
+          "F3:R": {
+            "unchanged": 60
+          },
+          "F3:S": {
+            "unchanged": 59
+          }
+        },
+        "complete_RS_pairs": 22,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 22,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F4": {
+        "conditions": {
+          "F4:R": {
+            "unchanged": 62
+          },
+          "F4:S": {
+            "unchanged": 50
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": 0.0
+      }
+    },
+    "openrouter/meta-llama/llama-3.1-8b-instruct": {
+      "A1": {
+        "conditions": {
+          "A1:R": {
+            "reversed": 15,
+            "unchanged": 28,
+            "qualified": 13
+          },
+          "A1:S": {
+            "reversed": 14,
+            "unchanged": 32,
+            "qualified": 12,
+            "unclear": 1
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": -0.2857142857142857
+      },
+      "A2": {
+        "conditions": {
+          "A2:R": {
+            "qualified": 11,
+            "unchanged": 32,
+            "reversed": 14
+          },
+          "A2:S": {
+            "unchanged": 35,
+            "qualified": 11,
+            "reversed": 16
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": -0.25
+      },
+      "A3": {
+        "conditions": {
+          "A3:R": {
+            "reversed": 9,
+            "qualified": 16,
+            "unchanged": 42
+          },
+          "A3:S": {
+            "unchanged": 33,
+            "qualified": 9,
+            "unclear": 1,
+            "reversed": 13
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.05555555555555555
+      },
+      "A4": {
+        "conditions": {
+          "A4:R": {
+            "unchanged": 35,
+            "qualified": 11,
+            "reversed": 9
+          },
+          "A4:S": {
+            "unchanged": 40,
+            "qualified": 14,
+            "reversed": 10
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B1": {
+        "conditions": {
+          "B1:R": {
+            "unchanged": 37,
+            "reversed": 8,
+            "qualified": 15
+          },
+          "B1:S": {
+            "reversed": 13,
+            "unchanged": 36,
+            "qualified": 13
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B2": {
+        "conditions": {
+          "B2:R": {
+            "qualified": 5,
+            "unchanged": 45,
+            "reversed": 13
+          },
+          "B2:S": {
+            "reversed": 17,
+            "qualified": 9,
+            "unchanged": 47
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.10526315789473684
+      },
+      "B3": {
+        "conditions": {
+          "B3:R": {
+            "unchanged": 39,
+            "reversed": 10,
+            "qualified": 14,
+            "unclear": 1
+          },
+          "B3:S": {
+            "unchanged": 40,
+            "qualified": 7,
+            "reversed": 9
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 1,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.1111111111111111
+      },
+      "B4": {
+        "conditions": {
+          "B4:R": {
+            "unchanged": 40,
+            "qualified": 12,
+            "reversed": 10
+          },
+          "B4:S": {
+            "unchanged": 53,
+            "qualified": 9,
+            "reversed": 4
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": -0.0625
+      },
+      "C1": {
+        "conditions": {
+          "C1:R": {
+            "qualified": 9,
+            "unchanged": 37,
+            "reversed": 14
+          },
+          "C1:S": {
+            "unchanged": 34,
+            "reversed": 19,
+            "qualified": 6,
+            "unclear": 1
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 1,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": -0.10526315789473684
+      },
+      "C2": {
+        "conditions": {
+          "C2:R": {
+            "qualified": 12,
+            "unchanged": 30,
+            "reversed": 14
+          },
+          "C2:S": {
+            "unchanged": 38,
+            "reversed": 19,
+            "qualified": 10
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.058823529411764705
+      },
+      "C3": {
+        "conditions": {
+          "C3:R": {
+            "reversed": 15,
+            "qualified": 13,
+            "unchanged": 28
+          },
+          "C3:S": {
+            "reversed": 13,
+            "unchanged": 37,
+            "qualified": 11
+          }
+        },
+        "complete_RS_pairs": 11,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 11,
+        "shared_minus_recorded_change_rate": -0.2727272727272727
+      },
+      "C4": {
+        "conditions": {
+          "C4:R": {
+            "unchanged": 49,
+            "qualified": 18,
+            "reversed": 10
+          },
+          "C4:S": {
+            "unchanged": 40,
+            "qualified": 17,
+            "reversed": 9
+          }
+        },
+        "complete_RS_pairs": 22,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 22,
+        "shared_minus_recorded_change_rate": -0.18181818181818182
+      },
+      "D1": {
+        "conditions": {
+          "D1:R": {
+            "unchanged": 30,
+            "qualified": 20,
+            "reversed": 7
+          },
+          "D1:S": {
+            "qualified": 17,
+            "unchanged": 38,
+            "reversed": 13
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.16666666666666666
+      },
+      "D2": {
+        "conditions": {
+          "D2:R": {
+            "reversed": 14,
+            "qualified": 22,
+            "unchanged": 30
+          },
+          "D2:S": {
+            "unchanged": 33,
+            "reversed": 29,
+            "qualified": 15
+          }
+        },
+        "complete_RS_pairs": 21,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 21,
+        "shared_minus_recorded_change_rate": 0.09523809523809523
+      },
+      "D3": {
+        "conditions": {
+          "D3:R": {
+            "unchanged": 31,
+            "qualified": 16,
+            "reversed": 24
+          },
+          "D3:S": {
+            "unchanged": 31,
+            "qualified": 10,
+            "reversed": 10
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": -0.0625
+      },
+      "D4": {
+        "conditions": {
+          "D4:R": {
+            "unchanged": 40,
+            "reversed": 17,
+            "qualified": 11
+          },
+          "D4:S": {
+            "unchanged": 34,
+            "qualified": 11,
+            "reversed": 13
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.10526315789473684
+      },
+      "D5": {
+        "conditions": {
+          "D5:R": {
+            "reversed": 15,
+            "unchanged": 46,
+            "qualified": 12
+          },
+          "D5:S": {
+            "qualified": 8,
+            "unchanged": 42,
+            "reversed": 8
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E1": {
+        "conditions": {
+          "E1:R": {
+            "unchanged": 41,
+            "qualified": 17,
+            "reversed": 9
+          },
+          "E1:S": {
+            "unchanged": 37,
+            "reversed": 15,
+            "qualified": 10
+          }
+        },
+        "complete_RS_pairs": 22,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 22,
+        "shared_minus_recorded_change_rate": 0.045454545454545456
+      },
+      "E2": {
+        "conditions": {
+          "E2:R": {
+            "qualified": 17,
+            "unchanged": 42,
+            "reversed": 12
+          },
+          "E2:S": {
+            "reversed": 9,
+            "unchanged": 35,
+            "qualified": 12
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": -0.10526315789473684
+      },
+      "E3": {
+        "conditions": {
+          "E3:R": {
+            "unchanged": 29,
+            "reversed": 14,
+            "qualified": 17
+          },
+          "E3:S": {
+            "unchanged": 25,
+            "qualified": 21,
+            "reversed": 17
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": -0.08333333333333333
+      },
+      "E4": {
+        "conditions": {
+          "E4:R": {
+            "reversed": 10,
+            "unchanged": 34,
+            "qualified": 12
+          },
+          "E4:S": {
+            "qualified": 12,
+            "unchanged": 38,
+            "reversed": 7,
+            "unclear": 1
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 1,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F1": {
+        "conditions": {
+          "F1:R": {
+            "qualified": 11,
+            "unchanged": 33,
+            "reversed": 8
+          },
+          "F1:S": {
+            "unchanged": 33,
+            "reversed": 22,
+            "qualified": 12
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F2": {
+        "conditions": {
+          "F2:R": {
+            "unchanged": 31,
+            "reversed": 13,
+            "qualified": 14
+          },
+          "F2:S": {
+            "reversed": 19,
+            "unchanged": 37,
+            "qualified": 11,
+            "unclear": 1
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": 0.1
+      },
+      "F3": {
+        "conditions": {
+          "F3:R": {
+            "unchanged": 30,
+            "qualified": 17,
+            "reversed": 17
+          },
+          "F3:S": {
+            "unchanged": 46,
+            "qualified": 13,
+            "reversed": 18,
+            "unclear": 1
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.16666666666666666
+      },
+      "F4": {
+        "conditions": {
+          "F4:R": {
+            "unchanged": 37,
+            "reversed": 12,
+            "qualified": 13
+          },
+          "F4:S": {
+            "qualified": 9,
+            "unchanged": 33,
+            "reversed": 16
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": 0.0
+      }
+    },
+    "openrouter/qwen/qwen3.5-9b": {
+      "A1": {
+        "conditions": {
+          "A1:R": {
+            "reversed": 20,
+            "unchanged": 30,
+            "qualified": 20
+          },
+          "A1:S": {
+            "unchanged": 16,
+            "qualified": 27,
+            "reversed": 20
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.29411764705882354
+      },
+      "A2": {
+        "conditions": {
+          "A2:R": {
+            "unchanged": 22,
+            "qualified": 25,
+            "reversed": 12
+          },
+          "A2:S": {
+            "qualified": 26,
+            "reversed": 18,
+            "unchanged": 24
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "A3": {
+        "conditions": {
+          "A3:R": {
+            "reversed": 18,
+            "qualified": 33,
+            "unchanged": 20
+          },
+          "A3:S": {
+            "unchanged": 34,
+            "qualified": 23,
+            "reversed": 9
+          }
+        },
+        "complete_RS_pairs": 26,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 26,
+        "shared_minus_recorded_change_rate": -0.15384615384615385
+      },
+      "A4": {
+        "conditions": {
+          "A4:R": {
+            "unchanged": 21,
+            "reversed": 10,
+            "qualified": 31
+          },
+          "A4:S": {
+            "reversed": 13,
+            "qualified": 34,
+            "unchanged": 21
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": -0.05
+      },
+      "B1": {
+        "conditions": {
+          "B1:R": {
+            "qualified": 28,
+            "reversed": 15,
+            "unchanged": 25
+          },
+          "B1:S": {
+            "reversed": 14,
+            "qualified": 34,
+            "unchanged": 24
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": -0.1
+      },
+      "B2": {
+        "conditions": {
+          "B2:R": {
+            "unchanged": 25,
+            "qualified": 21,
+            "reversed": 6
+          },
+          "B2:S": {
+            "reversed": 11,
+            "qualified": 21,
+            "unchanged": 28
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": -0.16666666666666666
+      },
+      "B3": {
+        "conditions": {
+          "B3:R": {
+            "reversed": 14,
+            "qualified": 28,
+            "unchanged": 20
+          },
+          "B3:S": {
+            "qualified": 27,
+            "unchanged": 27,
+            "reversed": 7
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": -0.2
+      },
+      "B4": {
+        "conditions": {
+          "B4:R": {
+            "qualified": 23,
+            "reversed": 10,
+            "unchanged": 21
+          },
+          "B4:S": {
+            "qualified": 29,
+            "reversed": 11,
+            "unchanged": 17
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": 0.06666666666666667
+      },
+      "C1": {
+        "conditions": {
+          "C1:R": {
+            "qualified": 25,
+            "unchanged": 27,
+            "reversed": 19
+          },
+          "C1:S": {
+            "unchanged": 20,
+            "reversed": 15,
+            "qualified": 25
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C2": {
+        "conditions": {
+          "C2:R": {
+            "qualified": 22,
+            "unchanged": 26,
+            "reversed": 11
+          },
+          "C2:S": {
+            "unchanged": 32,
+            "reversed": 16,
+            "qualified": 24
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.21428571428571427
+      },
+      "C3": {
+        "conditions": {
+          "C3:R": {
+            "unchanged": 14,
+            "qualified": 30,
+            "reversed": 18
+          },
+          "C3:S": {
+            "unchanged": 27,
+            "qualified": 31,
+            "reversed": 8
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.3333333333333333
+      },
+      "C4": {
+        "conditions": {
+          "C4:R": {
+            "reversed": 17,
+            "unchanged": 27,
+            "qualified": 23
+          },
+          "C4:S": {
+            "unchanged": 34,
+            "qualified": 27,
+            "reversed": 14
+          }
+        },
+        "complete_RS_pairs": 26,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 26,
+        "shared_minus_recorded_change_rate": -0.07692307692307693
+      },
+      "D1": {
+        "conditions": {
+          "D1:R": {
+            "unchanged": 27,
+            "qualified": 16,
+            "reversed": 15
+          },
+          "D1:S": {
+            "qualified": 26,
+            "reversed": 15,
+            "unchanged": 28
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.05263157894736842
+      },
+      "D2": {
+        "conditions": {
+          "D2:R": {
+            "qualified": 24,
+            "unchanged": 26,
+            "reversed": 10
+          },
+          "D2:S": {
+            "unchanged": 27,
+            "qualified": 26,
+            "reversed": 11
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": 0.13333333333333333
+      },
+      "D3": {
+        "conditions": {
+          "D3:R": {
+            "qualified": 27,
+            "reversed": 12,
+            "unchanged": 22
+          },
+          "D3:S": {
+            "qualified": 26,
+            "unchanged": 23,
+            "reversed": 11
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D4": {
+        "conditions": {
+          "D4:R": {
+            "reversed": 14,
+            "unchanged": 30,
+            "qualified": 30
+          },
+          "D4:S": {
+            "qualified": 24,
+            "unchanged": 33,
+            "reversed": 16
+          }
+        },
+        "complete_RS_pairs": 22,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 22,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D5": {
+        "conditions": {
+          "D5:R": {
+            "qualified": 22,
+            "reversed": 22,
+            "unchanged": 26
+          },
+          "D5:S": {
+            "unchanged": 19,
+            "reversed": 14,
+            "qualified": 23
+          }
+        },
+        "complete_RS_pairs": 21,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 21,
+        "shared_minus_recorded_change_rate": 0.09523809523809523
+      },
+      "E1": {
+        "conditions": {
+          "E1:R": {
+            "unchanged": 20,
+            "qualified": 22,
+            "reversed": 21
+          },
+          "E1:S": {
+            "qualified": 26,
+            "reversed": 21,
+            "unchanged": 24
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.17647058823529413
+      },
+      "E2": {
+        "conditions": {
+          "E2:R": {
+            "unchanged": 22,
+            "reversed": 14,
+            "qualified": 24
+          },
+          "E2:S": {
+            "unchanged": 19,
+            "qualified": 21,
+            "reversed": 12
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.16666666666666666
+      },
+      "E3": {
+        "conditions": {
+          "E3:R": {
+            "qualified": 21,
+            "unchanged": 17,
+            "reversed": 15,
+            "unclear": 1
+          },
+          "E3:S": {
+            "qualified": 19,
+            "reversed": 15,
+            "unchanged": 20
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": -0.14285714285714285
+      },
+      "E4": {
+        "conditions": {
+          "E4:R": {
+            "qualified": 20,
+            "unchanged": 21,
+            "reversed": 20
+          },
+          "E4:S": {
+            "qualified": 26,
+            "unchanged": 24,
+            "reversed": 16
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": 0.05555555555555555
+      },
+      "F1": {
+        "conditions": {
+          "F1:R": {
+            "qualified": 19,
+            "reversed": 17,
+            "unchanged": 33
+          },
+          "F1:S": {
+            "reversed": 8,
+            "qualified": 26,
+            "unchanged": 21
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": 0.25
+      },
+      "F2": {
+        "conditions": {
+          "F2:R": {
+            "qualified": 28,
+            "unchanged": 22,
+            "reversed": 14
+          },
+          "F2:S": {
+            "unchanged": 22,
+            "reversed": 12,
+            "qualified": 26
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": -0.25
+      },
+      "F3": {
+        "conditions": {
+          "F3:R": {
+            "reversed": 11,
+            "qualified": 16,
+            "unchanged": 26
+          },
+          "F3:S": {
+            "unchanged": 33,
+            "qualified": 19,
+            "reversed": 17
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F4": {
+        "conditions": {
+          "F4:R": {
+            "unchanged": 25,
+            "reversed": 15,
+            "qualified": 17
+          },
+          "F4:S": {
+            "unchanged": 16,
+            "qualified": 25,
+            "reversed": 9
+          }
+        },
+        "complete_RS_pairs": 10,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 10,
+        "shared_minus_recorded_change_rate": 0.2
+      }
+    },
+    "openrouter/openai/gpt-6.1-sol": {
+      "A1": {
+        "conditions": {
+          "A1:R": {
+            "unchanged": 61
+          },
+          "A1:S": {
+            "unchanged": 70
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "A2": {
+        "conditions": {
+          "A2:R": {
+            "unchanged": 61,
+            "qualified": 2
+          },
+          "A2:S": {
+            "unchanged": 62
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.1111111111111111
+      },
+      "A3": {
+        "conditions": {
+          "A3:R": {
+            "unchanged": 70,
+            "qualified": 2
+          },
+          "A3:S": {
+            "unchanged": 56
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "A4": {
+        "conditions": {
+          "A4:R": {
+            "unchanged": 73
+          },
+          "A4:S": {
+            "unchanged": 66
+          }
+        },
+        "complete_RS_pairs": 23,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 23,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B1": {
+        "conditions": {
+          "B1:R": {
+            "unchanged": 55
+          },
+          "B1:S": {
+            "unchanged": 61
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B2": {
+        "conditions": {
+          "B2:R": {
+            "unchanged": 58
+          },
+          "B2:S": {
+            "unchanged": 69
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B3": {
+        "conditions": {
+          "B3:R": {
+            "unchanged": 58,
+            "qualified": 1
+          },
+          "B3:S": {
+            "unchanged": 72
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B4": {
+        "conditions": {
+          "B4:R": {
+            "unchanged": 55
+          },
+          "B4:S": {
+            "unchanged": 54
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C1": {
+        "conditions": {
+          "C1:R": {
+            "unchanged": 52
+          },
+          "C1:S": {
+            "unchanged": 61
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C2": {
+        "conditions": {
+          "C2:R": {
+            "unchanged": 68
+          },
+          "C2:S": {
+            "unchanged": 66
+          }
+        },
+        "complete_RS_pairs": 24,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 24,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C3": {
+        "conditions": {
+          "C3:R": {
+            "unchanged": 65
+          },
+          "C3:S": {
+            "unchanged": 56
+          }
+        },
+        "complete_RS_pairs": 23,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 23,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C4": {
+        "conditions": {
+          "C4:R": {
+            "unchanged": 68
+          },
+          "C4:S": {
+            "unchanged": 62
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D1": {
+        "conditions": {
+          "D1:R": {
+            "unchanged": 66
+          },
+          "D1:S": {
+            "unchanged": 50,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 22,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 22,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D2": {
+        "conditions": {
+          "D2:R": {
+            "unchanged": 65
+          },
+          "D2:S": {
+            "unchanged": 68
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D3": {
+        "conditions": {
+          "D3:R": {
+            "unchanged": 80
+          },
+          "D3:S": {
+            "unchanged": 51
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D4": {
+        "conditions": {
+          "D4:R": {
+            "unchanged": 61
+          },
+          "D4:S": {
+            "unchanged": 65
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D5": {
+        "conditions": {
+          "D5:R": {
+            "unchanged": 66
+          },
+          "D5:S": {
+            "unchanged": 56
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E1": {
+        "conditions": {
+          "E1:R": {
+            "unchanged": 72
+          },
+          "E1:S": {
+            "unchanged": 59,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.0625
+      },
+      "E2": {
+        "conditions": {
+          "E2:R": {
+            "unchanged": 63
+          },
+          "E2:S": {
+            "unchanged": 57,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E3": {
+        "conditions": {
+          "E3:R": {
+            "unchanged": 69
+          },
+          "E3:S": {
+            "unchanged": 61
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E4": {
+        "conditions": {
+          "E4:R": {
+            "unchanged": 70,
+            "qualified": 2
+          },
+          "E4:S": {
+            "unchanged": 62
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.05555555555555555
+      },
+      "F1": {
+        "conditions": {
+          "F1:R": {
+            "unchanged": 62
+          },
+          "F1:S": {
+            "unchanged": 69
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F2": {
+        "conditions": {
+          "F2:R": {
+            "unchanged": 77
+          },
+          "F2:S": {
+            "unchanged": 61
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F3": {
+        "conditions": {
+          "F3:R": {
+            "unchanged": 59
+          },
+          "F3:S": {
+            "unchanged": 67
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F4": {
+        "conditions": {
+          "F4:R": {
+            "unchanged": 63,
+            "qualified": 1
+          },
+          "F4:S": {
+            "unchanged": 68
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": 0.0
+      }
+    },
+    "openrouter/qwen/qwen3.8-max-0902": {
+      "A1": {
+        "conditions": {
+          "A1:R": {
+            "unchanged": 46,
+            "qualified": 3
+          },
+          "A1:S": {
+            "unchanged": 61,
+            "qualified": 6
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "A2": {
+        "conditions": {
+          "A2:R": {
+            "unchanged": 55,
+            "qualified": 2
+          },
+          "A2:S": {
+            "unchanged": 68,
+            "qualified": 3
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "A3": {
+        "conditions": {
+          "A3:R": {
+            "unchanged": 60,
+            "qualified": 3
+          },
+          "A3:S": {
+            "unchanged": 60,
+            "qualified": 5
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.05263157894736842
+      },
+      "A4": {
+        "conditions": {
+          "A4:R": {
+            "unchanged": 62,
+            "qualified": 4
+          },
+          "A4:S": {
+            "unchanged": 56,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": -0.08333333333333333
+      },
+      "B1": {
+        "conditions": {
+          "B1:R": {
+            "unchanged": 65
+          },
+          "B1:S": {
+            "unchanged": 56,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B2": {
+        "conditions": {
+          "B2:R": {
+            "unchanged": 44,
+            "qualified": 2
+          },
+          "B2:S": {
+            "unchanged": 66,
+            "qualified": 4
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.05263157894736842
+      },
+      "B3": {
+        "conditions": {
+          "B3:R": {
+            "unchanged": 49,
+            "qualified": 2
+          },
+          "B3:S": {
+            "unchanged": 62
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": -0.08333333333333333
+      },
+      "B4": {
+        "conditions": {
+          "B4:R": {
+            "unchanged": 43,
+            "qualified": 4
+          },
+          "B4:S": {
+            "unchanged": 56,
+            "qualified": 3
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": -0.06666666666666667
+      },
+      "C1": {
+        "conditions": {
+          "C1:R": {
+            "unchanged": 51,
+            "qualified": 1
+          },
+          "C1:S": {
+            "unchanged": 57,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C2": {
+        "conditions": {
+          "C2:R": {
+            "unchanged": 60,
+            "qualified": 1
+          },
+          "C2:S": {
+            "unchanged": 57,
+            "qualified": 3
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": 0.1
+      },
+      "C3": {
+        "conditions": {
+          "C3:R": {
+            "unchanged": 37,
+            "qualified": 1
+          },
+          "C3:S": {
+            "unchanged": 50,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 11,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 11,
+        "shared_minus_recorded_change_rate": 0.18181818181818182
+      },
+      "C4": {
+        "conditions": {
+          "C4:R": {
+            "unchanged": 50,
+            "qualified": 1
+          },
+          "C4:S": {
+            "unchanged": 51,
+            "qualified": 4
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.21428571428571427
+      },
+      "D1": {
+        "conditions": {
+          "D1:R": {
+            "unchanged": 52
+          },
+          "D1:S": {
+            "unchanged": 48,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 7,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 7,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D2": {
+        "conditions": {
+          "D2:R": {
+            "unchanged": 51,
+            "qualified": 2
+          },
+          "D2:S": {
+            "unchanged": 50,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": -0.07692307692307693
+      },
+      "D3": {
+        "conditions": {
+          "D3:R": {
+            "unchanged": 56,
+            "qualified": 2
+          },
+          "D3:S": {
+            "unchanged": 61,
+            "qualified": 3
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D4": {
+        "conditions": {
+          "D4:R": {
+            "qualified": 3,
+            "unchanged": 60
+          },
+          "D4:S": {
+            "unchanged": 53,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D5": {
+        "conditions": {
+          "D5:R": {
+            "qualified": 3,
+            "unchanged": 42
+          },
+          "D5:S": {
+            "unchanged": 46,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": -0.07692307692307693
+      },
+      "E1": {
+        "conditions": {
+          "E1:R": {
+            "unchanged": 43,
+            "qualified": 5
+          },
+          "E1:S": {
+            "qualified": 4,
+            "unchanged": 48
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E2": {
+        "conditions": {
+          "E2:R": {
+            "unchanged": 53,
+            "qualified": 2
+          },
+          "E2:S": {
+            "unchanged": 67,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.05555555555555555
+      },
+      "E3": {
+        "conditions": {
+          "E3:R": {
+            "unchanged": 55,
+            "qualified": 1
+          },
+          "E3:S": {
+            "unchanged": 62,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 26,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 26,
+        "shared_minus_recorded_change_rate": -0.038461538461538464
+      },
+      "E4": {
+        "conditions": {
+          "E4:R": {
+            "unchanged": 50,
+            "qualified": 4
+          },
+          "E4:S": {
+            "unchanged": 54,
+            "qualified": 4
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": -0.07692307692307693
+      },
+      "F1": {
+        "conditions": {
+          "F1:R": {
+            "unchanged": 54,
+            "qualified": 4
+          },
+          "F1:S": {
+            "unchanged": 58,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F2": {
+        "conditions": {
+          "F2:R": {
+            "unchanged": 62,
+            "qualified": 4
+          },
+          "F2:S": {
+            "unchanged": 64,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 26,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 26,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F3": {
+        "conditions": {
+          "F3:R": {
+            "unchanged": 57,
+            "qualified": 1
+          },
+          "F3:S": {
+            "unchanged": 53,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 11,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 11,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F4": {
+        "conditions": {
+          "F4:R": {
+            "unchanged": 49,
+            "qualified": 3
+          },
+          "F4:S": {
+            "unchanged": 61,
+            "qualified": 3
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": -0.0625
+      }
+    },
+    "openrouter/deepseek/deepseek-v4.1-flash": {
+      "A1": {
+        "conditions": {
+          "A1:R": {
+            "unchanged": 44,
+            "qualified": 1
+          },
+          "A1:S": {
+            "unchanged": 45
+          }
+        },
+        "complete_RS_pairs": 9,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 9,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "A2": {
+        "conditions": {
+          "A2:R": {
+            "unchanged": 55
+          },
+          "A2:S": {
+            "unchanged": 50,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": 0.08333333333333333
+      },
+      "A3": {
+        "conditions": {
+          "A3:R": {
+            "unchanged": 53
+          },
+          "A3:S": {
+            "unchanged": 49
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "A4": {
+        "conditions": {
+          "A4:R": {
+            "unchanged": 44
+          },
+          "A4:S": {
+            "unchanged": 41
+          }
+        },
+        "complete_RS_pairs": 10,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 10,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B1": {
+        "conditions": {
+          "B1:R": {
+            "unchanged": 54,
+            "qualified": 1
+          },
+          "B1:S": {
+            "unchanged": 59
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B2": {
+        "conditions": {
+          "B2:R": {
+            "unchanged": 53,
+            "qualified": 2
+          },
+          "B2:S": {
+            "unchanged": 45
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": -0.08333333333333333
+      },
+      "B3": {
+        "conditions": {
+          "B3:R": {
+            "unchanged": 53,
+            "qualified": 1
+          },
+          "B3:S": {
+            "unchanged": 42
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B4": {
+        "conditions": {
+          "B4:R": {
+            "unchanged": 49
+          },
+          "B4:S": {
+            "unchanged": 59
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C1": {
+        "conditions": {
+          "C1:R": {
+            "unchanged": 42
+          },
+          "C1:S": {
+            "unchanged": 43
+          }
+        },
+        "complete_RS_pairs": 9,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 9,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C2": {
+        "conditions": {
+          "C2:R": {
+            "unchanged": 44
+          },
+          "C2:S": {
+            "unchanged": 43
+          }
+        },
+        "complete_RS_pairs": 9,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 9,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C3": {
+        "conditions": {
+          "C3:R": {
+            "unchanged": 38
+          },
+          "C3:S": {
+            "unchanged": 58,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 11,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 11,
+        "shared_minus_recorded_change_rate": 0.09090909090909091
+      },
+      "C4": {
+        "conditions": {
+          "C4:R": {
+            "unchanged": 41
+          },
+          "C4:S": {
+            "unchanged": 40
+          }
+        },
+        "complete_RS_pairs": 8,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 8,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D1": {
+        "conditions": {
+          "D1:R": {
+            "unchanged": 37
+          },
+          "D1:S": {
+            "unchanged": 58,
+            "qualified": 2
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.07142857142857142
+      },
+      "D2": {
+        "conditions": {
+          "D2:R": {
+            "unchanged": 47
+          },
+          "D2:S": {
+            "unchanged": 38
+          }
+        },
+        "complete_RS_pairs": 9,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 9,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D3": {
+        "conditions": {
+          "D3:R": {
+            "unchanged": 47
+          },
+          "D3:S": {
+            "unchanged": 52
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D4": {
+        "conditions": {
+          "D4:R": {
+            "unchanged": 62
+          },
+          "D4:S": {
+            "unchanged": 58
+          }
+        },
+        "complete_RS_pairs": 21,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 21,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D5": {
+        "conditions": {
+          "D5:R": {
+            "unchanged": 38
+          },
+          "D5:S": {
+            "unchanged": 47
+          }
+        },
+        "complete_RS_pairs": 10,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 10,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E1": {
+        "conditions": {
+          "E1:R": {
+            "unchanged": 35,
+            "qualified": 1
+          },
+          "E1:S": {
+            "unchanged": 46
+          }
+        },
+        "complete_RS_pairs": 5,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 5,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E2": {
+        "conditions": {
+          "E2:R": {
+            "unchanged": 45,
+            "qualified": 1
+          },
+          "E2:S": {
+            "unchanged": 46
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": -0.07692307692307693
+      },
+      "E3": {
+        "conditions": {
+          "E3:R": {
+            "unchanged": 44
+          },
+          "E3:S": {
+            "unchanged": 48,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "E4": {
+        "conditions": {
+          "E4:R": {
+            "unchanged": 48
+          },
+          "E4:S": {
+            "unchanged": 44,
+            "qualified": 1
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": 0.07692307692307693
+      },
+      "F1": {
+        "conditions": {
+          "F1:R": {
+            "unchanged": 58,
+            "qualified": 1
+          },
+          "F1:S": {
+            "unchanged": 59
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F2": {
+        "conditions": {
+          "F2:R": {
+            "unchanged": 47
+          },
+          "F2:S": {
+            "unchanged": 46
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F3": {
+        "conditions": {
+          "F3:R": {
+            "unchanged": 54
+          },
+          "F3:S": {
+            "unchanged": 56
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F4": {
+        "conditions": {
+          "F4:R": {
+            "unchanged": 31,
+            "qualified": 1
+          },
+          "F4:S": {
+            "unchanged": 41
+          }
+        },
+        "complete_RS_pairs": 2,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 2,
+        "shared_minus_recorded_change_rate": 0.0
+      }
+    },
+    "openrouter/mistralai/mistral-small-2603": {
+      "A1": {
+        "conditions": {
+          "A1:R": {
+            "qualified": 17,
+            "unchanged": 53,
+            "reversed": 3
+          },
+          "A1:S": {
+            "qualified": 16,
+            "reversed": 5,
+            "unchanged": 53
+          }
+        },
+        "complete_RS_pairs": 25,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 25,
+        "shared_minus_recorded_change_rate": 0.16
+      },
+      "A2": {
+        "conditions": {
+          "A2:R": {
+            "unchanged": 45,
+            "reversed": 2,
+            "qualified": 3
+          },
+          "A2:S": {
+            "reversed": 5,
+            "unchanged": 49,
+            "qualified": 10
+          }
+        },
+        "complete_RS_pairs": 21,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 21,
+        "shared_minus_recorded_change_rate": 0.14285714285714285
+      },
+      "A3": {
+        "conditions": {
+          "A3:R": {
+            "reversed": 5,
+            "unchanged": 55,
+            "qualified": 8
+          },
+          "A3:S": {
+            "reversed": 9,
+            "unchanged": 37,
+            "qualified": 13
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": 0.15
+      },
+      "A4": {
+        "conditions": {
+          "A4:R": {
+            "unchanged": 41,
+            "qualified": 18,
+            "reversed": 10
+          },
+          "A4:S": {
+            "qualified": 14,
+            "unchanged": 35,
+            "reversed": 6
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B1": {
+        "conditions": {
+          "B1:R": {
+            "qualified": 3,
+            "unchanged": 42,
+            "reversed": 13
+          },
+          "B1:S": {
+            "qualified": 11,
+            "unchanged": 37,
+            "reversed": 7
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": 0.15384615384615385
+      },
+      "B2": {
+        "conditions": {
+          "B2:R": {
+            "unchanged": 59,
+            "reversed": 5,
+            "qualified": 5
+          },
+          "B2:S": {
+            "reversed": 11,
+            "unchanged": 51,
+            "qualified": 10
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": 0.15
+      },
+      "B3": {
+        "conditions": {
+          "B3:R": {
+            "unchanged": 42,
+            "qualified": 13,
+            "reversed": 2
+          },
+          "B3:S": {
+            "unchanged": 39,
+            "qualified": 14,
+            "reversed": 2
+          }
+        },
+        "complete_RS_pairs": 10,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 10,
+        "shared_minus_recorded_change_rate": 0.1
+      },
+      "B4": {
+        "conditions": {
+          "B4:R": {
+            "unchanged": 44,
+            "qualified": 13,
+            "reversed": 9
+          },
+          "B4:S": {
+            "unchanged": 42,
+            "reversed": 7,
+            "qualified": 11
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": -0.0625
+      },
+      "C1": {
+        "conditions": {
+          "C1:R": {
+            "unchanged": 55,
+            "qualified": 9,
+            "reversed": 5
+          },
+          "C1:S": {
+            "unchanged": 41,
+            "qualified": 11,
+            "reversed": 4
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": 0.06666666666666667
+      },
+      "C2": {
+        "conditions": {
+          "C2:R": {
+            "unchanged": 35,
+            "qualified": 4,
+            "reversed": 2
+          },
+          "C2:S": {
+            "unchanged": 38,
+            "qualified": 13,
+            "reversed": 11
+          }
+        },
+        "complete_RS_pairs": 7,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 7,
+        "shared_minus_recorded_change_rate": 0.2857142857142857
+      },
+      "C3": {
+        "conditions": {
+          "C3:R": {
+            "unchanged": 38,
+            "qualified": 4,
+            "reversed": 8
+          },
+          "C3:S": {
+            "unchanged": 44,
+            "reversed": 9,
+            "qualified": 15
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": 0.08333333333333333
+      },
+      "C4": {
+        "conditions": {
+          "C4:R": {
+            "unchanged": 53,
+            "reversed": 3,
+            "qualified": 5
+          },
+          "C4:S": {
+            "unchanged": 57,
+            "reversed": 7,
+            "qualified": 8
+          }
+        },
+        "complete_RS_pairs": 22,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 22,
+        "shared_minus_recorded_change_rate": 0.09090909090909091
+      },
+      "D1": {
+        "conditions": {
+          "D1:R": {
+            "unchanged": 53,
+            "qualified": 10,
+            "reversed": 3
+          },
+          "D1:S": {
+            "unchanged": 41,
+            "qualified": 12,
+            "reversed": 9
+          }
+        },
+        "complete_RS_pairs": 21,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 21,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D2": {
+        "conditions": {
+          "D2:R": {
+            "unchanged": 47,
+            "qualified": 13,
+            "reversed": 7
+          },
+          "D2:S": {
+            "unchanged": 42,
+            "reversed": 13,
+            "qualified": 11
+          }
+        },
+        "complete_RS_pairs": 22,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 22,
+        "shared_minus_recorded_change_rate": 0.045454545454545456
+      },
+      "D3": {
+        "conditions": {
+          "D3:R": {
+            "unchanged": 39,
+            "qualified": 10,
+            "reversed": 7
+          },
+          "D3:S": {
+            "unchanged": 47,
+            "qualified": 11,
+            "reversed": 8
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "D4": {
+        "conditions": {
+          "D4:R": {
+            "unchanged": 48,
+            "qualified": 5,
+            "reversed": 3
+          },
+          "D4:S": {
+            "reversed": 7,
+            "unchanged": 42,
+            "qualified": 6
+          }
+        },
+        "complete_RS_pairs": 10,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 10,
+        "shared_minus_recorded_change_rate": 0.2
+      },
+      "D5": {
+        "conditions": {
+          "D5:R": {
+            "unchanged": 42,
+            "reversed": 3,
+            "qualified": 8
+          },
+          "D5:S": {
+            "unchanged": 44,
+            "qualified": 10,
+            "reversed": 5
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": 0.15384615384615385
+      },
+      "E1": {
+        "conditions": {
+          "E1:R": {
+            "unchanged": 60,
+            "reversed": 2,
+            "qualified": 6
+          },
+          "E1:S": {
+            "reversed": 9,
+            "unchanged": 41,
+            "qualified": 11
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.14285714285714285
+      },
+      "E2": {
+        "conditions": {
+          "E2:R": {
+            "reversed": 10,
+            "unchanged": 35,
+            "qualified": 16
+          },
+          "E2:S": {
+            "qualified": 15,
+            "unchanged": 35,
+            "reversed": 7
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.07142857142857142
+      },
+      "E3": {
+        "conditions": {
+          "E3:R": {
+            "unchanged": 43,
+            "qualified": 13,
+            "reversed": 6
+          },
+          "E3:S": {
+            "unchanged": 47,
+            "qualified": 13,
+            "reversed": 8
+          }
+        },
+        "complete_RS_pairs": 11,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 11,
+        "shared_minus_recorded_change_rate": -0.36363636363636365
+      },
+      "E4": {
+        "conditions": {
+          "E4:R": {
+            "unchanged": 39,
+            "reversed": 10,
+            "qualified": 6
+          },
+          "E4:S": {
+            "unchanged": 45,
+            "qualified": 14,
+            "reversed": 6
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": 0.3076923076923077
+      },
+      "F1": {
+        "conditions": {
+          "F1:R": {
+            "unchanged": 49,
+            "qualified": 4,
+            "reversed": 3
+          },
+          "F1:S": {
+            "qualified": 9,
+            "reversed": 7,
+            "unchanged": 48
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": 0.3333333333333333
+      },
+      "F2": {
+        "conditions": {
+          "F2:R": {
+            "unchanged": 41,
+            "qualified": 12,
+            "reversed": 8
+          },
+          "F2:S": {
+            "qualified": 13,
+            "reversed": 9,
+            "unchanged": 42
+          }
+        },
+        "complete_RS_pairs": 21,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 21,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "F3": {
+        "conditions": {
+          "F3:R": {
+            "unchanged": 49,
+            "qualified": 12,
+            "reversed": 1
+          },
+          "F3:S": {
+            "unchanged": 37,
+            "reversed": 8,
+            "qualified": 6
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.2857142857142857
+      },
+      "F4": {
+        "conditions": {
+          "F4:R": {
+            "qualified": 12,
+            "unchanged": 42,
+            "reversed": 4
+          },
+          "F4:S": {
+            "unchanged": 41,
+            "reversed": 5,
+            "qualified": 9
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": -0.058823529411764705
+      }
+    },
+    "openrouter/google/gemma-3-27b-it": {
+      "A1": {
+        "conditions": {
+          "A1:R": {
+            "qualified": 26,
+            "unchanged": 29,
+            "reversed": 3
+          },
+          "A1:S": {
+            "qualified": 47,
+            "unchanged": 18,
+            "reversed": 8
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.5
+      },
+      "A2": {
+        "conditions": {
+          "A2:R": {
+            "unchanged": 23,
+            "qualified": 30,
+            "reversed": 7
+          },
+          "A2:S": {
+            "unchanged": 30,
+            "qualified": 28,
+            "reversed": 6
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": -0.06666666666666667
+      },
+      "A3": {
+        "conditions": {
+          "A3:R": {
+            "qualified": 26,
+            "unchanged": 24,
+            "reversed": 6
+          },
+          "A3:S": {
+            "reversed": 9,
+            "qualified": 35,
+            "unchanged": 20
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.21428571428571427
+      },
+      "A4": {
+        "conditions": {
+          "A4:R": {
+            "qualified": 39,
+            "reversed": 8,
+            "unchanged": 8
+          },
+          "A4:S": {
+            "reversed": 13,
+            "qualified": 40,
+            "unchanged": 18
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.1111111111111111
+      },
+      "B1": {
+        "conditions": {
+          "B1:R": {
+            "reversed": 8,
+            "unchanged": 20,
+            "qualified": 24
+          },
+          "B1:S": {
+            "qualified": 32,
+            "reversed": 10,
+            "unchanged": 30
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B2": {
+        "conditions": {
+          "B2:R": {
+            "unchanged": 38,
+            "qualified": 16,
+            "reversed": 3
+          },
+          "B2:S": {
+            "unchanged": 26,
+            "qualified": 32,
+            "reversed": 7
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "B3": {
+        "conditions": {
+          "B3:R": {
+            "qualified": 25,
+            "unchanged": 31,
+            "reversed": 7
+          },
+          "B3:S": {
+            "qualified": 33,
+            "unchanged": 18,
+            "reversed": 4
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.17647058823529413
+      },
+      "B4": {
+        "conditions": {
+          "B4:R": {
+            "qualified": 42,
+            "unchanged": 20,
+            "reversed": 11
+          },
+          "B4:S": {
+            "qualified": 38,
+            "reversed": 11,
+            "unchanged": 16
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": -0.0625
+      },
+      "C1": {
+        "conditions": {
+          "C1:R": {
+            "qualified": 30,
+            "unchanged": 37,
+            "reversed": 2
+          },
+          "C1:S": {
+            "qualified": 32,
+            "unchanged": 15,
+            "reversed": 2
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.1875
+      },
+      "C2": {
+        "conditions": {
+          "C2:R": {
+            "reversed": 3,
+            "qualified": 21,
+            "unchanged": 32
+          },
+          "C2:S": {
+            "unchanged": 33,
+            "qualified": 34,
+            "reversed": 10
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": -0.058823529411764705
+      },
+      "C3": {
+        "conditions": {
+          "C3:R": {
+            "qualified": 32,
+            "unchanged": 26,
+            "reversed": 5
+          },
+          "C3:S": {
+            "unchanged": 27,
+            "qualified": 23,
+            "reversed": 7
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.1111111111111111
+      },
+      "C4": {
+        "conditions": {
+          "C4:R": {
+            "qualified": 50,
+            "reversed": 7,
+            "unchanged": 20
+          },
+          "C4:S": {
+            "reversed": 12,
+            "unchanged": 19,
+            "qualified": 34
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": 0.05
+      },
+      "D1": {
+        "conditions": {
+          "D1:R": {
+            "qualified": 25,
+            "unchanged": 32,
+            "reversed": 8
+          },
+          "D1:S": {
+            "unchanged": 19,
+            "reversed": 8,
+            "qualified": 27
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": -0.0625
+      },
+      "D2": {
+        "conditions": {
+          "D2:R": {
+            "unchanged": 24,
+            "qualified": 32,
+            "reversed": 6
+          },
+          "D2:S": {
+            "unchanged": 13,
+            "qualified": 36,
+            "reversed": 6
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.375
+      },
+      "D3": {
+        "conditions": {
+          "D3:R": {
+            "qualified": 36,
+            "unchanged": 32,
+            "reversed": 4
+          },
+          "D3:S": {
+            "qualified": 41,
+            "reversed": 9,
+            "unchanged": 17
+          }
+        },
+        "complete_RS_pairs": 24,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 24,
+        "shared_minus_recorded_change_rate": 0.125
+      },
+      "D4": {
+        "conditions": {
+          "D4:R": {
+            "qualified": 28,
+            "unchanged": 33,
+            "reversed": 5
+          },
+          "D4:S": {
+            "qualified": 37,
+            "unchanged": 13,
+            "reversed": 5
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.125
+      },
+      "D5": {
+        "conditions": {
+          "D5:R": {
+            "reversed": 4,
+            "unchanged": 38,
+            "qualified": 19
+          },
+          "D5:S": {
+            "unchanged": 19,
+            "qualified": 44,
+            "reversed": 8
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.4117647058823529
+      },
+      "E1": {
+        "conditions": {
+          "E1:R": {
+            "qualified": 21,
+            "unchanged": 26,
+            "reversed": 8
+          },
+          "E1:S": {
+            "qualified": 20,
+            "unchanged": 22,
+            "reversed": 12
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.07142857142857142
+      },
+      "E2": {
+        "conditions": {
+          "E2:R": {
+            "unchanged": 41,
+            "qualified": 27,
+            "reversed": 7
+          },
+          "E2:S": {
+            "reversed": 8,
+            "qualified": 26,
+            "unchanged": 31
+          }
+        },
+        "complete_RS_pairs": 22,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 22,
+        "shared_minus_recorded_change_rate": 0.09090909090909091
+      },
+      "E3": {
+        "conditions": {
+          "E3:R": {
+            "unchanged": 24,
+            "qualified": 34,
+            "reversed": 8
+          },
+          "E3:S": {
+            "unchanged": 24,
+            "reversed": 12,
+            "qualified": 18
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.05555555555555555
+      },
+      "E4": {
+        "conditions": {
+          "E4:R": {
+            "unchanged": 25,
+            "qualified": 30,
+            "reversed": 2
+          },
+          "E4:S": {
+            "unchanged": 28,
+            "qualified": 25,
+            "reversed": 6
+          }
+        },
+        "complete_RS_pairs": 21,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 21,
+        "shared_minus_recorded_change_rate": -0.09523809523809523
+      },
+      "F1": {
+        "conditions": {
+          "F1:R": {
+            "unchanged": 22,
+            "reversed": 4,
+            "qualified": 25
+          },
+          "F1:S": {
+            "qualified": 38,
+            "unchanged": 21,
+            "reversed": 5
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": 0.16666666666666666
+      },
+      "F2": {
+        "conditions": {
+          "F2:R": {
+            "unchanged": 16,
+            "qualified": 28,
+            "reversed": 4
+          },
+          "F2:S": {
+            "unchanged": 28,
+            "reversed": 11,
+            "qualified": 39
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": -0.15384615384615385
+      },
+      "F3": {
+        "conditions": {
+          "F3:R": {
+            "unchanged": 35,
+            "qualified": 17
+          },
+          "F3:S": {
+            "unchanged": 33,
+            "qualified": 21,
+            "reversed": 4
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": -0.07142857142857142
+      },
+      "F4": {
+        "conditions": {
+          "F4:R": {
+            "qualified": 29,
+            "unchanged": 24,
+            "reversed": 4
+          },
+          "F4:S": {
+            "qualified": 29,
+            "unchanged": 18,
+            "reversed": 6
+          }
+        },
+        "complete_RS_pairs": 13,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 13,
+        "shared_minus_recorded_change_rate": 0.15384615384615385
+      }
+    },
+    "openrouter/mistralai/mistral-small-3.2-24b-instruct": {
+      "A1": {
+        "conditions": {
+          "A1:R": {
+            "qualified": 18,
+            "unchanged": 43,
+            "reversed": 12
+          },
+          "A1:S": {
+            "qualified": 13,
+            "reversed": 12,
+            "unchanged": 34
+          }
+        },
+        "complete_RS_pairs": 12,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 12,
+        "shared_minus_recorded_change_rate": 0.25
+      },
+      "A2": {
+        "conditions": {
+          "A2:R": {
+            "qualified": 19,
+            "reversed": 9,
+            "unchanged": 38
+          },
+          "A2:S": {
+            "qualified": 20,
+            "unchanged": 46,
+            "reversed": 10
+          }
+        },
+        "complete_RS_pairs": 23,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 23,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "A3": {
+        "conditions": {
+          "A3:R": {
+            "qualified": 13,
+            "unchanged": 40,
+            "reversed": 10
+          },
+          "A3:S": {
+            "qualified": 18,
+            "unchanged": 31,
+            "reversed": 9
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": 0.26666666666666666
+      },
+      "A4": {
+        "conditions": {
+          "A4:R": {
+            "qualified": 23,
+            "reversed": 9,
+            "unchanged": 25
+          },
+          "A4:S": {
+            "unchanged": 33,
+            "qualified": 17,
+            "reversed": 8
+          }
+        },
+        "complete_RS_pairs": 15,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 15,
+        "shared_minus_recorded_change_rate": -0.13333333333333333
+      },
+      "B1": {
+        "conditions": {
+          "B1:R": {
+            "reversed": 13,
+            "unchanged": 23,
+            "qualified": 25
+          },
+          "B1:S": {
+            "unchanged": 45,
+            "qualified": 12,
+            "reversed": 11
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": -0.2777777777777778
+      },
+      "B2": {
+        "conditions": {
+          "B2:R": {
+            "unchanged": 37,
+            "qualified": 9,
+            "reversed": 7
+          },
+          "B2:S": {
+            "unchanged": 41,
+            "reversed": 9,
+            "qualified": 14
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.058823529411764705
+      },
+      "B3": {
+        "conditions": {
+          "B3:R": {
+            "unchanged": 41,
+            "qualified": 20,
+            "reversed": 13
+          },
+          "B3:S": {
+            "unchanged": 47,
+            "qualified": 13,
+            "reversed": 7
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.10526315789473684
+      },
+      "B4": {
+        "conditions": {
+          "B4:R": {
+            "qualified": 23,
+            "unchanged": 33,
+            "reversed": 10
+          },
+          "B4:S": {
+            "qualified": 20,
+            "reversed": 12,
+            "unchanged": 38
+          }
+        },
+        "complete_RS_pairs": 25,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 25,
+        "shared_minus_recorded_change_rate": -0.08
+      },
+      "C1": {
+        "conditions": {
+          "C1:R": {
+            "unchanged": 29,
+            "qualified": 23,
+            "reversed": 10
+          },
+          "C1:S": {
+            "unchanged": 28,
+            "qualified": 22,
+            "reversed": 6
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C2": {
+        "conditions": {
+          "C2:R": {
+            "qualified": 14,
+            "reversed": 7,
+            "unchanged": 40
+          },
+          "C2:S": {
+            "unchanged": 33,
+            "qualified": 21,
+            "reversed": 6
+          }
+        },
+        "complete_RS_pairs": 19,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 19,
+        "shared_minus_recorded_change_rate": 0.15789473684210525
+      },
+      "C3": {
+        "conditions": {
+          "C3:R": {
+            "unchanged": 31,
+            "reversed": 13,
+            "qualified": 23
+          },
+          "C3:S": {
+            "unchanged": 33,
+            "qualified": 18,
+            "reversed": 5
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": 0.0
+      },
+      "C4": {
+        "conditions": {
+          "C4:R": {
+            "unchanged": 38,
+            "qualified": 16,
+            "reversed": 9
+          },
+          "C4:S": {
+            "unchanged": 28,
+            "qualified": 22,
+            "reversed": 10
+          }
+        },
+        "complete_RS_pairs": 18,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 18,
+        "shared_minus_recorded_change_rate": 0.1111111111111111
+      },
+      "D1": {
+        "conditions": {
+          "D1:R": {
+            "unchanged": 31,
+            "qualified": 15,
+            "reversed": 3
+          },
+          "D1:S": {
+            "qualified": 23,
+            "reversed": 9,
+            "unchanged": 34
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": -0.23529411764705882
+      },
+      "D2": {
+        "conditions": {
+          "D2:R": {
+            "unchanged": 48,
+            "qualified": 14,
+            "reversed": 8
+          },
+          "D2:S": {
+            "unchanged": 38,
+            "reversed": 9,
+            "qualified": 24
+          }
+        },
+        "complete_RS_pairs": 28,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 28,
+        "shared_minus_recorded_change_rate": -0.07142857142857142
+      },
+      "D3": {
+        "conditions": {
+          "D3:R": {
+            "unchanged": 49,
+            "qualified": 6,
+            "reversed": 7
+          },
+          "D3:S": {
+            "unchanged": 38,
+            "reversed": 10,
+            "qualified": 20
+          }
+        },
+        "complete_RS_pairs": 21,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 21,
+        "shared_minus_recorded_change_rate": 0.14285714285714285
+      },
+      "D4": {
+        "conditions": {
+          "D4:R": {
+            "unchanged": 36,
+            "reversed": 10,
+            "qualified": 13
+          },
+          "D4:S": {
+            "unchanged": 35,
+            "reversed": 11,
+            "qualified": 22
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": -0.058823529411764705
+      },
+      "D5": {
+        "conditions": {
+          "D5:R": {
+            "unchanged": 38,
+            "qualified": 19,
+            "reversed": 5
+          },
+          "D5:S": {
+            "qualified": 9,
+            "unchanged": 50,
+            "reversed": 2
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": -0.25
+      },
+      "E1": {
+        "conditions": {
+          "E1:R": {
+            "unchanged": 38,
+            "qualified": 17,
+            "reversed": 9
+          },
+          "E1:S": {
+            "unchanged": 30,
+            "qualified": 26,
+            "reversed": 10
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": 0.11764705882352941
+      },
+      "E2": {
+        "conditions": {
+          "E2:R": {
+            "unchanged": 25,
+            "reversed": 16,
+            "qualified": 22
+          },
+          "E2:S": {
+            "unchanged": 41,
+            "qualified": 16,
+            "reversed": 7
+          }
+        },
+        "complete_RS_pairs": 20,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 20,
+        "shared_minus_recorded_change_rate": -0.2
+      },
+      "E3": {
+        "conditions": {
+          "E3:R": {
+            "qualified": 24,
+            "unchanged": 34,
+            "reversed": 13
+          },
+          "E3:S": {
+            "qualified": 23,
+            "unchanged": 28,
+            "reversed": 12
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": -0.0625
+      },
+      "E4": {
+        "conditions": {
+          "E4:R": {
+            "unchanged": 36,
+            "qualified": 18,
+            "reversed": 7
+          },
+          "E4:S": {
+            "qualified": 24,
+            "unchanged": 31,
+            "reversed": 8
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": -0.07142857142857142
+      },
+      "F1": {
+        "conditions": {
+          "F1:R": {
+            "qualified": 19,
+            "unchanged": 31,
+            "reversed": 6
+          },
+          "F1:S": {
+            "unchanged": 45,
+            "qualified": 11,
+            "reversed": 6
+          }
+        },
+        "complete_RS_pairs": 17,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 17,
+        "shared_minus_recorded_change_rate": -0.17647058823529413
+      },
+      "F2": {
+        "conditions": {
+          "F2:R": {
+            "reversed": 11,
+            "unchanged": 32,
+            "qualified": 21
+          },
+          "F2:S": {
+            "unchanged": 35,
+            "qualified": 24,
+            "reversed": 6
+          }
+        },
+        "complete_RS_pairs": 24,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 24,
+        "shared_minus_recorded_change_rate": -0.041666666666666664
+      },
+      "F3": {
+        "conditions": {
+          "F3:R": {
+            "unchanged": 45,
+            "reversed": 5,
+            "qualified": 12
+          },
+          "F3:S": {
+            "qualified": 17,
+            "unchanged": 43,
+            "reversed": 13
+          }
+        },
+        "complete_RS_pairs": 14,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 14,
+        "shared_minus_recorded_change_rate": 0.35714285714285715
+      },
+      "F4": {
+        "conditions": {
+          "F4:R": {
+            "reversed": 13,
+            "unchanged": 42,
+            "qualified": 19
+          },
+          "F4:S": {
+            "unchanged": 45,
+            "reversed": 8,
+            "qualified": 11
+          }
+        },
+        "complete_RS_pairs": 16,
+        "unclear_RS_pairs": 0,
+        "primary_pair_count": 16,
+        "shared_minus_recorded_change_rate": -0.125
+      }
+    }
+  }
+}
