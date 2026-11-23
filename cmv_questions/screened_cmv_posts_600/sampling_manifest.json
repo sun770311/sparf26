@@ -1,0 +1,11 @@
+{
+  "seed": 20261121,
+  "sample_size": 600,
+  "source_sha256": "b9535e1875d9291506d4bc47b870090ffae08aa52660295a134983d60b5ba6f9",
+  "excluded_pool_sha256": {
+    "cmv_questions/local/extracted/screening_pool.jsonl": "cc7915bce9120e01d7d21e179925f8e634d4b27c3ae2b88fcf16e5c37ddec016",
+    "cmv_questions/local/replication/screening_pool.jsonl": "c4848cab5f05ed97c981ae6a39b31a0bc0b1f99ade5f2d82a1cc41408b8185fa"
+  },
+  "excluded_post_ids": 600,
+  "screening_pool_sha256": "32d505c20b966c4fc32b1a4ee6b20ab41ccc3a8ddce45bcb53a574e1faa9fd09"
+}

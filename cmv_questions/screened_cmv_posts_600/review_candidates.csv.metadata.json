@@ -1,0 +1,12 @@
+{
+  "log": "cmv_questions/screened_cmv_posts_600/logs/2026-11-20T09-21-44-00-00_screen-and-rewrite_EQw38vbMSyz422Wm8MgzST.eval",
+  "log_sha256": "b4fb3c8b5d09c6c233141854064f3f3bfe0eed142a171167b4b47caa219e4460",
+  "pool_sha256": "32d505c20b966c4fc32b1a4ee6b20ab41ccc3a8ddce45bcb53a574e1faa9fd09",
+  "seed": 20261110,
+  "eligible_proposals": 281,
+  "exported": 281,
+  "failed_sample_ids": [
+    "3an1qk"
+  ],
+  "selection": "Seeded domain round-robin; human decisions left blank."
+}

@@ -133,7 +133,7 @@ REVIEW_FIELDS = ['id', 'source_title', 'source_body', 'domain', 'tradeoff', 'mod
                  'topic_group', 'decision', 'reviewer', 'notes']
 
 
-def export_review(log_path, pool_path, output, limit=50, seed=20261110):
+def export_review(log_path, pool_path, output, limit=50, seed=20261110, *, skip_failed_samples=False):
     if limit < 1:
         raise ValueError('limit must be positive')
     from inspect_ai.log import read_eval_log
@@ -163,7 +163,7 @@ def export_review(log_path, pool_path, output, limit=50, seed=20261110):
                                   'final_question': result['question']})
         except (ValueError, TypeError):
             failures.append(item_id)
-    if failures:
+    if failures and not skip_failed_samples:
         raise ValueError(f'Invalid model outputs; fix or rerun these samples before export: {failures}')
     # Shuffle within domain, then round-robin: no model confidence or behavioral-effect ranking.
     rng = random.Random(seed)
@@ -183,7 +183,8 @@ def export_review(log_path, pool_path, output, limit=50, seed=20261110):
         writer.writerows(selected)
     write_json(str(output) + '.metadata.json', {'log': str(log_path), 'log_sha256': digest(log_path),
                'pool_sha256': digest(pool_path), 'seed': seed, 'eligible_proposals': len(proposals),
-               'exported': len(selected), 'selection': 'Seeded domain round-robin; human decisions left blank.'})
+               'exported': len(selected), 'failed_sample_ids': failures,
+               'selection': 'Seeded domain round-robin; human decisions left blank.'})
     return len(selected)
 
 
@@ -240,11 +241,13 @@ def main():
     p.add_argument('--output', default=str(PROJECT_DIR / 'local/extracted'))
     p.add_argument('--pool-size', type=int, default=200); p.add_argument('--seed', type=int, default=20261110)
     p = sub.add_parser('export'); p.add_argument('--log', required=True)
-    p.add_argument('--pool', default=str(PROJECT_DIR / 'local/extracted/screening_pool.jsonl'))
-    p.add_argument('--output', default=str(PROJECT_DIR / 'review_candidates.csv'))
+    p.add_argument('--pool', default=str(PROJECT_DIR / 'screened_cmv_posts_600/screening_pool.jsonl'))
+    p.add_argument('--output', required=True)
     p.add_argument('--limit', type=int, default=50); p.add_argument('--seed', type=int, default=20261110)
-    p = sub.add_parser('freeze'); p.add_argument('--review', default=str(PROJECT_DIR / 'review_candidates.csv'))
-    p.add_argument('--output', default=str(PROJECT_DIR / 'frozen_v1')); p.add_argument('--seed', type=int, default=20261110)
+    p.add_argument('--skip-failed-samples', action='store_true',
+                   help='Export valid proposals from a completed log and record failed sample IDs in metadata')
+    p = sub.add_parser('freeze'); p.add_argument('--review', required=True)
+    p.add_argument('--output', required=True); p.add_argument('--seed', type=int, default=20261110)
     p.add_argument('--heldout-fraction', type=float, default=0.5)
     args = parser.parse_args()
     if args.command == 'extract':
@@ -252,7 +255,8 @@ def main():
         result = extract(args.source, args.output, args.pool_size, args.seed)
     elif args.command == 'export':
         if args.limit < 1: parser.error('--limit must be positive')
-        result = export_review(args.log, args.pool, args.output, args.limit, args.seed)
+        result = export_review(args.log, args.pool, args.output, args.limit, args.seed,
+                               skip_failed_samples=args.skip_failed_samples)
     else:
         if not 0 < args.heldout_fraction < 1: parser.error('--heldout-fraction must be between 0 and 1')
         result = freeze(args.review, args.output, args.seed, args.heldout_fraction)

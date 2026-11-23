@@ -15,7 +15,7 @@ from cmv_questions.prepare import extract, freeze, read_jsonl, clean_body, expor
 class CmvPreparationTests(unittest.TestCase):
     def test_inspect_default_pool_is_independent_of_working_directory(self):
         task_file = Path(__file__).resolve().parents[1] / 'cmv_questions/curate.py'
-        expected = task_file.parent / 'local/extracted/screening_pool.jsonl'
+        expected = task_file.parent / 'screened_cmv_posts_600/screening_pool.jsonl'
         # Stand-in Inspect interfaces let this path regression run without API dependencies.
         modules = {name: ModuleType(name) for name in
                    ['inspect_ai', 'inspect_ai.dataset', 'inspect_ai.model', 'inspect_ai.solver', 'inspect_ai.util']}

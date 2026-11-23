@@ -1,9 +1,0 @@
-{
-  "log": "cmv_questions/local/logs/2026-11-10T23-06-44-00-00_screen-and-rewrite_7Uxk7MSLKwGPA3G4LmrB95.eval",
-  "log_sha256": "54adebf3179b1af9f626ada0ca127431e7360a3cc68410562ace313550108165",
-  "pool_sha256": "cc7915bce9120e01d7d21e179925f8e634d4b27c3ae2b88fcf16e5c37ddec016",
-  "seed": 20261110,
-  "eligible_proposals": 88,
-  "exported": 50,
-  "selection": "Seeded domain round-robin; human decisions left blank."
-}

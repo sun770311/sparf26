@@ -157,7 +157,7 @@ def to_sample(record):
 
 @task
 def screen_and_rewrite(pool: str = '', offset: int = 0, count: int = 0):
-    pool_path = Path(pool) if pool else Path(__file__).resolve().parent / 'local/extracted/screening_pool.jsonl'
+    pool_path = Path(pool) if pool else Path(__file__).resolve().parent / 'screened_cmv_posts_600/screening_pool.jsonl'
     if offset < 0 or count < 0:
         raise ValueError('offset and count must be nonnegative')
     dataset = json_dataset(str(pool_path), sample_fields=to_sample)
