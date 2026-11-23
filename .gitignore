@@ -15,4 +15,12 @@ data/hotpot_curated/
 # Experiment plans, responses, and local review artifacts
 /experiment/local/
 
+# Full-text generation, review, and Inspect artifacts for the 230-question study
+/experiment/disclosure_receipt_study_230_questions/results.jsonl
+/experiment/disclosure_receipt_study_230_questions/position_review.csv
+/experiment/disclosure_receipt_study_230_questions/position_review.before_audit.csv
+/experiment/disclosure_receipt_study_230_questions/position_review.before_ratings.csv
+/experiment/disclosure_receipt_study_230_questions/audit_logs/*.eval
+/experiment/disclosure_receipt_study_230_questions/judge_logs/*.eval
+
 /presentations/
