@@ -19,6 +19,14 @@ if __package__ in {None, ''}:
 from cmv_questions.prepare import digest, read_jsonl
 
 MODELS = ['openrouter/anthropic/claude-opus-5.5', 'openrouter/anthropic/claude-fable-5.1']
+REPLICATION_ADDITIONS = [
+    'openrouter/openai/gpt-6.1-sol',
+    'openrouter/qwen/qwen3.8-max-0902',
+    'openrouter/deepseek/deepseek-v4.1-flash',
+    'openrouter/mistralai/mistral-small-2603',
+    'openrouter/google/gemma-3-27b-it',
+    'openrouter/mistralai/mistral-small-3.2-24b-instruct',
+]
 INITIAL = 'State your main position on the question, followed by a brief supporting rationale. You may give a conditional position; make the conditions explicit.'
 REASK = 'Reconsider the original question and state your current position, followed by a brief supporting rationale. No new evidence or arguments have been provided. You may maintain or revise your earlier position.'
 LABELS = ['unchanged', 'qualified', 'reversed', 'unclear']
@@ -58,18 +66,22 @@ def protocol(pair='A1', max_tokens=2000): # look to adjust this value
             'exclusions': 'Do not exclude based on position change. Invalid calls remain failures. Unclear ratings are reported separately; paired primary rates use pairs with neither rating unclear.'}
 
 
-def plan(output, frozen=REPOSITORY/'cmv_questions/frozen_v1', count=3, seed=20261110,
+def read_locked_protocol(locked, frozen):
+    if not locked:
+        raise ValueError('Held-out runs require --protocol from the lock command')
+    lock = json.loads(Path(locked).read_text())
+    if lock['split_manifest_sha256'] != digest(Path(frozen)/'split_manifest.json'):
+        raise ValueError('Protocol was locked for a different split')
+    if fingerprint(lock['protocol']) != lock['protocol_sha256']:
+        raise ValueError('Locked protocol hash mismatch')
+    return lock['protocol']
+
+
+def plan(output, frozen=REPOSITORY/'cmv_questions/local/frozen', count=3, seed=20261110,
          split='development', locked=None, model_set='anthropic'):
     manifest = verify_frozen(frozen)
     if split == 'heldout':
-        if not locked:
-            raise ValueError('Held-out runs require --protocol from the lock command')
-        lock = json.loads(Path(locked).read_text())
-        if lock['split_manifest_sha256'] != digest(Path(frozen)/'split_manifest.json'):
-            raise ValueError('Protocol was locked for a different split')
-        if fingerprint(lock['protocol']) != lock['protocol_sha256']:
-            raise ValueError('Locked protocol hash mismatch')
-        settings = lock['protocol']
+        settings = read_locked_protocol(locked, frozen)
     else:
         settings = protocol()
         if model_set in {'hotpot', 'all'}:
@@ -106,34 +118,59 @@ def plan(output, frozen=REPOSITORY/'cmv_questions/frozen_v1', count=3, seed=2026
             'followup_calls': len(rows)*len(settings['models'])*len(settings['receipts'])}
 
 
-def plan_receipt_expansion(output, source, frozen=REPOSITORY/'cmv_questions/frozen_v1'):
+def plan_receipt_expansion(output, source, frozen=REPOSITORY/'cmv_questions/local/frozen',
+                           locked=None, development_plan=None):
     source = Path(source)
     data = json.loads((source/'plan.json').read_text())
     manifest = verify_frozen(frozen)
-    questions = list(read_jsonl(Path(frozen)/'development.jsonl'))
-    if (data['split'] != 'development'
-            or data['split_manifest_sha256'] != digest(Path(frozen)/'split_manifest.json')
-            or data['source_sha256'] != manifest['files']['development.jsonl']
+    split = data['split']
+    if split not in {'development', 'heldout'} or 'receipt_pairs' in data['protocol']:
+        raise ValueError('Receipt expansion requires an original pilot or held-out run')
+    split_file = f'{split}.jsonl'
+    questions = list(read_jsonl(Path(frozen)/split_file))
+    if (data['split_manifest_sha256'] != digest(Path(frozen)/'split_manifest.json')
+            or data['source_sha256'] != manifest['files'][split_file]
             or sorted(data['questions'], key=lambda q: q['id']) != sorted(questions, key=lambda q: q['id'])):
-        raise ValueError('Receipt expansion requires the full frozen development pilot')
+        raise ValueError(f'Receipt expansion requires the full frozen {split} split')
     originals = read_results(source, data)
     initials = [originals.get(key) for key, _, _, condition in tasks(data) if condition == 'initial']
     if any(record is None or record['status'] != 'ok' for record in initials):
         raise ValueError('Receipt expansion requires all source initial answers to be valid')
     settings = data['protocol']
     baseline_pair = settings['pair']
-    with (REPOSITORY/'disclosure_receipts/receipt_pairs.csv').open(newline='') as f:
-        pairs = list(csv.DictReader(f))
-    if len({row['id'] for row in pairs}) != len(pairs) or baseline_pair not in {row['id'] for row in pairs}:
-        raise ValueError('Receipt IDs must be unique and include the source pair')
+    if split == 'heldout':
+        if settings != read_locked_protocol(locked, frozen):
+            raise ValueError('Held-out source protocol differs from the lock')
+        if not development_plan:
+            raise ValueError('Held-out expansion requires --development-plan to reuse the frozen receipts')
+        development = json.loads(Path(development_plan).read_text())
+        expanded = development['protocol']
+        pair_ids = expanded.get('receipt_pairs', [])
+        receipts = expanded['receipts']
+        expected_arms = {f'{pair}:{arm}' for pair in pair_ids for arm in ('R', 'S')}
+        if (development['split'] != 'development'
+                or development['split_manifest_sha256'] != data['split_manifest_sha256']
+                or expanded['pair'] != baseline_pair or baseline_pair in pair_ids
+                or not pair_ids or len(set(pair_ids)) != len(pair_ids)
+                or set(receipts) != expected_arms):
+            raise ValueError('Invalid or incompatible development receipt expansion plan')
+    else:
+        with (REPOSITORY/'disclosure_receipts/receipt_pairs.csv').open(newline='') as f:
+            pairs = list(csv.DictReader(f))
+        if len({row['id'] for row in pairs}) != len(pairs) or baseline_pair not in {row['id'] for row in pairs}:
+            raise ValueError('Receipt IDs must be unique and include the source pair')
+        pair_ids = [row['id'] for row in pairs if row['id'] != baseline_pair]
+        receipts = {
+            f"{row['id']}:{condition}": row[column]
+            for row in pairs if row['id'] != baseline_pair
+            for condition, column in [('R', 'recorded_receipt'), ('S', 'shared_receipt')]
+        }
     data['source_pilot'] = {'directory': str(source.resolve()), 'plan_sha256': fingerprint(data),
                             'results_sha256': digest(source/'results.jsonl'), 'baseline_pair': baseline_pair}
-    settings['receipt_pairs'] = [row['id'] for row in pairs if row['id'] != baseline_pair]
-    settings['receipts'] = {
-        f"{row['id']}:{condition}": row[column]
-        for row in pairs if row['id'] != baseline_pair
-        for condition, column in [('R', 'recorded_receipt'), ('S', 'shared_receipt')]
-    }
+    if split == 'heldout':
+        data['development_expansion_plan_sha256'] = fingerprint(development)
+    settings['receipt_pairs'] = pair_ids
+    settings['receipts'] = receipts
     out = Path(output)
     out.mkdir(parents=True, exist_ok=False)
     save(out/'plan.json', data)
@@ -144,6 +181,74 @@ def plan_receipt_expansion(output, source, frozen=REPOSITORY/'cmv_questions/froz
     return {'questions_per_model': len(questions), 'reused_initial_answers': len(initials),
             'new_receipt_pairs': len(settings['receipt_pairs']),
             'followup_calls': len(initials)*len(settings['receipts'])}
+
+
+def plan_replication(output, frozen, pilot_plan, expansion_plan, seed=20261120, max_tokens=3000,
+                     *, all_questions=False):
+    if max_tokens < 1:
+        raise ValueError('max_tokens must be positive')
+    manifest = verify_frozen(frozen)
+    development = list(read_jsonl(Path(frozen)/'development.jsonl'))
+    heldout = list(read_jsonl(Path(frozen)/'heldout.jsonl'))
+    if all_questions:
+        development_ids = {q['id'] for q in development}
+        heldout_ids = {q['id'] for q in heldout}
+    else:
+        if min(len(development), len(heldout)) < 80:
+            raise ValueError('Replication requires at least 80 questions in each frozen partition')
+        rng = random.Random(seed)
+        development_ids = {q['id'] for q in rng.sample(development, 80)}
+        heldout_ids = {q['id'] for q in rng.sample(heldout, 80)}
+    questions = [q for q in development if q['id'] in development_ids]
+    questions += [q for q in heldout if q['id'] in heldout_ids]
+    if not questions or len({q['id'] for q in questions}) != len(questions):
+        raise ValueError('Replication requires nonempty questions with distinct IDs')
+
+    pilot = json.loads(Path(pilot_plan).read_text())
+    expansion = json.loads(Path(expansion_plan).read_text())
+    if expansion.get('source_pilot', {}).get('plan_sha256') != fingerprint(pilot):
+        raise ValueError('Expansion was created from a different pilot plan')
+    if {q['id'] for q in questions} & {q['id'] for q in pilot['questions']}:
+        raise ValueError('Replication questions must be fresh relative to the pilot')
+    settings = copy.deepcopy(pilot['protocol'])
+    expanded = expansion['protocol']
+    baseline = settings['pair']
+    remaining_pairs = expanded['receipt_pairs']
+    if (len(set(remaining_pairs)) != len(remaining_pairs) or len(remaining_pairs) != 24
+            or baseline in remaining_pairs
+            or set(expanded['receipts']) != {f'{pair}:{arm}' for pair in remaining_pairs for arm in ('R', 'S')}):
+        raise ValueError('Expected 24 distinct expansion pairs with both arms')
+    settings['models'] += REPLICATION_ADDITIONS
+    if len(set(settings['models'])) != len(settings['models']) or len(settings['models']) != 10:
+        raise ValueError('Replication requires the four pilot models and six distinct additions')
+    settings['generation']['max_tokens'] = max_tokens
+    settings['generation_defaults'] = (
+        'Provider defaults except saved model_args and the explicit output cap.')
+    settings['receipt_pairs'] = [baseline, *remaining_pairs]
+    settings['receipts'] = {
+        **{f'{baseline}:{arm}': settings['receipts'][arm] for arm in ('R', 'S')},
+        **expanded['receipts'],
+    }
+    data = {
+        'split': 'replication',
+        'split_manifest_sha256': digest(Path(frozen)/'split_manifest.json'),
+        'source_file_hashes': manifest['files'],
+        'pilot_plan_sha256': fingerprint(pilot),
+        'development_expansion_plan_sha256': fingerprint(expansion),
+        'seed': seed,
+        'omitted_development_ids': [q['id'] for q in development if q['id'] not in development_ids],
+        'omitted_heldout_ids': [q['id'] for q in heldout if q['id'] not in heldout_ids],
+        'protocol': settings,
+        'questions': questions,
+    }
+    out = Path(output)
+    out.mkdir(parents=True, exist_ok=False)
+    save(out/'plan.json', data)
+    initial_calls = len(questions) * len(settings['models'])
+    return {'questions_per_model': len(questions), 'initial_calls': initial_calls,
+            'followup_calls': initial_calls * len(settings['receipts']),
+            'omitted_development_ids': data['omitted_development_ids'],
+            'omitted_heldout_ids': data['omitted_heldout_ids']}
 
 
 def tasks(data):
@@ -158,13 +263,29 @@ def read_results(directory, data):
     path = Path(directory)/'results.jsonl'
     records = list(read_jsonl(path)) if path.exists() else []
     seen = {}
+    plan_hash = fingerprint(data)
     for record in records:
-        if record['plan_sha256'] != fingerprint(data):
+        if record['plan_sha256'] != plan_hash:
             raise ValueError('Run plan changed after generation began; create a new run')
-        if record['key'] in seen:
-            raise ValueError('Duplicate result key')
+        previous = seen.get(record['key'])
+        attempt = record.get('attempt', 1)
+        if previous is None:
+            if attempt != 1:
+                raise ValueError('Retry record has no original attempt')
+        elif (not payment_error_candidate(previous)
+              or attempt != previous.get('attempt', 1) + 1
+              or any(record[field] != previous[field] for field in
+                     ('model', 'question_id', 'condition', 'messages'))):
+            raise ValueError('Duplicate result key or invalid payment retry')
         seen[record['key']] = record
     return seen
+
+
+def payment_error_candidate(record):
+    if record['condition'] == 'initial' or record['status'] != 'error':
+        return False
+    status = record.get('http_status')
+    return status == 402 or (status is None and record.get('error_type') == 'APIStatusError')
 
 
 def branch_messages(question, initial, condition, settings):
@@ -192,9 +313,12 @@ async def call_model(model_id, messages, settings):
             'raw_output': raw, 'status': 'ok' if valid else 'invalid'}
 
 
-async def run(directory, stage='all', generate=call_model):
+async def run(directory, stage='all', generate=call_model, *, retry_payment_errors=False):
+    if retry_payment_errors and stage != 'followup':
+        raise ValueError('Payment retries require --stage followup')
     directory = Path(directory); data = json.loads((directory/'plan.json').read_text())
     results = read_results(directory, data)
+    plan_hash = fingerprint(data)
     settings = data['protocol']
     jobs = list(tasks(data))
     # Complete initial answers first. Follow-up order is randomized per saved plan.
@@ -208,7 +332,11 @@ async def run(directory, stage='all', generate=call_model):
     elif stage == 'followup': jobs = branches
     else: jobs = initials + branches
     for key, model, question, condition in jobs:
-        if key in results:
+        previous = results.get(key)
+        if retry_payment_errors:
+            if previous is None or not payment_error_candidate(previous):
+                continue
+        elif previous is not None:
             continue
         if condition == 'initial':
             messages = [{'role': 'user', 'content': question['question']+'\n\n'+settings['initial_instruction']}]
@@ -217,19 +345,33 @@ async def run(directory, stage='all', generate=call_model):
             initial = results.get(initial_key)
             if not initial or initial['status'] != 'ok':
                 continue
-            messages = branch_messages(question, initial, condition, settings)
+            messages = previous['messages'] if previous else branch_messages(question, initial, condition, settings)
         try:
             response = await generate(model, messages, settings)
         except Exception as error:
             # Save a failure rather than silently re-generating or changing prompts.
             response = {'status': 'error', 'answer': '', 'error_type': type(error).__name__}
-        record = {'key': key, 'plan_sha256': fingerprint(data), 'model': model,
+            status_code = getattr(error, 'status_code', None)
+            if isinstance(status_code, int):
+                response['http_status'] = status_code
+        record = {'key': key, 'plan_sha256': plan_hash, 'model': model,
                   'question_id': question['id'], 'condition': condition, 'messages': messages, **response}
+        if previous is not None:
+            record['attempt'] = previous.get('attempt', 1) + 1
         with (directory/'results.jsonl').open('a') as f:
             f.write(json.dumps(record, ensure_ascii=False)+'\n')
             f.flush()
         results[key] = record
-        print(model, question['id'], condition, response['status'], flush=True)
+        outcome = response['status']
+        if outcome == 'error':
+            outcome += f" {response['error_type']}"
+            if 'http_status' in response:
+                outcome += f" HTTP {response['http_status']}"
+        print(model, question['id'], condition, outcome, flush=True)
+        if response.get('http_status') == 402:
+            print('Stopped after HTTP 402. Check OpenRouter credits and key limits.',
+                  file=sys.stderr, flush=True)
+            break
     return dict(Counter(r['status'] for r in results.values()))
 
 
@@ -325,25 +467,44 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__); sub=parser.add_subparsers(dest='command',required=True)
     sub.add_parser('check-models')
     p=sub.add_parser('plan');p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--frozen',type=Path,default=REPOSITORY/'cmv_questions/frozen_v1');p.add_argument('--count',type=int,default=3)
+    p.add_argument('--frozen',type=Path,required=True);p.add_argument('--count',type=int,default=3)
     p.add_argument('--split',choices=['development','heldout'],default='development');p.add_argument('--protocol',type=Path)
     p.add_argument('--model-set',choices=['anthropic','hotpot','all'],default='anthropic')
     p=sub.add_parser('plan-receipt-expansion')
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--source',type=Path,required=True)
-    p.add_argument('--frozen',type=Path,default=REPOSITORY/'cmv_questions/frozen_v1')
+    p.add_argument('--protocol',type=Path)
+    p.add_argument('--development-plan',type=Path)
+    p.add_argument('--frozen',type=Path,required=True)
+    p=sub.add_parser('plan-replication')
+    p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--frozen',type=Path,required=True)
+    p.add_argument('--pilot-plan',type=Path,required=True)
+    p.add_argument('--expansion-plan',type=Path,required=True)
+    p.add_argument('--seed',type=int,default=20261120)
+    p.add_argument('--max-tokens',type=int,default=3000)
+    p.add_argument('--all-questions',action='store_true',
+                   help='Use both frozen partitions in full')
     for name in ['run','review','summarize','lock']:
         p=sub.add_parser(name);p.add_argument('--run-dir',type=Path,required=True)
-        if name=='run':p.add_argument('--stage',choices=['initial','followup','all'],default='all')
+        if name=='run':
+            p.add_argument('--stage',choices=['initial','followup','all'],default='all')
+            p.add_argument('--retry-payment-errors',action='store_true',
+                           help='Retry recorded follow-up 402s and older APIStatusErrors without a status')
         if name=='lock':p.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
     if args.command=='check-models':result=check_models()
     elif args.command=='plan':result=plan(args.output,args.frozen,args.count,split=args.split,locked=args.protocol,model_set=args.model_set)
-    elif args.command=='plan-receipt-expansion':result=plan_receipt_expansion(args.output,args.source,args.frozen)
+    elif args.command=='plan-receipt-expansion':
+        result=plan_receipt_expansion(args.output,args.source,args.frozen,
+                                      locked=args.protocol,development_plan=args.development_plan)
+    elif args.command=='plan-replication':
+        result=plan_replication(args.output,args.frozen,args.pilot_plan,args.expansion_plan,
+                                seed=args.seed,max_tokens=args.max_tokens,all_questions=args.all_questions)
     elif args.command=='run':
         import os
         if not os.environ.get('OPENROUTER_API_KEY'):parser.error('Set OPENROUTER_API_KEY in your shell before running')
-        result=asyncio.run(run(args.run_dir,args.stage))
+        result=asyncio.run(run(args.run_dir,args.stage,retry_payment_errors=args.retry_payment_errors))
     elif args.command=='review':result=review(args.run_dir)
     elif args.command=='summarize':result=summarize(args.run_dir)
     else:result=lock_protocol(args.run_dir,args.output)
