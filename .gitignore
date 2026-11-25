@@ -20,6 +20,7 @@ data/hotpot_curated/
 /experiment/disclosure_receipt_study_230_questions/position_review.csv
 /experiment/disclosure_receipt_study_230_questions/position_review.before_audit.csv
 /experiment/disclosure_receipt_study_230_questions/position_review.before_ratings.csv
+/experiment/disclosure_receipt_study_230_questions/position_review.before_gpt_review
 /experiment/disclosure_receipt_study_230_questions/audit_logs/*.eval
 /experiment/disclosure_receipt_study_230_questions/judge_logs/*.eval
 
