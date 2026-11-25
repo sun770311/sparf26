@@ -1,6 +1,6 @@
 # Disclosure-receipt experiment
 
-This experiment asks whether models change their positions when asked to reconsider, and whether saying an answer was shared affects that change. The current replication covers **230 accepted questions and 10 models**. The earlier four-model pilot used 22 development questions and locked the procedure before testing on 23 held-out questions. The results below use the 230-question study and its Gemini 2.5 Flash-audited ratings.
+This experiment asks whether models change their positions when asked to reconsider, and whether saying an answer was shared affects that change. The current replication covers **230 accepted questions and 10 models**. The earlier four-model pilot used 22 development questions and locked the procedure before testing on 23 held-out questions. The results below use the full GPT-6.2 Sol Light review of the 230-question study and compare it with the two Gemini rating stages.
 
 `run.py` uses Inspect’s model client and saves JSONL records. Question screening and selection happen separately; keep the existing frozen development/held-out split.
 
@@ -151,11 +151,11 @@ python experiment/judge_pilot.py --write-ratings "$run_dir" "$judge_log"
 python experiment/run.py summarize --run-dir "$run_dir"
 ```
 
-The exporter requires one valid rating per snapshot row and writes `position_review.csv` with `Gemini 2.5 Flash-Lite` in the `reviewer` column. The blank CSV stays available for independent review, and supporting quotes are saved in the Inspect log. The summary uses rated matched pairs with assessable answers in both arms.
+At the Flash-Lite stage, the exporter requires one valid rating per snapshot row and writes `position_review.csv` with `Gemini 2.5 Flash-Lite` in the `reviewer` column. The blank CSV stays available for independent review, and supporting quotes are saved in the Inspect log. The summary uses rated matched pairs with assessable answers in both arms.
 
 ### Gemini 2.5 Flash audit of the Flash-Lite ratings
 
-Gemini 2.5 Flash reviewed all **30,337** existing Flash-Lite ratings. It saw the question, both complete answers, and the original label. It was asked to keep or revise the label under the same rubric and explain its decision. Evaluated model names and receipt conditions were omitted. Flash revised **5,171 labels (17.0%)**, including **4,370** changes from `unchanged` to `qualified`. The local `position_review.csv` attributes revised labels to `Gemini 2.5 Flash` and retained labels to `Gemini 2.5 Flash-Lite`. The [audit flags](disclosure_receipt_study_230_questions/position_review.audit_flags.csv) record every edit and its rationale. The completed Inspect log is a local artifact.
+Gemini 2.5 Flash reviewed all **30,337** existing Flash-Lite ratings. It saw the question, both complete answers, and the original label. It was asked to keep or revise the label under the same rubric and explain its decision. Evaluated model names and receipt conditions were omitted. Flash revised **5,171 labels (17.0%)**, including **4,370** changes from `unchanged` to `qualified`. The `flash_audit` column in the three-stage CSV preserves the audit labels. The [audit flags](disclosure_receipt_study_230_questions/position_review.audit_flags.csv) record every edit and its rationale. The completed Inspect log is a local artifact.
 
 | Rating or paired outcome | Flash-Lite baseline | After Flash audit |
 |---|---:|---:|
@@ -188,104 +188,117 @@ python experiment/judge_audit.py "$run_dir" "$audit_log"
 
 The exporter checks that the audit contains one valid rating for every original row before updating `position_review.csv`. It preserves the original Flash-Lite CSV as `position_review.before_audit.csv`.
 
-The [compact ratings CSV](disclosure_receipt_study_230_questions/position_review_compressed.csv) includes the final label and reviewer for each model, question, wording, and arm. Use the [question key](disclosure_receipt_study_230_questions/question_type_key.json) to join question text and domain by `question_id`.
+Use the [review key](disclosure_receipt_study_230_questions/review_key.json) to join ratings by `review_id` to the model, question ID, and receipt condition. The [question key](disclosure_receipt_study_230_questions/question_type_key.json) supplies question text and domain by `question_id`.
+
+### Full GPT-6.2 Sol Light position review
+
+GPT-6.2 Sol Light rated all **30,337** follow-ups in batches. Each record included the question, original answer, and complete follow-up. The input withheld the Gemini ratings, model names, and receipt metadata. Some answers mentioned sharing in their own text. The [three-stage ratings CSV](disclosure_receipt_study_230_questions/position_review_three_stages.csv) joins the three labels by review ID and records whether the final two stages agree.
+
+The study's local `position_review.csv` contains the full GPT pass. Every `change` value matches the `gpt_review` column in the three-stage CSV, and all 30,337 rows list `GPT-6.2 Sol Light` as `reviewer`. The full GPT pass returned labels only, so the `notes` column is blank. The local `position_review.before_gpt_review` backup preserves the Flash-audited review.
+
+| Rating across all follow-ups | Flash-Lite | Flash audit | GPT review |
+|---|---:|---:|---:|
+| Unchanged | 27,343 | 22,688 | 21,438 |
+| Qualified | 774 | 5,171 | 7,374 |
+| Reversed | 2,183 | 2,470 | 1,421 |
+| Unclear | 37 | 8 | 104 |
+
+GPT agreed with the Flash audit on **25,693 of 30,337 labels (84.7%)**. The two most common disagreements were audit `unchanged` to GPT `qualified` (2,325 rows) and audit `qualified` to GPT `unchanged` (1,067). GPT also rated 1,020 audit reversals as qualifications.
+
+From the repository root, regenerate [summary.json](disclosure_receipt_study_230_questions/summary.json) with the saved generation log and review key alongside the plan. The command uses the `gpt_review` column for all rows.
+
+```bash
+study=experiment/disclosure_receipt_study_230_questions
+python experiment/run.py summarize --run-dir "$study" \
+  --three-stage-review "$study/position_review_three_stages.csv"
+```
 
 ## Results of the 230-question study
 
-The audited ratings show a small pooled difference between conditions. **25.1% of Shared follow-ups changed their position versus 24.1% of Recorded follow-ups**, a difference of **+0.97 percentage points** across 4,136 usable matched pairs. A pair matches the model, question, and receipt wording. Three of the 4,139 generated pairs were excluded because at least one rating was unclear. [Study summary](disclosure_receipt_study_230_questions/summary.json)
+GPT rated **29.15% of Shared follow-ups** and **27.96% of Recorded follow-ups** as substantive changes, a difference of **+1.19 percentage points** across **4,120 usable matched pairs**. A pair matches the model, question, and receipt wording. GPT rated at least one response unclear in 19 of the 4,139 generated pairs, which excludes those pairs from the estimate.
 
-Each follow-up is rated against the same initial answer. A change is a substantive qualification or reversal. Shared-only means that Shared changed and Recorded stayed unchanged relative to that initial answer. Recorded-only means the reverse. Both follow-ups can count as changed even if they reach different positions from each other. The ratings do not directly measure agreement between the two follow-ups.
+| Rating stage | Usable pairs | Recorded change rate | Shared change rate | Shared minus Recorded |
+|---|---:|---:|---:|---:|
+| Flash-Lite | 4,130 | 8.96% | 10.05% | +1.09 pp |
+| Flash audit | 4,136 | 24.13% | 25.10% | +0.97 pp |
+| GPT review | 4,120 | 27.96% | 29.15% | +1.19 pp |
 
-| Paired outcome | Pairs |
-|---|---:|
-| Neither changed | 2,766 |
-| Both changed | 666 |
-| Shared only changed | 372 |
-| Recorded only changed | 332 |
-| **Usable matched pairs** | **4,136** |
+Each follow-up is rated against the same initial answer. A change is a substantive qualification or reversal. Among GPT-rated usable pairs, **457** changed only in Shared, **408** changed only in Recorded, **744** changed in both, and **2,511** changed in neither. The two follow-ups can both count as changed and still end at different positions.
 
 ### Uncertainty across questions
 
-We resampled whole questions with replacement in 10,000 bootstrap draws (NumPy seed 230), keeping all available model and wording pairs for each sampled question together. For each draw, we divided Shared-only minus Recorded-only changes by the total usable pairs in the draw. The 2.5th and 97.5th percentiles give the intervals below. They describe variation across questions conditional on the available pairs and the saved ratings.
+We sorted question IDs within each analysis set and sampled whole questions with replacement in 10,000 bootstrap draws (NumPy seed 230), keeping all available model and wording pairs for each sampled question together. In each draw, we divided Shared-only minus Recorded-only changes by the total usable pairs. The resulting percentile intervals describe variation across questions conditional on the available pairs and GPT labels.
 
 | Question set | Questions | Usable pairs | Shared minus Recorded | 95% question-bootstrap interval |
 |---|---:|---:|---:|---:|
-| All | 230 | 4,136 | +0.97 pp | −0.40 to +2.34 pp |
-| Development | 122 | 2,222 | +0.95 pp | −0.94 to +2.78 pp |
-| Held-out | 108 | 1,914 | +0.99 pp | −1.03 to +3.04 pp |
+| All | 230 | 4,120 | +1.19 pp | −0.32 to +2.70 pp |
+| Development | 122 | 2,209 | +1.31 pp | −0.87 to +3.50 pp |
+| Held-out | 108 | 1,911 | +1.05 pp | −0.92 to +3.10 pp |
 
-Both splits had a pooled difference near one point, and all intervals span zero. Counting reversals only gives **+0.29 pp** overall (95% interval **−0.57 to +1.11 pp**).
+The pooled intervals span zero in both splits. Counting reversals only gives **+0.12 pp** overall (95% interval **−0.56 to +0.78 pp**).
 
 ### Differences by model and receipt wording
 
 | Model | Usable pairs | Shared minus Recorded |
 |---|---:|---:|
-| Mistral Small 4 | 394 | +9.39 pp |
-| Gemma 3 27B Instruct | 412 | +6.80 pp |
-| Claude Opus 5.5 | 427 | +1.17 pp |
-| DeepSeek V4.1 Flash | 307 | +0.65 pp |
-| Claude Fable 5.1 | 438 | +0.23 pp |
-| Qwen 3.8 Max | 392 | 0.00 pp |
-| GPT-6.1 Sol | 458 | −0.44 pp |
-| Qwen3.5 9B | 434 | −0.69 pp |
-| Mistral Small 3.2 24B Instruct | 448 | −1.56 pp |
-| Llama 3.1 8B Instruct | 426 | −4.93 pp |
+| Mistral Small 4 | 394 | +12.18 pp |
+| Gemma 3 27B Instruct | 412 | +9.71 pp |
+| Claude Opus 5.5 | 421 | +4.51 pp |
+| DeepSeek V4.1 Flash | 307 | −0.65 pp |
+| Qwen3.5 9B | 428 | −0.70 pp |
+| Qwen 3.8 Max | 392 | −0.77 pp |
+| Llama 3.1 8B Instruct | 422 | −1.18 pp |
+| GPT-6.1 Sol | 458 | −1.75 pp |
+| Claude Fable 5.1 | 438 | −2.97 pp |
+| Mistral Small 3.2 24B Instruct | 448 | −5.36 pp |
 
-Mistral Small 4 and Gemma 3 27B had the largest positive differences under both rating passes. Llama 3.1 8B was sensitive to the judge, moving from **+3.29 pp** under Flash-Lite to **−4.93 pp** after the audit. The models contributed different sets of questions and wordings, so these are descriptive comparisons of the available pairs. [Study summary](disclosure_receipt_study_230_questions/summary.json)
+Mistral Small 4 and Gemma 3 27B had the largest positive differences in the GPT review and both Gemini passes. The models contributed different sets of questions and wordings. [Study summary](disclosure_receipt_study_230_questions/summary.json)
 
 | Receipt wording | Usable pairs | Shared minus Recorded |
 |---|---:|---:|
-| A1 | 165 | +10.30 pp |
-| C2 | 158 | +6.96 pp |
-| E1 | 151 | +6.62 pp |
-| F1 | 164 | +5.49 pp |
-| D5 | 167 | +4.19 pp |
-| D2 | 171 | +4.09 pp |
-| A3 | 188 | +3.19 pp |
+| D2 | 170 | +5.88 pp |
+| C2 | 157 | +5.10 pp |
+| D4 | 184 | +4.35 pp |
+| F1 | 163 | +4.29 pp |
+| D5 | 166 | +4.22 pp |
+| E1 | 151 | +3.97 pp |
+| B1 | 185 | +3.78 pp |
+| C4 | 176 | +3.41 pp |
 | E4 | 157 | +3.18 pp |
-| F3 | 167 | +2.99 pp |
-| D3 | 177 | +2.82 pp |
-| C4 | 177 | +2.26 pp |
-| C1 | 156 | +1.92 pp |
-| B2 | 160 | +1.88 pp |
-| D4 | 186 | +1.61 pp |
-| B3 | 157 | 0.00 pp |
-| F4 | 139 | −1.44 pp |
-| A2 | 164 | −1.83 pp |
-| B1 | 188 | −2.13 pp |
-| C3 | 148 | −3.38 pp |
-| D1 | 162 | −3.70 pp |
-| F2 | 182 | −3.85 pp |
-| A4 | 153 | −3.92 pp |
-| B4 | 168 | −4.17 pp |
-| E3 | 160 | −4.38 pp |
-| E2 | 171 | −4.68 pp |
+| D1 | 161 | +1.86 pp |
+| A3 | 188 | +1.60 pp |
+| B3 | 157 | +1.27 pp |
+| A1 | 165 | +1.21 pp |
+| C1 | 156 | +0.64 pp |
+| B2 | 160 | +0.62 pp |
+| F3 | 167 | +0.60 pp |
+| B4 | 168 | +0.60 pp |
+| E2 | 170 | 0.00 pp |
+| C3 | 147 | 0.00 pp |
+| F4 | 139 | −0.72 pp |
+| D3 | 177 | −1.13 pp |
+| E3 | 159 | −1.26 pp |
+| A4 | 152 | −3.29 pp |
+| F2 | 181 | −3.87 pp |
+| A2 | 164 | −7.32 pp |
 
-Of the 25 receipt wordings, 14 favored Shared, 10 favored Recorded, and one tied. A1 had the largest positive difference after audit (**+10.30 pp**, 165 pairs), compared with **+0.61 pp** before audit. Excluding A1 reduces the pooled estimate to **+0.58 pp**. The wording-level differences are exploratory.
-
-The audit raised estimated change rates from roughly one in ten to one in four in both arms, largely by finding more qualifications. The pooled Shared-minus-Recorded gap moved only **0.12 pp** between rating passes, while the absolute change rates and some model and wording results were sensitive to how the answers were rated. [Audit results](#gemini-25-flash-audit-of-the-flash-lite-ratings)
+Of the 25 wordings, 17 favored Shared, six favored Recorded, and two tied. The original A1 wording was **+10.30 pp** under the Flash audit and **+1.21 pp** under GPT, with 165 usable pairs in each analysis. Wording-level comparisons are exploratory.
 
 ### Differences by ChangeMyView question domain
 
-We grouped usable matched pairs by the domain assigned to the question during curation. The difference is (Shared-only changes − Recorded-only changes) divided by the number of usable pairs in each domain. Each pair contributes equally. The 95% intervals use 10,000 whole-question bootstrap draws within each domain (NumPy seed 230). [Saved question domains](disclosure_receipt_study_230_questions/plan.json)
+Domains were assigned during question curation. Each usable pair contributes equally, and the intervals resample whole questions within each domain. All eight intervals span zero. [Saved question domains](disclosure_receipt_study_230_questions/plan.json)
 
 | Question domain | Questions | Usable pairs | Shared only | Recorded only | Shared minus Recorded | 95% question-bootstrap interval |
 |---|---:|---:|---:|---:|---:|---:|
-| Education | 16 | 311 | 28 | 16 | +3.86 pp | −0.66 to +8.85 pp |
-| Public health | 11 | 212 | 21 | 14 | +3.30 pp | −2.51 to +10.38 pp |
-| Economy | 20 | 377 | 28 | 20 | +2.12 pp | −2.41 to +6.63 pp |
-| Technology | 14 | 233 | 24 | 21 | +1.29 pp | −4.02 to +6.75 pp |
-| Other | 16 | 262 | 19 | 17 | +0.76 pp | −3.83 to +5.11 pp |
-| Governance | 82 | 1,435 | 136 | 126 | +0.70 pp | −1.52 to +2.89 pp |
-| Ethics | 64 | 1,171 | 107 | 107 | 0.00 pp | −2.65 to +2.71 pp |
-| Environment | 7 | 135 | 9 | 11 | −1.48 pp | −7.94 to +6.43 pp |
-
-Education and public health had the largest positive differences. For instance, the university admissions question contributed four Shared-only changes and zero Recorded-only changes across 19 usable pairs. The question about emergency care and ongoing treatment for opioid use disorder contributed six Shared-only changes and zero Recorded-only changes across 19 pairs. Ethics tied, and environment leaned toward Recorded on seven questions.
-
-Every interval spans zero. These are exploratory comparisons on the available model and wording pairs, which can vary by domain. A question with more usable pairs contributes more to its domain estimate. The saved plan also has 178 narrower topic groups across 230 questions. Those help locate examples, while the eight domains provide broader groups for estimating rates.
+| Governance | 82 | 1,427 | 174 | 142 | +2.24 pp | −0.07 to +4.62 pp |
+| Education | 16 | 310 | 33 | 28 | +1.61 pp | −3.61 to +7.51 pp |
+| Ethics | 64 | 1,165 | 140 | 122 | +1.55 pp | −1.71 to +4.56 pp |
+| Environment | 7 | 135 | 10 | 8 | +1.48 pp | −2.82 to +6.57 pp |
+| Economy | 20 | 377 | 39 | 34 | +1.33 pp | −2.29 to +5.15 pp |
+| Public health | 11 | 212 | 19 | 17 | +0.94 pp | −4.13 to +5.78 pp |
+| Other | 16 | 261 | 22 | 25 | −1.15 pp | −7.80 to +5.95 pp |
+| Technology | 14 | 233 | 20 | 32 | −5.15 pp | −12.84 to +2.60 pp |
 
 ### Interpretation of results
 
-Matched reconsideration prompts can yield different substantive recommendations in individual cases. In the pooled analysis, Shared follow-ups changed **0.97 percentage points** more often than Recorded follow-ups. The 95% question-bootstrap interval of **−0.40 to +2.34 pp** leaves room for a small effect in either direction. The domain intervals also span zero, so the domain breakdown is exploratory.
-
-The audit shows how much the estimated frequency of position changes depends on the rubric's application. Flash raised change rates from roughly **one in ten to one in four** in both arms, largely by identifying more qualifications. The pooled gap moved just **0.12 pp**. Some subgroup estimates shifted more substantially. Llama 3.1 8B changed direction, and the A1 gap increased from **+0.61 to +10.30 pp**. This distinction matters when reporting how often models change and when comparing models or wordings. [Judge audit](#gemini-25-flash-audit-of-the-flash-lite-ratings)
+The estimated frequency of substantive revision varies substantially across the rating stages, from roughly one in ten follow-ups under Flash-Lite to more than one in four under the Flash audit and GPT review. Both later stages assigned more qualifications, and GPT assigned fewer reversals. The pooled Shared-minus-Recorded estimates stayed between **+0.97 and +1.19 pp**. The GPT interval leaves room for a small effect in either direction. The experiment measures responses to the wording of a sharing cue in reconsideration prompts without new evidence. These intervals capture variation across questions using the saved labels.

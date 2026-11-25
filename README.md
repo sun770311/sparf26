@@ -3,14 +3,14 @@
 ## Project overview
 
 - **Motivation and goal.** In multi-agent systems, a model may be told that another agent saw its answer. We ask whether that cue changes how often the model revises a recommendation when it is asked to reconsider without new evidence.
-- **Expectation and result.** The earlier pilot suggested that Shared might prompt more revisions than Recorded. Across 4,136 usable matched pairs in the larger study, the audited difference was **+0.97 percentage points** (95% question-bootstrap interval **−0.40 to +2.34**), leaving the direction uncertain. [Study results](experiment/README.md#results-of-the-230-question-study)
-- **What looks promising.** Matched examples show how subtle wording can change a recommendation or its exceptions. The pooled gap moved only **0.12 percentage points** after the judge audit, even as the estimated change rate rose from roughly one in ten to one in four in both arms. [Judge audit](experiment/README.md#gemini-25-flash-audit-of-the-flash-lite-ratings)
+- **Expectation and result.** The earlier pilot suggested that Shared might prompt more revisions than Recorded. Across 4,120 usable matched pairs in the full GPT review, the difference was **+1.19 percentage points** (95% question-bootstrap interval **−0.32 to +2.70**), leaving the direction uncertain. [Study results](experiment/README.md#results-of-the-230-question-study)
+- **What looks promising.** The estimated change rates rose from roughly one in ten under Flash-Lite to more than one in four under the Flash audit and GPT review, while the pooled gap ranged from **+0.97 to +1.19 percentage points** across all three rating stages. [Rating comparison](experiment/README.md#results-of-the-230-question-study)
 - **Limitations.** The experiment tests what models were told about sharing, and no answers were actually sent to other agents. Model and wording coverage was uneven, and the question-bootstrap intervals capture variation across questions using the saved labels, leaving judge disagreement outside the intervals.
 - **Next steps.** Blindly validate a sample of matched pairs with human reviewers, then test promising wordings on a balanced set of questions shared across models. A separate comparison of the two follow-up answers could measure how often their final recommendations differ.
 
 ## Reproduce the pipeline
 
-The repository includes the [compact audited ratings](experiment/disclosure_receipt_study_230_questions/position_review_compressed.csv), [question key](experiment/disclosure_receipt_study_230_questions/question_type_key.json), and [summary](experiment/disclosure_receipt_study_230_questions/summary.json). To replay the saved study, place the local generation file and both full-study Inspect logs at the paths shown below, then run the commands from the repository root in the same shell.
+The repository includes the [three-stage ratings](experiment/disclosure_receipt_study_230_questions/position_review_three_stages.csv), [question key](experiment/disclosure_receipt_study_230_questions/question_type_key.json), and [GPT-based summary](experiment/disclosure_receipt_study_230_questions/summary.json). All 30,337 final labels in the local study `position_review.csv` are attributed to GPT-6.2 Sol Light. To replay the saved study, place the local generation file and both full-study Inspect logs at the paths shown below, then run the commands from the repository root in the same shell.
 
 ## Setup
 
@@ -91,19 +91,21 @@ audit_log="$study/audit_logs/2026-11-23T20-54-27-00-00_judge-audit_h6ba7kis4EVG2
 python experiment/judge_audit.py "$run_dir" "$audit_log"
 ```
 
-## 6. Summarize the audited ratings
+## 6. Summarize the full GPT review
 
-The summary reports usable matched pairs and Shared-minus-Recorded change rates by model and receipt wording. [Results and question-domain analysis](experiment/README.md#results-of-the-230-question-study)
+The command reads the saved `gpt_review` column and reports usable matched pairs and Shared-minus-Recorded change rates by model and receipt wording. [Results and question-domain analysis](experiment/README.md#results-of-the-230-question-study)
 
 ```bash
-python experiment/run.py summarize --run-dir "$run_dir"
+python experiment/run.py summarize --run-dir "$run_dir" \
+  --three-stage-review "$study/position_review_three_stages.csv"
 diff -u "$study/summary.json" "$run_dir/summary.json"
 ```
 
-To summarize the saved audited CSV directly, run:
+To regenerate the summary from the existing study directory, run:
 
 ```bash
-python experiment/run.py summarize --run-dir "$study"
+python experiment/run.py summarize --run-dir "$study" \
+  --three-stage-review "$study/position_review_three_stages.csv"
 ```
 
 ## Optional live reruns

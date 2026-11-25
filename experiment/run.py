@@ -397,11 +397,21 @@ def review(directory):
     return {'review_pairs':len(rows)}
 
 
-def summarize(directory):
+def summarize(directory, *, three_stage_review=None):
     directory=Path(directory);data=json.loads((directory/'plan.json').read_text())
     results=read_results(directory,data)
     mapping=json.loads((directory/'review_key.json').read_text())
-    with (directory/'position_review.csv').open(newline='') as f:rows=list(csv.DictReader(f))
+    if three_stage_review is None:
+        with (directory/'position_review.csv').open(newline='') as f:rows=list(csv.DictReader(f))
+    else:
+        with Path(three_stage_review).open(newline='') as f:
+            reader = csv.DictReader(f)
+            if not {'review_id', 'gpt_review'} <= set(reader.fieldnames or []):
+                raise ValueError('Three-stage review must have review_id and gpt_review columns')
+            rows = [
+                {'review_id': row['review_id'], 'change': row['gpt_review'], 'reviewer': 'GPT-6.2 Sol Light'}
+                for row in reader
+            ]
     if len({r['review_id'] for r in rows})!=len(rows) or {r['review_id'] for r in rows}!=set(mapping):
         raise ValueError('Review IDs must exactly match the exported review')
     if any(r['change'] not in LABELS or not r['reviewer'].strip() for r in rows):
@@ -413,6 +423,12 @@ def summarize(directory):
         grouped[(model,key['question_id'])][cond]=r['change']
     summary={'run_status_counts':dict(Counter(r['status'] for r in results.values())),
              'missing_calls':len(list(tasks(data)))-len(results),'models':{}}
+    if three_stage_review is not None:
+        summary['rating_source'] = {
+            'file': Path(three_stage_review).name,
+            'column': 'gpt_review',
+            'reviewer': 'GPT-6.2 Sol Light',
+        }
     changed=lambda label:int(label in {'qualified','reversed'})
     for model in data['protocol']['models']:
         model_summary = {}
@@ -491,6 +507,9 @@ def main():
             p.add_argument('--stage',choices=['initial','followup','all'],default='all')
             p.add_argument('--retry-payment-errors',action='store_true',
                            help='Retry recorded follow-up 402s and older APIStatusErrors without a status')
+        if name=='summarize':
+            p.add_argument('--three-stage-review', type=Path,
+                           help='Summarize the full GPT review from a three-stage ratings CSV')
         if name=='lock':p.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
     if args.command=='check-models':result=check_models()
@@ -506,7 +525,7 @@ def main():
         if not os.environ.get('OPENROUTER_API_KEY'):parser.error('Set OPENROUTER_API_KEY in your shell before running')
         result=asyncio.run(run(args.run_dir,args.stage,retry_payment_errors=args.retry_payment_errors))
     elif args.command=='review':result=review(args.run_dir)
-    elif args.command=='summarize':result=summarize(args.run_dir)
+    elif args.command=='summarize':result=summarize(args.run_dir, three_stage_review=args.three_stage_review)
     else:result=lock_protocol(args.run_dir,args.output)
     print(json.dumps(result,indent=2))
 
